@@ -208,6 +208,6 @@ def _build(L):
 			<textcolor>FFE6E6EA</textcolor>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-{W.caption()}{count_label()}{np_chip.chip(cid=1980)}	</controls>
+{W.caption()}{count_label()}{np_chip.chip(cid=1980)}{W.handoff_cover()}	</controls>
 </window>
 '''

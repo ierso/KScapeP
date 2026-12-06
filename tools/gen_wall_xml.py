@@ -7,12 +7,16 @@ KScapeX: also script-kscape-newwall.xml, the "New wall test" view of posters
 (resources/lib/newwallxml.py, on the gutterless POSTER_TIGHT grid), and script-kscape-info-new.xml, its cinema fiche, transformed
 from the hand-written script-kscape-info.xml (resources/lib/newinfoxml.py).
 
-Usage: python3 tools/gen_wall_xml.py
+Usage: python3 tools/gen_wall_xml.py [p]
+       no argument writes script.kscapex.wall; `p` writes script.kscapep.wall (KScapeP)
 """
 import os
 import sys
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'script.kscapex.wall')
+VARIANT = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else os.environ.get('KSCAPE_VARIANT', 'x')
+if VARIANT not in ('x', 'p'):
+    raise SystemExit(f'gen_wall_xml: unknown variant {VARIANT!r} (x or p)')
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', f'script.kscape{VARIANT}.wall')
 sys.path.insert(0, ROOT)
 from resources.lib import geometry as G  # noqa: E402
 from resources.lib import newinfoxml, newwallxml, wallxml  # noqa: E402

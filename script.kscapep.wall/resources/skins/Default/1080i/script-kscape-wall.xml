@@ -11314,5 +11314,12 @@
 				<info>Player.Progress</info>
 			</control>
 		</control>
+		<control type="image">
+			<description>Cover while the wall hands over to the list view (window.py: kscape.handoff)</description>
+			<width>1920</width>
+			<height>1080</height>
+			<texture colordiffuse="FF060607">kscape-white.png</texture>
+			<visible>!String.IsEmpty(Window(Home).Property(kscape.handoff))</visible>
+		</control>
 	</controls>
 </window>

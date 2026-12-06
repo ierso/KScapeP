@@ -400,6 +400,25 @@ def panel(L):
 			</control>'''
 
 
+HANDOFF = 'kscape.handoff'    # Window(Home) property: this wall is only the way into the list view
+
+
+def handoff_cover():
+    """KScapeP: a full-screen cover, last so above everything, shown while Window(Home).Property
+    (kscape.handoff) is set. Chosen from Home as a list, the wall still sets itself up first (its
+    pools, its covers) and only then opens the list over itself; those frames - about 90 ms - showed
+    the cover wall for a blip before the list. window.py sets the property before the window loads
+    and clears it when the list is on screen or the wall is the view after all."""
+    return f'''		<control type="image">
+			<description>Cover while the wall hands over to the list view (window.py: kscape.handoff)</description>
+			<width>{G.SCREEN_W}</width>
+			<height>{G.SCREEN_H}</height>
+			<texture colordiffuse="FF060607">kscape-white.png</texture>
+			<visible>!String.IsEmpty(Window(Home).Property({HANDOFF}))</visible>
+		</control>
+'''
+
+
 def build(L, sx=1.0):
     """The wall's XML for layout `L` on a screen stretched by `sx`."""
     global SX
@@ -467,7 +486,7 @@ def _build(L):
 			<textcolor>FFE6E6EA</textcolor>
 			<wrapmultiline>true</wrapmultiline>
 		</control>
-{caption()}{np_chip.count_chip('$INFO[Window.Property(kscape.count)]', cid=1965)}{np_chip.chip(cid=1980)}	</controls>
+{caption()}{np_chip.count_chip('$INFO[Window.Property(kscape.count)]', cid=1965)}{np_chip.chip(cid=1980)}{handoff_cover()}	</controls>
 </window>
 '''
 

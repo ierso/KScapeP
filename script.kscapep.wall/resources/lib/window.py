@@ -137,6 +137,27 @@ def saved_sort(kind):
     return order if order in SORTS else 'title'
 
 
+PROP_HANDOFF = 'kscape.handoff'        # wallxml.HANDOFF: the wall is only the way into the list view
+
+
+def first_view(start_view, filtered, saved):
+    """The view a wall opens into: the one chosen from Home ('list' or 'wall'), else - unless it
+    shows a filtered set - the one last used (`saved`); None: the cover wall."""
+    return start_view or (None if filtered else saved)
+
+
+def leaves_to_home(result):
+    """True when the list's result closes the wall under it too (Back, from a list opened from
+    Home): the hand-off cover must outlast that close."""
+    return result == 'exit'
+
+
+def set_handoff(on):
+    """KScapeP: cover the wall's own frames while it only sets itself up to open the list over it
+    (wallxml.handoff_cover). Set before the window loads, cleared as soon as it is not needed."""
+    HOME.setProperty(PROP_HANDOFF, '1' if on else '')
+
+
 STYLES = ('classic', 'new')             # KScapeP: the classic wall, or New wall test (newwall.py)
 NEW_WALL_XML = 'script-kscape-newwall.xml'
 
@@ -488,6 +509,9 @@ class WallWindow(xbmcgui.WindowXML):
         self.given = kwargs.get('library')           # (items, cast complete) from the wall beneath
         self.filtered = self.favourites_only or self.collection is not None or self.movie_set is not None
         self.start_view = kwargs.get('view')         # 'list' or 'wall' if chosen from Home
+        # KScapeP: opening into the list, the wall's frames are covered until the list is up (before
+        # the window loads, so its first frame is already covered)
+        set_handoff(first_view(self.start_view, self.filtered, state.load().get(view_key(self.kind))) == 'list')
         self.style = kwargs.get('style') or 'classic'  # KScapeP: 'new' in New wall test
         self.resume = kwargs.get('resume', False)    # reopened in the other look: stay on the cover
         self.switch_to = None                        # the look to reopen in, when closed to switch
@@ -617,11 +641,13 @@ class WallWindow(xbmcgui.WindowXML):
             threading.Thread(target=self._refresh_status, daemon=True).start()
         elif items and not self.cast_complete and not self.given:   # the wall beneath loads it
             threading.Thread(target=self._load_cast, args=(total, self.library_gen), daemon=True).start()
-        view = self.start_view or (None if self.filtered else state.load().get(view_key(self.kind)))
+        view = first_view(self.start_view, self.filtered, state.load().get(view_key(self.kind)))
         if self.start_view and not self.filtered:
             state.save(**{view_key(self.kind): self.start_view})
         if view == 'list' and items:
             self._open_list(back_home=True)   # chosen from Home, or in use when Kodi last closed
+        else:
+            set_handoff(False)                # no list after all (an empty library): this is the wall
 
     # ---- display & aspect ratio -----------------------------------------------------------------
 
@@ -943,6 +969,10 @@ class WallWindow(xbmcgui.WindowXML):
                                                       collection=self.collection, copies=self._copies,
                                                       back='exit' if back_home else 'wall', explore=link,
                                                       host=ListHost(self)))
+        if not leaves_to_home(result):
+            set_handoff(False)                      # back on the wall (or its favourites): no more cover
+        # 'exit' (Back from the list opened from Home) closes this wall below: the cover stays until
+        # open_wall has seen the window close, so the wall never shows a frame on its way out
         self.reduced = menu.reduced_motion()        # the list's menu may have toggled these
         self.auto_shuffle = ADDON.getSettingBool('auto_shuffle')
         if self.session.version != seen:
@@ -1987,6 +2017,9 @@ def open_wall(kind, view=None, favourites=False, collection=None, explore=None, 
         window = cls(name, root, 'Default', '1080i', kind=kind, view=view, favourites=favourites,
                      collection=collection, explore=explore, layout=layout, stage=stage,
                      movie_set=movie_set, library=library, style=style, resume=resume)
-        modal.run(window)
+        try:
+            modal.run(window)
+        finally:
+            set_handoff(False)                      # whatever happened, never leave the cover on
         style, view, resume = window.switch_to, 'wall', True
         del window
