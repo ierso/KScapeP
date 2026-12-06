@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Home: random movie fanart crossfading full screen, a KScape-blue navigation bar along the
      bottom (Movies / TV Shows / System / Power), centred. KScapeP: no wordmark, clock or weather
-     on the bar, no Music, and no view cards: Movies and TV Shows open their last view (wall or
-     list) directly. System and Power show, as in Aeon Nox: SiLVO, a submenu strip above the bar;
+     on the bar, no Music, and no view cards unless Skin Settings > Home Screen > view cards is on:
+     Movies and TV Shows open their last view (wall or list) directly; with it on, Up from either
+     enters its List, Covers and Collections cards (generated: tools/gen_home_xml.py p). System and Power show, as in Aeon Nox: SiLVO, a submenu strip above the bar;
      Up enters it, Down or Back return; Left/Right switch category with it still open (past the
      ends of the strip). System's submenu starts with Videos (sources and files).
      While something plays, Back or Escape return to it: Kodi itself sends Back to full-screen
@@ -207,7 +208,7 @@
 				<top>680</top>
 				<width>640</width>
 				<height>220</height>
-				<visible>!String.IsEmpty(Container(9100).ListItem.Art(fanart)) + !Skin.HasSetting(HomeNoArtwork) + !Skin.HasSetting(HomeNoCaption)</visible>
+				<visible>!String.IsEmpty(Container(9100).ListItem.Art(fanart)) + !Skin.HasSetting(HomeNoArtwork) + !Skin.HasSetting(HomeNoCaption) + ![String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)]</visible>
 				<animation effect="fade" start="0" end="100" time="300">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="200">Hidden</animation>
 				<control type="image">
@@ -258,6 +259,9 @@
 				<onleft>9000</onleft>
 				<onright>9000</onright>
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(hassub),true)">9010</onup>
+				<!-- KScapeP: Up enters the view cards (List, Covers, Collections) on their bottom card, nearest the bar; only while Skin Settings > Home Screen > view cards is on -->
+				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,2,absolute)</onup>
+				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,2,absolute)</onup>
 				<scrolltime tween="cubic" easing="out">240</scrolltime>
 				<itemlayout width="230" height="77">
 					<control type="label">
@@ -300,12 +304,14 @@
 					<item>
 						<label>$LOCALIZE[342]</label>
 						<property name="id">movies</property>
+						<property name="hasstack">true</property>
 						<onclick condition="System.AddonIsEnabled(script.kscapep.wall)">RunScript(script.kscapep.wall,movies)</onclick>
 						<onclick condition="!System.AddonIsEnabled(script.kscapep.wall)">ActivateWindow(Videos,videodb://movies/titles/,return)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[20343]</label>
 						<property name="id">tv</property>
+						<property name="hasstack">true</property>
 						<onclick condition="System.AddonIsEnabled(script.kscapep.wall)">RunScript(script.kscapep.wall,tv)</onclick>
 						<onclick condition="!System.AddonIsEnabled(script.kscapep.wall)">ActivateWindow(Videos,videodb://tvshows/titles/,return)</onclick>
 					</item>

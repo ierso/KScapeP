@@ -297,3 +297,8 @@ msgstr ""
 msgctxt "#31090"
 msgid "Playback info"
 msgstr ""
+
+#. Skin settings: radio button, skin setting HomeViewCards (KScapeP: the view cards above Movies and TV Shows)
+msgctxt "#31091"
+msgid "Show the view cards above Movies and TV Shows"
+msgstr ""
