@@ -30,18 +30,23 @@ def install_splash():
 def follow_display():
     """Publish the display transform at start, then whenever the screen or a display setting
     changes (a resolution change, the settings edited outside KScape's dialogs)."""
-    from resources.lib import displayui, versionsui
-    versionsui.labels()
+    from resources.lib import activeskin, displayui, versionsui
     mon = xbmc.Monitor()
     seen = None
     while not mon.abortRequested():
         try:
+            if not activeskin.yes():            # script.kscapex.wall runs too: the props are ours
+                seen = None
+                if mon.waitForAbort(DISPLAY_CHECK_S):
+                    break
+                continue
             now = (displayui.screen(), tuple(sorted(displayui.settings().items())))
             if now != seen:
                 seen = now
                 displayui.publish()
                 displayui.publish_pointer()
                 displayui.labels()
+                versionsui.labels()
         except Exception as e:                       # never take the scene service down with it
             xbmc.log(f'kscape: display properties: {e}', xbmc.LOGWARNING)
         if mon.waitForAbort(DISPLAY_CHECK_S):
@@ -69,13 +74,13 @@ def sample_performance():
     (resources/lib/perf.py). The setting is read again each second, so it can be switched on
     or off without restarting Kodi."""
     import xbmcgui
-    from resources.lib import perf
+    from resources.lib import activeskin, perf
     home = xbmcgui.Window(10000)
     mon = xbmc.Monitor()
     was_on = False
     while not mon.abortRequested():
         try:
-            on = perf.setting()
+            on = perf.setting() and activeskin.yes()   # the perf props belong to the active skin
             perf.set_enabled(on)
             if on != was_on:
                 home.setProperty(perf.PROP_ON, '1' if on else '')

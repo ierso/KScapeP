@@ -38,6 +38,7 @@ import xbmcaddon
 import xbmcgui
 import xbmcvfs
 
+from . import activeskin
 from . import scenemodel as SM
 
 ADDON_ID = 'script.kscapep.wall'
@@ -264,8 +265,10 @@ class Engine:
         self.expect_stop = False
         self.own_seek = 0.0
         self.stopping = False
-        for p in PROPS:
-            HOME.clearProperty(f'kscape.demo.{p}')
+        self.props_stale = False             # cleared when KScapeP is the skin again (see _tick)
+        if activeskin.yes():                 # stale props of a session cut short are ours to clear
+            for p in PROPS:
+                HOME.clearProperty(f'kscape.demo.{p}')
         recover()
         threading.Thread(target=self._worker, daemon=True).start()
 
@@ -274,6 +277,11 @@ class Engine:
     def command(self, data):
         cmd = data.get('cmd')
         log(f'request {cmd}')
+        if not activeskin.yes():
+            # Playback requests come from KScapeP's windows: another skin means KScapeP was just
+            # left and one was still in flight; its demo props have no skin to draw them.
+            log(f'{cmd} dropped: KScapeP is not the active skin')
+            return
         if cmd == 'play':
             self.play(data.get('scenes') or [], int(data.get('start') or 0), data.get('script'))
         elif cmd in ('next', 'prev'):
@@ -471,6 +479,17 @@ class Engine:
         """One look at the player; returns how long to sleep before the next."""
         with self.lock:
             s = self.session
+            if not activeskin.yes():
+                # KScapeP was left mid-demo: stop playing and put the library's watch state back,
+                # but write no property into the skin now on screen.
+                if s:
+                    log('KScapeP is no longer the active skin; demo over')
+                    self._end_session(restore_all=True, stop=True)
+                elif self.props_stale:
+                    for p in PROPS:          # back under KScapeP: clear what we could not then
+                        HOME.clearProperty(f'kscape.demo.{p}')
+                    self.props_stale = False
+                return 5.0
             if not s or s['phase'] == 'switching':
                 if s and time.time() - s['since'] > LOAD_TIMEOUT_S * 2:
                     log('no scene started in time; demo over', xbmc.LOGWARNING)
@@ -620,6 +639,8 @@ class Engine:
 
     def _props(self, scene):
         s = self.session
+        if not activeskin.yes():             # the skin on screen is not KScapeP's
+            return
         HOME.setProperty('kscape.demo.active', '1')
         HOME.setProperty('kscape.demo.scene', scene['name'])
         HOME.setProperty('kscape.demo.title', scene.get('title', ''))
@@ -656,8 +677,11 @@ class Engine:
 
     def _end_session(self, restore_all=True, stop=False, keep=None):
         s, self.session = self.session, None
-        for p in PROPS:
-            HOME.clearProperty(f'kscape.demo.{p}')
+        if activeskin.yes():                 # another skin's wall may own these props now
+            for p in PROPS:
+                HOME.clearProperty(f'kscape.demo.{p}')
+        elif s:
+            self.props_stale = True          # left for the next tick under KScapeP
         if not s:
             return
         if stop and self.player.isPlaying():
