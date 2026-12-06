@@ -29,6 +29,15 @@ def sort_key(title):
     return ARTICLES.sub('', title.strip()).casefold()
 
 
+def order_key(sort_title):
+    """Where an already article-stripped title (sort_key) falls on the wall, as Kodi lists them:
+    case and accents aside, digits by value ('2 Fast' before '10 Things'), and a title that
+    starts with punctuation ("'Burbs") before any number or letter."""
+    s = R.fold(sort_title)
+    lead = 0 if s[:1].isalnum() else -1
+    return (lead, *(int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)))
+
+
 def set_cover(setid, members, info, count_text):
     """The cover standing for `members` (in set order): set artwork, falling back to the first
     movie's poster; the set's synopsis, else how many movies and which years. The genres,
@@ -62,9 +71,14 @@ def members_of(movies, setid):
 
 
 def group(movies, sets, count_text):
-    """`movies` (in library order) with every set of two or more of them as one cover. Movies
-    keep their order; a set cover goes in front of the first standalone movie whose title sorts
-    after the set's name."""
+    """`movies` (in library order) with every set of two or more of them as one cover. A set
+    cover goes in front of the first standalone movie whose title sorts after the set's name.
+
+    KScapeP: both sides use sort_key (leading The, A and An ignored). Kodi's own order only skips
+    "The" by default, so its "A ..." titles come as one block under A; walking that list while
+    comparing keys piled the covers up in front of 'A Touch of Sin' and left 'The Accountant'
+    after it. The standalone movies are therefore put in sort_key order first (stable, so equal
+    titles keep Kodi's order)."""
     by_set = {}
     for m in movies:
         if m.setid:
@@ -73,13 +87,13 @@ def group(movies, sets, count_text):
     if not grouped:
         return list(movies)
     covers = sorted((set_cover(sid, members_of(by_set[sid], sid), sets.get(sid) or {}, count_text)
-                     for sid in grouped), key=lambda c: c.sorttitle)
+                     for sid in grouped), key=lambda c: order_key(c.sorttitle))
+    standalone = sorted((m for m in movies if m.setid not in grouped),
+                        key=lambda m: order_key(sort_key(m.sorttitle or m.title)))
     out, i = [], 0
-    for m in movies:
-        if m.setid in grouped:
-            continue
-        key = sort_key(m.sorttitle or m.title)
-        while i < len(covers) and covers[i].sorttitle <= key:
+    for m in standalone:
+        key = order_key(sort_key(m.sorttitle or m.title))
+        while i < len(covers) and order_key(covers[i].sorttitle) <= key:
             out.append(covers[i])
             i += 1
         out.append(m)

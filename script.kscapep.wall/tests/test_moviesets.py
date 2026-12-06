@@ -74,5 +74,59 @@ class GroupTest(unittest.TestCase):
         self.assertEqual(out, [self.alien, self.brazil])
 
 
+class ArticleOrderTest(unittest.TestCase):
+    """Kodi's default sort tokens skip "The" only: its list holds every "A ..." title as one block
+    under A. Grouped, the wall must still read A to Z with The, A and An ignored."""
+
+    def kodi_order(self):
+        """The library as Kodi lists it (see the cache: A Prophet, A Touch of Sin, The Accountant,
+        Akira ...), with three sets of two."""
+        titles = ['A Prophet', 'A Touch of Sin', 'An Education', 'The Accountant', 'Akira', 'Ali',
+                  "The 'Burbs", 'Heat', 'Tenet', 'Top Gun', 'Top Gun: Maverick', 'Total Recall',
+                  'Star Wars', 'The Empire Strikes Back', 'The Terminator', 'Terminator 2', 'Zodiac']
+        sets = {'Top Gun': (30, 'Top Gun Collection'), 'Top Gun: Maverick': (30, 'Top Gun Collection'),
+                'Star Wars': (31, 'Star Wars Collection'),
+                'The Empire Strikes Back': (31, 'Star Wars Collection'),
+                'The Terminator': (32, 'The Terminator Collection'),
+                'Terminator 2': (32, 'The Terminator Collection')}
+        return [movie(i, t, 1990 + i, *sets.get(t, (0, ''))) for i, t in enumerate(titles, 1)]
+
+    def test_a_titles_sit_under_their_next_word(self):
+        out = [m.title for m in MS.group(self.kodi_order(), {}, COUNT)]
+        self.assertEqual(out, [
+            "The 'Burbs", 'The Accountant', 'Akira', 'Ali', 'An Education', 'Heat', 'A Prophet',
+            'Star Wars Collection', 'Tenet', 'The Terminator Collection', 'Top Gun Collection',
+            'Total Recall', 'A Touch of Sin', 'Zodiac'])
+
+    def test_the_accountant_is_ahead_of_akira_and_the_covers(self):
+        out = [m.title for m in MS.group(self.kodi_order(), {}, COUNT)]
+        self.assertLess(out.index('The Accountant'), out.index('Akira'))
+        self.assertLess(out.index('The Accountant'), out.index('Star Wars Collection'))
+        self.assertLess(out.index('Top Gun Collection'), out.index('A Touch of Sin'))
+        self.assertLess(out.index('A Touch of Sin'), out.index('Zodiac'))
+
+    def test_output_is_in_one_consistent_order(self):
+        out = MS.group(self.kodi_order(), {}, COUNT)
+        keys = [MS.order_key(m.sorttitle if MS.is_set(m) else MS.sort_key(m.sorttitle)) for m in out]
+        self.assertEqual(keys, sorted(keys))
+
+    def test_numbers_keep_their_value_order(self):
+        lib = [movie(1, '10 Things', 1999), movie(2, '2 Fast 2 Furious', 2003), movie(3, 'Alien', 1979, 5, 'Alien Collection'),
+               movie(4, 'Aliens', 1986, 5, 'Alien Collection')]
+        out = [m.title for m in MS.group(lib, {}, COUNT)]
+        self.assertEqual(out, ['2 Fast 2 Furious', '10 Things', 'Alien Collection'])
+
+    def test_punctuation_leads_before_numbers_and_letters(self):
+        lib = [movie(1, "The 'Burbs", 1989), movie(2, '13 Hours', 2016), movie(3, 'Akira', 1988),
+               movie(4, 'Alien', 1979, 5, 'Alien Collection'), movie(5, 'Aliens', 1986, 5, 'Alien Collection')]
+        out = [m.title for m in MS.group(lib, {}, COUNT)]
+        self.assertEqual(out, ["The 'Burbs", '13 Hours', 'Akira', 'Alien Collection'])
+
+    def test_equal_titles_keep_kodis_order(self):
+        a, b = movie(1, 'The Thing', 1982), movie(2, 'Thing', 1951)
+        lib = [a, b, movie(3, 'Alien', 1979, 5, 'Alien Collection'), movie(4, 'Aliens', 1986, 5, 'Alien Collection')]
+        self.assertEqual([m.movieid for m in MS.group(lib, {}, COUNT) if not MS.is_set(m)], [1, 2])
+
+
 if __name__ == '__main__':
     unittest.main()
