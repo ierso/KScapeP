@@ -170,4 +170,166 @@
 			<size>32</size>
 		</font>
 	</fontset>
+	<!-- Optional second fontset, for personal use: Kaleidescape's typeface. The .ttf files live in
+	     skin.kscapep/fonts/ and are git-ignored (*.ttf), so a fresh clone has only the Default fontset
+	     above (Arial, from Kodi's core), which stays the fallback: Kodi uses it unless this one is chosen
+	     in Settings > Interface > Skin > Fonts. Bold entries use the bold file instead of the bold style. -->
+	<fontset id="Kaleidescape" idloc="31093">
+		<font>
+			<name>font13</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>kscape_small</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>22</size>
+		</font>
+		<font>
+			<name>kscape13</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>26</size>
+		</font>
+		<font>
+			<name>kscape_title</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>40</size>
+		</font>
+		<font>
+			<name>kscape_badge</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>17</size>
+		</font>
+		<font>
+			<name>kscape_panel_title</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>40</size>
+		</font>
+		<font>
+			<name>kscape_panel_body</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>29</size>
+			<linespacing>1.1</linespacing>
+		</font>
+		<font>
+			<name>kscape_info_head</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>34</size>
+		</font>
+		<font>
+			<name>kscape_info_label</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>29</size>
+		</font>
+		<font>
+			<name>kscape_menu</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>31</size>
+		</font>
+		<font>
+			<name>kscape_list_row</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>31</size>
+		</font>
+		<font>
+			<name>kscape_list_head</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>23</size>
+		</font>
+		<font>
+			<name>kscape_list_value</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>kscape_list_title</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>44</size>
+		</font>
+		<font>
+			<description>Home bar time and temperature (56 px, then 20 % smaller)</description>
+			<name>kscape_clock_light</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>45</size>
+		</font>
+		<font>
+			<description>Home view card names (LIST, COVERS...): kscape_list_title at 68 % (80 %, then 15 % smaller)</description>
+			<name>kscape_card_title</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>30</size>
+		</font>
+		<font>
+			<name>kscape_bar</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>27</size>
+		</font>
+		<font>
+			<name>kscape_sub</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>30</size>
+		</font>
+		<!-- Home view cards: the real views drawn at 1/6 scale (tools/gen_home_xml.py). -->
+		<font>
+			<name>kscape_micro</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>6</size>
+		</font>
+		<font>
+			<name>kscape_micro_bold</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>7</size>
+		</font>
+		<font>
+			<name>kscape_tiny_bold</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>8</size>
+		</font>
+		<!-- KScapeP: the fonts CoreELEC's settings add-on (service.coreelec.settings) asks for. Without
+		     them Kodi draws all of its text in font13: descriptions too large for their boxes, headings
+		     no larger than the text. Sizes as those windows look in Estuary. -->
+		<font>
+			<name>font10</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>23</size>
+		</font>
+		<font>
+			<name>font12</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>25</size>
+		</font>
+		<font>
+			<name>font13_title</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>28</size>
+		</font>
+		<font>
+			<name>font16caps</name>
+			<filename>kaleidescape_regular.ttf</filename>
+			<size>28</size>
+			<style>uppercase</style>
+		</font>
+		<font>
+			<name>font23_title</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>28</size>
+		</font>
+		<font>
+			<name>font24_title</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>30</size>
+		</font>
+		<!-- TinyPPI (CoreELEC avdvplus) needs these two in the Default fontset, with exactly this
+		     name, filename and size (resources/lib/ui/fonts.py): otherwise it writes them into this
+		     file and reloads the skin at the next playback. -->
+		<font>
+			<name>font23_narrow</name>
+			<filename>special://xbmc/media/Fonts/arial.ttf</filename>
+			<size>21</size>
+		</font>
+		<font>
+			<name>font32</name>
+			<filename>special://xbmc/media/Fonts/arial.ttf</filename>
+			<size>32</size>
+		</font>
+	</fontset>
 </fonts>

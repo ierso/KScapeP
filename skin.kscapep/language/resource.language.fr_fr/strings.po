@@ -302,3 +302,8 @@ msgstr "Infos techniques"
 msgctxt "#31091"
 msgid "Show the view cards above Movies and TV Shows"
 msgstr "Afficher les cartes de vues au-dessus de Films et Séries"
+
+#. Fontset name (Settings > Interface > Skin > Fonts): the optional personal-use Kaleidescape typeface (skin.kscapep/fonts, git-ignored)
+msgctxt "#31093"
+msgid "KScape (Kaleidescape font)"
+msgstr "KScape (police Kaleidescape)"
