@@ -11,6 +11,7 @@ for name in ('xbmc', 'xbmcaddon', 'xbmcgui'):          # colours.py only needs t
     sys.modules.setdefault(name, types.ModuleType(name))
 sys.modules['xbmcaddon'].Addon = lambda *a, **k: None
 
+os.environ['KSCAPE_VARIANT'] = 'p'              # KScapeP's themes (its default is Blue)
 import gen_colors  # noqa: E402
 from resources.lib import colours  # noqa: E402
 
@@ -36,8 +37,8 @@ class ColoursTest(unittest.TestCase):
                 self.assertEqual(colours.parse(value), (m, h))
 
     def test_unknown_values_are_the_default(self):
-        self.assertEqual(colours.parse('SKINDEFAULT'), ('Graphite', 'Amber'))
-        self.assertEqual(colours.parse('Neon - Pink'), ('Graphite', 'Amber'))
+        self.assertEqual(colours.parse('SKINDEFAULT'), ('Blue', 'Amber'))
+        self.assertEqual(colours.parse('Neon - Pink'), ('Blue', 'Amber'))
 
     def test_retint_keeps_lightness_and_alpha(self):
         out = gen_colors.retint('EE1F5BD3', gen_colors.MAINS['Crimson'])
