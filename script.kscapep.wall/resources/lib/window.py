@@ -1258,6 +1258,7 @@ class WallWindow(xbmcgui.WindowXML):
         X = lambda v: max(1, int(round(v / self.sx)))    # badges keep their shape on any screen
         if item.resolution:
             self.getControl(1911).setWidth(X(badges.width(item.resolution, h)))
+            self.getControl(1911).setColorDiffuse(badges.res_tint(item.resolution))
         self.setProperty('p.tmdb', f'{item.tmdb:.1f}' if item.tmdb else '')
         self.getControl(1912).setWidth(X(badges.width('tmdb', h)))
         self.getControl(1914).setWidth(X(h))

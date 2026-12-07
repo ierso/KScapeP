@@ -7,3 +7,6 @@ dist/
 
 # Personal-use fonts (skin.kscapep/fonts): never committed
 *.ttf
+
+# Private badge images (tools/gen_local_badges.py): never committed
+script.kscapep.wall/resources/skins/Default/media/*-local.png

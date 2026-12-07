@@ -86,6 +86,11 @@ def tr(string_id):
     return ADDON.getLocalizedString(string_id)
 
 
+def quiet_sdr(res, hdr):
+    """No SDR badge on an HD film (1080p, 720p): SDR is what HD normally is, so only HDR formats show."""
+    return '' if hdr == 'sdr' and res in ('1080p', '720p') else hdr
+
+
 class DetailsDialog(xbmcgui.WindowXMLDialog):
 
     def __init__(self, *args, **kwargs):
@@ -209,15 +214,19 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         # Every format the movie is available in (all versions); the first takes the usual slot.
         formats = list(VS.formats(self.versions, res, self.movie.stereo, self.movie.file)) or ([res] if res else [])
         res = formats[0] if formats else ''
+        hdr = quiet_sdr(res, hdr)
         for n, cid in enumerate(MORE_FORMATS, start=2):
             key = formats[n - 1] if len(formats) >= n else ''
             self.setProperty(f'b.res{n}', badges.image(key) if key else '')
             if key:
                 self.getControl(cid).setWidth(self._w(badges.width(key)))
+                self.getControl(cid).setColorDiffuse(badges.res_tint(key))
         for cid, prop, key in ((RES_BADGE, 'b.res', res), (HDR_BADGE, 'b.hdr', hdr), (AUDIO_BADGE, 'b.audio', audio)):
             self.setProperty(prop, badges.image(key) if key else '')
             if key:
                 self.getControl(cid).setWidth(self._w(badges.width(key)))
+                if cid == RES_BADGE:
+                    self.getControl(cid).setColorDiffuse(badges.res_tint(key))
         return bool(facts or res or hdr or audio)
 
     def _set_ratings(self):
