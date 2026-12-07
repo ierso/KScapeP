@@ -64,6 +64,17 @@ class HandoffPropertyTest(unittest.TestCase):
         self.assertEqual(home.setProperty.call_args_list[-1], mock.call('kscape.handoff', ''))
 
 
+class PanelFactsTest(unittest.TestCase):
+    def test_the_focus_panel_carries_no_badges_or_scores(self):
+        self.assertFalse(W.PANEL_FACTS)
+
+    def test_the_facts_are_only_set_by_panel_facts(self):
+        import inspect
+        src = inspect.getsource(W)
+        self.assertEqual(src.count("'p.res'"), 1)                 # in _panel_facts alone, behind PANEL_FACTS
+        self.assertIn('self.kind.explores and PANEL_FACTS', src)
+
+
 class LeavesToHomeTest(unittest.TestCase):
     def test_only_back_from_home_keeps_the_cover(self):
         self.assertTrue(W.leaves_to_home('exit'))

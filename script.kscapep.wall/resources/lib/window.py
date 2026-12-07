@@ -137,6 +137,8 @@ def saved_sort(kind):
     return order if order in SORTS else 'title'
 
 
+PANEL_FACTS = False     # KScapeP: the focus panel shows title and synopsis only; the resolution badge and the
+                        # TMDB / Tomatometer scores wait for the details view (details.py)
 PROP_HANDOFF = 'kscape.handoff'        # wallxml.HANDOFF: the wall is only the way into the list view
 
 
@@ -1236,7 +1238,7 @@ class WallWindow(xbmcgui.WindowXML):
         else:
             self.getControl(1901).setLabel(title)
         self.getControl(1902).setText(body)
-        if self.kind.explores:
+        if self.kind.explores and PANEL_FACTS:
             self._panel_facts(item)
         # Out from behind the cover: the body starts beyond the box's cover side (clipped away).
         self.panel_away = G.panel_w(lay) if cells[0][0] < c else -G.panel_w(lay)
