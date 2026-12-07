@@ -94,7 +94,7 @@ class ArticleOrderTest(unittest.TestCase):
     def test_a_titles_sit_under_their_next_word(self):
         out = [m.title for m in MS.group(self.kodi_order(), {}, COUNT)]
         self.assertEqual(out, [
-            "The 'Burbs", 'The Accountant', 'Akira', 'Ali', 'An Education', 'Heat', 'A Prophet',
+            "The Accountant", 'Akira', 'Ali', "The 'Burbs", 'An Education', 'Heat', 'A Prophet',
             'Star Wars Collection', 'Tenet', 'The Terminator Collection', 'Top Gun Collection',
             'Total Recall', 'A Touch of Sin', 'Zodiac'])
 
@@ -116,11 +116,11 @@ class ArticleOrderTest(unittest.TestCase):
         out = [m.title for m in MS.group(lib, {}, COUNT)]
         self.assertEqual(out, ['2 Fast 2 Furious', '10 Things', 'Alien Collection'])
 
-    def test_punctuation_leads_before_numbers_and_letters(self):
+    def test_leading_punctuation_is_ignored(self):
         lib = [movie(1, "The 'Burbs", 1989), movie(2, '13 Hours', 2016), movie(3, 'Akira', 1988),
                movie(4, 'Alien', 1979, 5, 'Alien Collection'), movie(5, 'Aliens', 1986, 5, 'Alien Collection')]
         out = [m.title for m in MS.group(lib, {}, COUNT)]
-        self.assertEqual(out, ["The 'Burbs", '13 Hours', 'Akira', 'Alien Collection'])
+        self.assertEqual(out, ['13 Hours', 'Akira', 'Alien Collection', "The 'Burbs"])
 
     def test_equal_titles_keep_kodis_order(self):
         a, b = movie(1, 'The Thing', 1982), movie(2, 'Thing', 1951)

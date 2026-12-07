@@ -75,6 +75,22 @@ class PanelFactsTest(unittest.TestCase):
         self.assertIn('self.kind.explores and PANEL_FACTS', src)
 
 
+class TitleOrderTest(unittest.TestCase):
+    def test_burbs_files_under_b_without_a_collection(self):
+        kind = mock.MagicMock()
+        kind.name = 'movies'
+        titles = ["The 'Burbs", 'Akira', 'The Accountant', 'Heat', '2 Fast', '10 Things', 'Brazil']
+        items = [mock.MagicMock(sorttitle=t.lower(), title=t) for t in titles]
+        out = [m.title for m in W.in_title_order(kind, items)]
+        self.assertEqual(out, ['2 Fast', '10 Things', 'The Accountant', 'Akira', 'Brazil', "The 'Burbs", 'Heat'])
+
+    def test_albums_keep_their_order(self):
+        kind = mock.MagicMock()
+        kind.name = 'music'
+        items = ['b', 'a']
+        self.assertEqual(W.in_title_order(kind, items), items)
+
+
 class LeavesToHomeTest(unittest.TestCase):
     def test_only_back_from_home_keeps_the_cover(self):
         self.assertTrue(W.leaves_to_home('exit'))

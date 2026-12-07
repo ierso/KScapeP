@@ -19,6 +19,9 @@ def is_set(item):
     return getattr(item, 'movieid', 0) < 0
 
 
+PUNCTUATION = ''.join(chr(c) for c in range(0x21, 0x7f) if not chr(c).isalnum()) + '\u2018\u2019\u201c\u201d\u2026\u00bf\u00a1'
+
+
 def set_id(item):
     return -item.movieid
 
@@ -30,12 +33,10 @@ def sort_key(title):
 
 
 def order_key(sort_title):
-    """Where an already article-stripped title (sort_key) falls on the wall, as Kodi lists them:
-    case and accents aside, digits by value ('2 Fast' before '10 Things'), and a title that
-    starts with punctuation ("'Burbs") before any number or letter."""
-    s = R.fold(sort_title)
-    lead = 0 if s[:1].isalnum() else -1
-    return (lead, *(int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)))
+    """Where an already article-stripped title (sort_key) falls on the wall: case, accents and leading
+    punctuation aside ("The 'Burbs" files under B), digits by value ('2 Fast' before '10 Things')."""
+    s = R.fold(sort_title).lstrip(PUNCTUATION)
+    return tuple(int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s))
 
 
 def set_cover(setid, members, info, count_text):

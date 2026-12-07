@@ -117,9 +117,12 @@ def load_library(kind):
 
 
 def in_title_order(kind, items):
-    """KScapeP: movies and TV shows by title as a French reader expects when Kodi is in French
-    (regional.in_title_order); Kodi's own order otherwise, and always for albums."""
-    return R.in_title_order(items) if kind.name in ('movies', 'tv') else items
+    """KScapeP: movies and TV shows in one A-Z by title, whatever Kodi's own order (albums keep it)."""
+    if kind.name not in ('movies', 'tv'):
+        return items
+    # KScapeP: one A-Z everywhere (the, a, an and leading punctuation ignored: "The 'Burbs" under B);
+    # Kodi's own order has it first, and lists every "A ..." title under A
+    return sorted(items, key=lambda m: MS.order_key(MS.sort_key(getattr(m, 'sorttitle', '') or m.title)))
 
 
 def view_key(kind):
