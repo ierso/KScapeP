@@ -391,6 +391,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
             entries += [('rename', tr(32159))]
             if self.store.is_smart(self.cid):
                 entries += [('smart', tr(collectionui.S_CHANGE_SMART))]
+                entries += self._hide_entry()
             entries += [('delete', tr(32160))]
         if self.cid == 'new':
             entries.append(('days', tr(32173).format(self.days)))
@@ -419,12 +420,28 @@ class CollectionsWindow(xbmcgui.WindowXML):
                 self.store.delete(self.cid)
                 self.cid = self.collections[i - 1][0]           # the tab to its left
                 self._refresh()
+        elif choice == 'hide':
+            self.store.set_excluded(self.cid, not self.store.excluded(self.cid))
+            collectionui.SP.invalidate()                 # the main wall re-reads the playlist when it reopens
+            self._refresh()
         elif choice == 'smart':
             if collectionui.change_playlist(self.kind, self.store, self.cid):
                 self._refresh()
         elif choice == 'days':
             self._choose_days()
         return None
+
+    def _hide_entry(self):
+        """Hide from Main Movies (or Main TV Shows): On / Off beside it, and a note when the smart playlist
+        behind the collection is gone (nothing is hidden then). Only where the library has smart playlists."""
+        if not collectionui.SP.supports(self.kind.name):
+            return []
+        on = self.store.excluded(self.cid)
+        value = menu.on_off(on)
+        if not collectionui.SP.exists(self.store.smart(self.cid)):
+            value = f'{value} · {tr(collectionui.S_PLAYLIST_MISSING)}'
+        label = collectionui.S_HIDE_MAIN_TV if self.kind.name == 'tv' else collectionui.S_HIDE_MAIN
+        return [('hide', tr(label), value, on)]
 
     def _choose_days(self):
         options = [tr(32174).format(d) for d in C.NEW_DAYS_CHOICES]

@@ -244,11 +244,15 @@ class Store:
     """The user's collections, saved to `path` after every change.
 
     {'version': 1, 'next': 3, 'collections': [{'id': 'c1', 'name': 'Watch Soon', 'members': [...]},
-                                              {'id': 'c2', 'name': 'Global', 'members': [], 'smart': '<.xsp path>'}]}
+                                              {'id': 'c2', 'name': 'Global', 'members': [], 'smart': '<.xsp path>',
+                                               'exclude_from_main': true}]}
 
     A collection with a 'smart' path is a Smart Playlist collection: Kodi's playlist says what is in it
     (smartplaylist.py), so its members are never stored or edited. Files saved before there were any
     have no 'smart' and load as the manual collections they are.
+
+    'exclude_from_main' (only ever written when true) keeps a collection's titles off the Main Movies
+    wall and list (window._base); they still show in the collection itself, Search and Explore.
     """
 
     def __init__(self, path):
@@ -278,6 +282,8 @@ class Store:
         for item, c in zip(self.items, [c for c in data.get('collections') or [] if c.get('id')]):
             if c.get('smart'):
                 item['smart'] = str(c['smart'])
+            if c.get('exclude_from_main') is True:
+                item['exclude_from_main'] = True
         self.next = max([int(data.get('next') or 1)] + [int(c['id'][1:]) + 1 for c in self.items
                                                          if c['id'][1:].isdigit()])
 
@@ -330,6 +336,25 @@ class Store:
 
     def is_smart(self, cid):
         return bool(self.smart(cid))
+
+    def excluded(self, cid):
+        """Whether collection `cid` is kept off the main wall (False for an unknown one)."""
+        return bool((self.get(cid) or {}).get('exclude_from_main'))
+
+    def set_excluded(self, cid, excluded):
+        """Keep collection `cid` off the main wall, or let it back on. The key is stored only while on."""
+        c = self.get(cid)
+        if c is None or bool(c.get('exclude_from_main')) == bool(excluded):
+            return
+        if excluded:
+            c['exclude_from_main'] = True
+        else:
+            c.pop('exclude_from_main', None)
+        self.save()
+
+    def excluded_ids(self):
+        """Ids of the collections kept off the main wall, in tab order."""
+        return [c['id'] for c in self.items if c.get('exclude_from_main')]
 
     def manual(self):
         """The collections whose members are picked by hand."""

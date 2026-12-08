@@ -2129,3 +2129,15 @@ msgstr ""
 msgctxt "#32608"
 msgid "Top = leftmost tab · Bottom = rightmost tab"
 msgstr ""
+
+msgctxt "#32609"
+msgid "Hide from Main Movies"
+msgstr ""
+
+msgctxt "#32610"
+msgid "Hide from Main TV Shows"
+msgstr ""
+
+msgctxt "#32611"
+msgid "playlist missing"
+msgstr ""

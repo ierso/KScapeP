@@ -22,6 +22,7 @@ S_ADD_HEADING = 32172
 S_COLLECTIONS = 32150
 S_SYSTEM, S_YOURS, S_CREATE = 32593, 32594, 32595
 S_MANUAL, S_SMART, S_PICK_SMART, S_NO_SMART, S_CHANGE_SMART = 32596, 32597, 32598, 32599, 32600
+S_HIDE_MAIN, S_HIDE_MAIN_TV, S_PLAYLIST_MISSING = 32609, 32610, 32611
 S_REORDER, S_MOVE_UP, S_MOVE_DOWN, S_DONE, S_MOVE_HEADING, S_REORDER_HEADING = 32601, 32602, 32603, 32604, 32605, 32606
 
 
@@ -88,6 +89,23 @@ def members(cid, st, library, shown, days=None, kind=None):
             found.sort(key=lambda p: MS.title_sort_key(p[0]), reverse=order == 'descending')
         return found                # any other order the playlist names (year, rating, random...) is kept
     return C.resolve(c['members'], library, shown)
+
+
+def excluded_keys(kind, st, library):
+    """Keys of the library items in the collections kept off the main wall (Hide from Main Movies): every
+    copy of a title the collection lists, so it is taken out before duplicate copies are merged. A
+    smart playlist that is gone, or lists nothing, adds none (it is simply not excluding anything)."""
+    out = set()
+    for cid in st.excluded_ids():
+        c = st.get(cid)
+        if c is None:
+            continue
+        if c.get('smart'):
+            pairs = C.resolve_ids(SP.item_ids(c['smart'], kind.name), library, library)
+        else:
+            pairs = C.resolve(c['members'], library, library)
+        out.update(m.key for m, _ in pairs)
+    return out
 
 
 def ask_name(previous=''):

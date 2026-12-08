@@ -1088,8 +1088,8 @@ class WallWindow(xbmcgui.WindowXML):
 
     def _after_collections(self):
         """A collection may have changed in an overlay (list view, search results)."""
-        if self.store.poll() and self.collection is not None:
-            with self.lock:
+        if self.store.poll() and (self.collection is not None or self._is_main()):
+            with self.lock:           # a collection's own members, or what the main wall hides, may have changed
                 self._apply_library(self.all_movies)
 
     def _collect(self, item):
@@ -1582,7 +1582,16 @@ class WallWindow(xbmcgui.WindowXML):
             return self.kind.visible(MS.members_of(items, self.movie_set))
         if self.favourites_only:
             items = [m for m in items if self.favs.contains(m)]
+        elif self._is_main():
+            hidden = collectionui.excluded_keys(self.kind, self.store, items)
+            if hidden:                  # Hide from Main Movies: out before copies are merged into covers
+                items = [m for m in items if m.key not in hidden]
         return self.kind.visible(items)
+
+    def _is_main(self):
+        """The library's own wall: not favourites, a collection, a movie set or an Explore wall."""
+        return (not self.favourites_only and self.collection is None and self.movie_set is None
+                and not self.nested)
 
     # Library data is fetched on background threads (a large library takes tens of seconds) and
     # applied under the lock, so the wall stays responsive while it loads.

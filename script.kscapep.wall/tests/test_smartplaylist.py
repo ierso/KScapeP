@@ -340,6 +340,47 @@ class UiTest(unittest.TestCase):
                 mock.patch.object(SP, '_default_rpc', side_effect=AssertionError('not asked')):
             self.assertEqual(self.ui.members(cid, self.st, lib, lib, None, self.kind), [])
 
+    def test_excluded_keys_cover_every_copy_the_playlist_lists(self):
+        kids = self.st.create_smart('Family', DIR + 'kids.xsp')
+        self.st.create_smart('Global', DIR + 'World.xsp')              # not excluded: adds nothing
+        self.st.set_excluded(kids, True)
+        lib = [movie(1, 'Akira'), movie(2, 'Brazil'), movie(3, 'Casino'), movie(4, 'Brazil')]
+        with mock.patch.object(SP, 'item_ids', return_value=[2, 4, 99]) as ids:
+            self.assertEqual(self.ui.excluded_keys(self.kind, self.st, lib), {2, 4})
+        ids.assert_called_once_with(DIR + 'kids.xsp', 'movies')
+
+    def test_excluded_keys_with_nothing_excluded_asks_nothing(self):
+        self.st.create_smart('Global', DIR + 'World.xsp')
+        with mock.patch.object(SP, 'item_ids', side_effect=AssertionError('not asked')):
+            self.assertEqual(self.ui.excluded_keys(self.kind, self.st, [movie(1, 'Akira')]), set())
+
+    def test_excluded_keys_with_a_missing_or_empty_playlist_exclude_nothing(self):
+        gone = self.st.create_smart('Gone', DIR + 'gone.xsp')
+        empty = self.st.create_smart('Empty', DIR + 'empty.xsp')
+        self.st.set_excluded(gone, True)
+        self.st.set_excluded(empty, True)
+        lib = [movie(1, 'Akira')]
+        with mock.patch.object(SP, '_default_read', return_value=''), \
+                mock.patch.object(SP, '_default_rpc', side_effect=AssertionError('not asked')):
+            self.assertEqual(self.ui.excluded_keys(self.kind, self.st, lib), set())
+        with mock.patch.object(SP, 'item_ids', return_value=[]):
+            self.assertEqual(self.ui.excluded_keys(self.kind, self.st, lib), set())
+
+    def test_excluded_manual_collection_uses_its_members(self):
+        soon = self.st.create('Soon')
+        a, b = movie(1, 'Akira'), movie(2, 'Brazil')
+        self.st.add(soon, C.member_key(b))
+        self.st.set_excluded(soon, True)
+        self.assertEqual(self.ui.excluded_keys(self.kind, self.st, [a, b]), {2})
+
+    def test_excluded_keys_use_the_kind_for_the_playlist(self):
+        self.kind.name = 'tv'
+        cid = self.st.create_smart('Kids shows', DIR + 'Shows.xsp')
+        self.st.set_excluded(cid, True)
+        with mock.patch.object(SP, 'item_ids', return_value=[]) as ids:
+            self.ui.excluded_keys(self.kind, self.st, [])
+        ids.assert_called_once_with(DIR + 'Shows.xsp', 'tv')
+
     def test_add_to_collection_lists_manual_ones_only(self):
         manual = self.st.create('Soon')
         self.st.create_smart('Global', DIR + 'World.xsp')

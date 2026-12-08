@@ -282,5 +282,89 @@ class WallTest(unittest.TestCase):
         self.assertGreater(max(ease_out_back(i / 100) for i in range(101)), 1.05)   # overshoots
 
 
+class MainMoviesExclusionTest(unittest.TestCase):
+    """WallWindow._base: Hide from Main Movies applies to the library's own wall only."""
+
+    def setUp(self):
+        import importlib
+        import tempfile
+        from types import SimpleNamespace
+        from unittest import mock
+        from resources.lib import collectionmodel as C
+        from resources.lib import smartplaylist as SP
+        mods = {n: mock.MagicMock() for n in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcvfs')}
+        mods['xbmcgui'].WindowXML = type('WindowXML', (), {})
+        mods['xbmcvfs'].translatePath.return_value = tempfile.gettempdir() + '/'
+        patch = mock.patch.dict(sys.modules, mods)
+        patch.start()
+        self.addCleanup(patch.stop)
+        for name in ('window', 'collectionui'):
+            sys.modules.pop(f'resources.lib.{name}', None)
+            self.addCleanup(sys.modules.pop, f'resources.lib.{name}', None)
+        self.W = importlib.import_module('resources.lib.window')
+        self.dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.dir.cleanup)
+        self.store = C.Store(os.path.join(self.dir.name, 'c.json'))
+        self.family = self.store.create_smart('Family', 'special://videoplaylists/Family.xsp')
+        self.store.set_excluded(self.family, True)
+        kind = mock.MagicMock()
+        kind.name = 'movies'
+        kind.visible = merge_duplicates
+        self.ns = SimpleNamespace(kind=kind, store=self.store, collection=None, movie_set=None, favourites_only=False,
+                                  nested=False, new_days=30, favs=mock.MagicMock())
+        self.ns._is_main = lambda: self.W.WallWindow._is_main(self.ns)
+
+        def film(i, title, file):
+            return Movie(i, title, title.lower(), 2000, frozenset(), frozenset(), (), 0, frozenset(), f'p{i}', '', 6000,
+                         0.0, file=file, uid=f'tmdb:{title.lower()}')
+        self.items = [film(1, 'Akira', '/m/akira.mkv'), film(2, 'Bambi', '/m/kids/bambi.mkv'),
+                      film(3, 'Casino', '/m/casino.mkv'), film(4, 'Casino', '/m/kids/casino.mkv')]
+        self.ids = mock.patch.object(SP, 'item_ids', return_value=[2, 4])
+        self.ids.start()
+        self.addCleanup(self.ids.stop)
+
+    def base(self):
+        return [m.title for m in self.W.WallWindow._base(self.ns, self.items)]
+
+    def test_main_wall_leaves_out_the_excluded_collection(self):
+        self.assertEqual(self.base(), ['Akira', 'Casino'])
+
+    def test_a_copy_elsewhere_keeps_the_film_on_the_wall(self):
+        shown = self.W.WallWindow._base(self.ns, self.items)
+        self.assertEqual([m.key for m in shown if m.title == 'Casino'], [3])      # the kids copy is gone, not the film
+
+    def test_turning_it_off_brings_the_titles_back(self):
+        self.store.set_excluded(self.family, False)
+        self.assertEqual(self.base(), ['Akira', 'Bambi', 'Casino'])
+
+    def test_a_collection_wall_still_lists_its_members(self):
+        from unittest import mock
+        from resources.lib import smartplaylist as SP
+        self.ns.collection = self.family
+        with mock.patch.object(SP, 'title_order', return_value=None):
+            self.assertEqual(self.base(), ['Bambi', 'Casino'])
+
+    def test_explore_wall_movie_set_and_favourites_are_not_filtered(self):
+        self.ns.nested = True                                       # opened by Explore from another view
+        self.assertEqual(self.base(), ['Akira', 'Bambi', 'Casino'])
+        self.ns.nested, self.ns.favourites_only = False, True
+        self.ns.favs.contains.return_value = True
+        self.assertEqual(self.base(), ['Akira', 'Bambi', 'Casino'])
+
+    def test_search_and_explore_read_the_whole_library(self):
+        """The list view's Search library and Explore options are kind.visible(all_movies), never _base."""
+        self.assertEqual(sorted(m.key for m in self.ns.kind.visible(self.items)), [1, 2, 3])
+
+    def test_a_missing_playlist_leaves_the_wall_whole(self):
+        self.ids.stop()
+        from unittest import mock
+        from resources.lib import smartplaylist as SP
+        with mock.patch.object(SP, '_default_read', return_value=''), \
+                mock.patch.object(SP, '_default_rpc', side_effect=AssertionError('not asked')):
+            SP.invalidate()
+            self.assertEqual(self.base(), ['Akira', 'Bambi', 'Casino'])
+        self.ids.start()
+
+
 if __name__ == '__main__':
     unittest.main()

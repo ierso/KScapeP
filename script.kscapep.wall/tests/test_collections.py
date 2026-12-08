@@ -123,6 +123,38 @@ class StoreTest(unittest.TestCase):
         self.assertEqual(st.get('c4')['members'], ['/m/1.mkv'])
         self.assertEqual(st.create('Next'), 'c5')
 
+    def test_exclude_from_main_round_trips_and_is_off_by_default(self):
+        st = C.Store(self.path)
+        a, b, c = st.create('Manual'), st.create_smart('Family', 'special://videoplaylists/Family.xsp'), st.create('Third')
+        self.assertEqual((st.excluded(a), st.excluded(b), st.excluded_ids()), (False, False, []))
+        st.set_excluded(c, True)
+        st.set_excluded(b, True)
+        again = C.Store(self.path)
+        self.assertEqual(again.excluded_ids(), [b, c])                 # tab order
+        self.assertTrue(again.excluded(b))
+        self.assertEqual(again.smart(b), 'special://videoplaylists/Family.xsp')   # the rest is kept
+        again.set_excluded(b, False)
+        self.assertNotIn('exclude_from_main', again.get(b))            # stored only while on
+        self.assertEqual(C.Store(self.path).excluded_ids(), [c])
+
+    def test_exclusion_survives_other_changes_and_unknown_ids_are_safe(self):
+        st = C.Store(self.path)
+        a = st.create_smart('Family', 'x.xsp')
+        st.set_excluded(a, True)
+        st.rename(a, 'Kids')
+        st.create('Later')
+        st.move(a, 1)
+        self.assertEqual(C.Store(self.path).excluded_ids(), [a])
+        st.set_excluded('c99', True)                                   # no such collection: nothing happens
+        self.assertFalse(st.excluded('c99'))
+        self.assertEqual(st.excluded_ids(), [a])
+
+    def test_files_without_the_key_load_as_not_excluded(self):
+        os.makedirs(os.path.dirname(self.path))
+        with open(self.path, 'w') as f:
+            f.write('{"collections": [{"id": "c1", "name": "Old", "members": [], "exclude_from_main": "yes"}]}')
+        self.assertEqual(C.Store(self.path).excluded_ids(), [])       # only a real true counts
+
     def test_broken_file_is_empty(self):
         os.makedirs(os.path.dirname(self.path))
         with open(self.path, 'w') as f:
