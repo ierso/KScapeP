@@ -3,6 +3,7 @@
 TV) has its own collections."""
 import os
 
+import xbmc
 import xbmcaddon
 import xbmcgui
 import xbmcvfs
@@ -33,8 +34,16 @@ def store(kind):
     return C.Store(os.path.join(FOLDER, name))
 
 
-def builtins(kind):
-    return C.BUILTINS.get(kind.name, C.BUILTIN)
+def tab_shown(cid):
+    """Whether built-in tab `cid` shows: unless Skin Settings > Collections has hidden it."""
+    try:
+        return not xbmc.getCondVisibility(f'Skin.HasSetting({C.HIDE_SETTINGS[cid]})')
+    except Exception:
+        return True
+
+
+def builtins(kind, pinned=()):
+    return C.visible_builtins(kind.name, tab_shown, pinned)
 
 
 def new_days():
@@ -45,10 +54,12 @@ def new_days():
     return days if days > 0 else C.DEFAULT_NEW_DAYS
 
 
-def all_collections(kind, st):
+def all_collections(kind, st, pinned=()):
     """[(id, name, built in)] in display order: New, Paused, Played (no Paused for music), then
-    the user's own."""
-    return [(cid, tr(NAMES[cid]), True) for cid in builtins(kind)] + [(c['id'], c['name'], False) for c in st.items]
+    the user's own. Built-in tabs switched off in Settings are left out (`pinned` ones stay); with
+    no collections at all they all come back, so the view is never empty."""
+    out = [(cid, tr(NAMES[cid]), True) for cid in builtins(kind, pinned)] + [(c['id'], c['name'], False) for c in st.items]
+    return out or [(cid, tr(NAMES[cid]), True) for cid in C.BUILTINS.get(kind.name, C.BUILTIN)]
 
 
 def name_of(cid, st):

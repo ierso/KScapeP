@@ -307,3 +307,31 @@ msgstr "Afficher les cartes de vues au-dessus de Films et Séries"
 msgctxt "#31093"
 msgid "KScape (Kaleidescape font)"
 msgstr "KScape (police Kaleidescape)"
+
+msgctxt "#31094"
+msgid "Collections"
+msgstr "Collections"
+
+msgctxt "#31095"
+msgid "Which tabs the Collections view shows. Hiding a tab only removes it from that view."
+msgstr "Les onglets affichés par la vue Collections. Masquer un onglet le retire seulement de cette vue."
+
+msgctxt "#31096"
+msgid "Show the New tab"
+msgstr "Afficher l'onglet Nouveautés"
+
+msgctxt "#31097"
+msgid "Show the Paused tab"
+msgstr "Afficher l'onglet En pause"
+
+msgctxt "#31098"
+msgid "Show the Played tab"
+msgstr "Afficher l'onglet Vus"
+
+msgctxt "#31099"
+msgid "Show the Scenes tab"
+msgstr "Afficher l'onglet Scènes"
+
+msgctxt "#31100"
+msgid "Show the Demo Scripts tab"
+msgstr "Afficher l'onglet Scripts de démo"

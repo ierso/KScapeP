@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Skin settings window (WINDOW_SKIN_SETTINGS). Kodi contract: none; all ids here are KScape's own.
-     Categories on the left (9100), the selected one's settings on the right (9201-9205):
+     Categories on the left (9100), the selected one's settings on the right (9201-9206):
      General      Skin.HasSetting(ReducedMotion)
      Colours      the theme's main and highlight colour, picked by script.kscapep.wall (colours.py), which
                   sets Kodi's skin colours setting (colors/*.xml, made by tools/gen_colors.py)
      Home         Skin.HasSetting(HomeNoArtwork | HomeNoCaption)
+     Collections  Skin.HasSetting(HideTabNew | HideTabPaused | HideTabPlayed | HideTabScenes | HideTabDemos):
+                  a built-in tab of the Collections view is hidden while its setting is on (read by
+                  script.kscapep.wall, collectionui.tab_shown); off, the default, shows every tab
      Movie versions  Skin.HasSetting(KScapeHideFormatBadges | KScapePrefer3D),
                   Skin.String(KScapeVersionPreference) (versionsui.py)
      Display & aspect ratio  Skin.String(KScapeAspect | KScapeScopeRows | KScapeVOffset | KScapeHOffset |
@@ -46,6 +49,7 @@
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),home)">9203</onright>
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),versions)">9204</onright>
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),display)">9205</onright>
+				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),collections)">9206</onright>
 				<scrolltime>0</scrolltime>
 				<itemlayout width="400" height="72">
 					<control type="image">
@@ -103,6 +107,11 @@
 						<label>$LOCALIZE[31042]</label>
 						<property name="id">home</property>
 						<onclick>SetFocus(9203)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31094]</label>
+						<property name="id">collections</property>
+						<onclick>SetFocus(9206)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[31066]</label>
@@ -416,6 +425,113 @@
 					<textcolor>kscape_text</textcolor>
 					<label>$LOCALIZE[31076]</label>
 					<onclick>RunScript(script.kscapep.wall,display,preview)</onclick>
+				</control>
+			</control>
+			<control type="label">
+				<left>440</left>
+				<top>88</top>
+				<width>1040</width>
+				<height>110</height>
+				<font>kscape_small</font>
+				<textcolor>kscape_text_dim</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31095]</label>
+				<visible>String.IsEqual(Container(9100).ListItem.Property(id),collections)</visible>
+			</control>
+			<control type="grouplist" id="9206">
+				<left>440</left>
+				<top>206</top>
+				<width>1040</width>
+				<height>580</height>
+				<orientation>vertical</orientation>
+				<itemgap>8</itemgap>
+				<onleft>9100</onleft>
+				<onright>9100</onright>
+				<visible>String.IsEqual(Container(9100).ListItem.Property(id),collections)</visible>
+				<control type="radiobutton" id="151">
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31096]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>!Skin.HasSetting(HideTabNew)</selected>
+					<onclick>Skin.ToggleSetting(HideTabNew)</onclick>
+				</control>
+				<control type="radiobutton" id="152">
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31097]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>!Skin.HasSetting(HideTabPaused)</selected>
+					<onclick>Skin.ToggleSetting(HideTabPaused)</onclick>
+				</control>
+				<control type="radiobutton" id="153">
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31098]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>!Skin.HasSetting(HideTabPlayed)</selected>
+					<onclick>Skin.ToggleSetting(HideTabPlayed)</onclick>
+				</control>
+				<control type="radiobutton" id="154">
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31099]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>!Skin.HasSetting(HideTabScenes)</selected>
+					<onclick>Skin.ToggleSetting(HideTabScenes)</onclick>
+				</control>
+				<control type="radiobutton" id="155">
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31100]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>!Skin.HasSetting(HideTabDemos)</selected>
+					<onclick>Skin.ToggleSetting(HideTabDemos)</onclick>
 				</control>
 			</control>
 		</control>

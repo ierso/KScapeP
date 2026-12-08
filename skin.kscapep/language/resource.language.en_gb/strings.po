@@ -307,3 +307,31 @@ msgstr ""
 msgctxt "#31093"
 msgid "KScape (Kaleidescape font)"
 msgstr ""
+
+msgctxt "#31094"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#31095"
+msgid "Which tabs the Collections view shows. Hiding a tab only removes it from that view."
+msgstr ""
+
+msgctxt "#31096"
+msgid "Show the New tab"
+msgstr ""
+
+msgctxt "#31097"
+msgid "Show the Paused tab"
+msgstr ""
+
+msgctxt "#31098"
+msgid "Show the Played tab"
+msgstr ""
+
+msgctxt "#31099"
+msgid "Show the Scenes tab"
+msgstr ""
+
+msgctxt "#31100"
+msgid "Show the Demo Scripts tab"
+msgstr ""

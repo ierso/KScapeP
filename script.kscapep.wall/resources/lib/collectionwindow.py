@@ -66,6 +66,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
         super().__init__(*args)
         self.kind = kwargs['kind']
         self.start_cid = kwargs.get('cid')           # open on this collection (e.g. View Scenes)
+        self.pinned = {self.start_cid} if self.start_cid else set()   # tabs shown even if switched off in Settings
         self.start_key = kwargs.get('focus')         # with this row under the band
 
     # ---- lifecycle -------------------------------------------------------------------------
@@ -157,12 +158,12 @@ class CollectionsWindow(xbmcgui.WindowXML):
 
     def _fill_tabs(self):
         shown = self._shown()
-        self.collections = collectionui.all_collections(self.kind, self.store)
+        self.collections = collectionui.all_collections(self.kind, self.store, self.pinned)
         ids = [c[0] for c in self.collections]
         if self.cid not in ids:
-            self.cid = 'new'
+            self.cid = ids[0]                    # a tab switched off in Settings: the first one shown
         items = []
-        last_builtin = max(i for i, c in enumerate(self.collections) if c[2])
+        last_builtin = max((i for i, c in enumerate(self.collections) if c[2]), default=-1)
         for i, (cid, name, builtin) in enumerate(self.collections):
             li = xbmcgui.ListItem(name, offscreen=True)
             li.setProperties({'count': str(self._scene_total() if cid == 'scenes' else len(self._members(cid, shown))), 'builtin': '1' if builtin else '',
@@ -379,6 +380,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
                 did = S.new_script(self.scenes)
                 if did:
                     self.cid = 'demos'
+                    self.pinned.add('demos')
                     self._refresh()
                     return ('script', S.Row('script', self.scenes.script(did), '', '', ''))
             return None
@@ -462,6 +464,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
                 if found:
                     self.expanded.add(found['dbid'])
                 self.cid = 'scenes'
+                self.pinned.add('scenes')
                 self._fill_tabs()
                 self._fill_movies(focus_key=target)
                 self.setFocusId(MOVIES)

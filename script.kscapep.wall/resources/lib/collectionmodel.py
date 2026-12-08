@@ -29,6 +29,20 @@ SPECIAL = ('scenes', 'demos')        # built in too, but listing scenes and Demo
 BUILTINS = {'movies': BUILTIN + SPECIAL, 'music': ('new', 'played'), 'tv': BUILTIN + SPECIAL}
 
 
+# Skin settings (Skin Settings > Collections) that hide each built-in tab; all off by default, so
+# every tab shows unless the user switches one off.
+HIDE_SETTINGS = {'new': 'HideTabNew', 'paused': 'HideTabPaused', 'played': 'HideTabPlayed',
+                 'scenes': 'HideTabScenes', 'demos': 'HideTabDemos'}
+
+
+def visible_builtins(kind_name, shown, pinned=()):
+    """The built-in tabs of a library the user has not hidden, in their order. `shown(cid)` says whether
+    a tab's setting is on; `pinned` tabs stay (one opened on purpose, e.g. View Scenes). Hiding only
+    takes the tab out of the Collections view: the features behind it (scenes, resume, watched) are
+    not touched."""
+    return tuple(c for c in BUILTINS.get(kind_name, BUILTIN) if c in pinned or shown(c))
+
+
 def is_builtin(cid):
     """Built-in collections cannot be renamed, deleted or filled by hand."""
     return cid in BUILTIN or cid in SPECIAL
