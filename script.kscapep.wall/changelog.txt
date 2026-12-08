@@ -1,3 +1,16 @@
+[B]0.25.0[/B] (08-12-2026)
+- First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
+- New: collections can follow one of Kodi's smart playlists (movies or TV shows) and stay in step with your library. In Collections, press C and choose New collection to pick Manual or Smart Playlist, or Change smart playlist to relink one.
+- New: Hide from Main Movies, in a smart collection's tab menu. Its titles are kept off the main wall and list but still appear in the collection, Search and Explore. If the playlist is missing, the menu says so and nothing is hidden.
+- New: Reorder collections (press C in Collections), with a dialog that shows the new tab order as you move things.
+- New: the built-in collection tabs can be hidden from Skin Settings.
+- Titles now sort in one A-Z order everywhere (wall, list, collections and smart playlists sorted by title). "The", "A", "An" and leading punctuation are ignored.
+- The wall's focus panel now shows only the title and synopsis. Resolution and TMDB / Tomatometer scores are in the details view.
+- Fixed: the cover wall no longer flashes when entering or leaving the list view.
+- Fixed: the movie list sort order, and the A-Z sort key for titles in grouped collections.
+- The add-on's background services only run while KScapeP is the active skin.
+- Dialogs and panels are scaled the same way as in the original KScape.
+
 [B]0.24.1[/B] (12-11-2026)
 - Correction : dans le New wall test, en remontant depuis le bas du mur, les lignes du bas s'effaçaient une par une. Le réservoir de cases recyclées est passé de 6 à 7 lignes pour le mur jointif.
 - La cause : le réservoir est centré sur la caméra, ce qui laissait deux lignes d'avance au-dessus et aucune en dessous. Comme les jaquettes sont replacées pour la position visée pendant que le mur glisse encore, celles du bas étaient déjà recyclées vers le haut alors qu'on les voyait toujours. La descente, elle, avait sa ligne d'avance : c'est pour cela que le défaut ne se voyait que vers le haut.

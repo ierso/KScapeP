@@ -1,3 +1,8 @@
+[B]0.25.0[/B] (08-12-2026)
+- First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
+- Version aligned with the wall add-on: smart playlist collections, Hide from Main Movies, the restored Home view cards and the new Blue - Amber default theme.
+- Skin Settings can now show or hide the built-in collection tabs (New, Paused, Played, Scenes, Demo Scripts) and turn on the Home view cards ("Show the view cards above Movies and TV Shows" under Home screen), which are off by default.
+
 [B]0.24.1[/B] (12-11-2026)
 - Version alignée sur l'add-on du mur (lignes du bas qui s'effaçaient en remontant).
 
