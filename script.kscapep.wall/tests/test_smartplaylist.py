@@ -125,6 +125,35 @@ class ItemIdsTest(unittest.TestCase):
         self.assertEqual(SP.item_ids(self.path, 'movies', rpc, read, now=2.0), [7, 3, 12])
 
 
+def xsp_ordered(field, direction='ascending'):
+    order = f'<order direction="{direction}">{field}</order>' if field else ''
+    return f'<smartplaylist type="movies"><name>X</name><match>all</match>{order}</smartplaylist>'
+
+
+class TitleOrderTest(unittest.TestCase):
+    def test_which_playlists_are_in_title_order(self):
+        self.assertEqual(SP.title_direction(xsp_ordered('sorttitle')), 'ascending')
+        self.assertEqual(SP.title_direction(xsp_ordered('title', 'descending')), 'descending')
+        self.assertEqual(SP.title_direction(xsp_ordered('')), 'ascending')           # none: the library's title order
+        for field in ('year', 'rating', 'dateadded', 'random', 'playcount', 'lastplayed', 'originaltitle'):
+            self.assertIsNone(SP.title_direction(xsp_ordered(field)), field)
+
+    def test_parse_order(self):
+        self.assertEqual(SP.parse_order(xsp_ordered('Year', 'Descending')), ('year', 'descending'))
+        self.assertEqual(SP.parse_order('not xml'), ('', 'ascending'))
+
+    def test_title_order_comes_with_the_evaluation(self):
+        SP.invalidate()
+        path = DIR + 'X.xsp'
+        files = {path: xsp_ordered('year')}
+        self.assertIsNone(SP.title_order(path, 'movies', fake_rpc(items={path: []}), files.get))
+        SP.invalidate()
+        files[path] = xsp_ordered('sorttitle')
+        self.assertEqual(SP.title_order(path, 'movies', fake_rpc(items={path: []}), files.get), 'ascending')
+        self.assertIsNone(SP.title_order('', 'movies'))
+        SP.invalidate()
+
+
 class StoreTest(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.TemporaryDirectory()
@@ -263,9 +292,46 @@ class UiTest(unittest.TestCase):
     def test_members_come_from_the_playlist(self):
         cid = self.st.create_smart('Global', DIR + 'World.xsp')
         lib = [movie(1, 'Akira'), movie(2, 'Brazil'), movie(3, 'Casino')]
-        with mock.patch.object(SP, 'item_ids', return_value=[3, 1]):
+        with mock.patch.object(SP, 'item_ids', return_value=[3, 1]), mock.patch.object(SP, 'title_order', return_value=None):
             out = self.ui.members(cid, self.st, lib, lib, None, self.kind)
-        self.assertEqual([m.title for m, _ in out], ['Casino', 'Akira'])
+        self.assertEqual([m.title for m, _ in out], ['Casino', 'Akira'])        # the playlist's own order
+
+    def members_in(self, order, ids):
+        cid = self.st.create_smart('Global', DIR + 'World.xsp')
+        lib = [movie(1, 'Akira'), movie(2, 'Brazil'), movie(3, "The 'Burbs"), movie(4, 'The Accountant'),
+               movie(5, 'An Education'), movie(6, 'Casino')]
+        with mock.patch.object(SP, 'item_ids', return_value=ids), mock.patch.object(SP, 'title_order', return_value=order):
+            return [m.title for m, _ in self.ui.members(cid, self.st, lib, lib, None, self.kind)]
+
+    def test_a_title_ordered_playlist_files_burbs_under_b(self):
+        """Kodi puts The 'Burbs first; the Movies list files it under B, and so does the collection."""
+        out = self.members_in('ascending', [3, 4, 1, 2, 5, 6])
+        self.assertEqual(out, ['The Accountant', 'Akira', 'Brazil', "The 'Burbs", 'Casino', 'An Education'])
+        self.assertLess(out.index('Akira'), out.index("The 'Burbs"))
+        self.assertLess(out.index("The 'Burbs"), out.index('Casino'))
+
+    def test_a_descending_title_playlist_reverses_it(self):
+        out = self.members_in('descending', [1, 2, 3])
+        self.assertEqual(out, ["The 'Burbs", 'Brazil', 'Akira'])
+
+    def test_a_playlist_with_another_order_keeps_it(self):
+        out = self.members_in(None, [3, 6, 1, 5])                    # e.g. by year, rating or random
+        self.assertEqual(out, ["The 'Burbs", 'Casino', 'Akira', 'An Education'])
+
+    def test_same_sort_as_the_movies_list(self):
+        import importlib
+        mods = {n: mock.MagicMock() for n in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcvfs')}
+        mods['xbmcgui'].WindowXML = type('WindowXML', (), {})
+        lib = [movie(1, 'Akira'), movie(2, 'Brazil'), movie(3, "The 'Burbs"), movie(4, 'The Accountant'), movie(6, 'Casino')]
+        with mock.patch.dict(sys.modules, mods):
+            sys.modules.pop('resources.lib.window', None)
+            W = importlib.import_module('resources.lib.window')
+            sys.modules.pop('resources.lib.window', None)
+            kind = mock.MagicMock()
+            kind.name = 'movies'
+            listing = [m.title for m in W.in_title_order(kind, lib)]
+        collection = self.members_in('ascending', [3, 6, 1, 2, 4])
+        self.assertEqual(collection, listing)
 
     def test_a_missing_playlist_gives_an_empty_collection(self):
         cid = self.st.create_smart('Gone', DIR + 'gone.xsp')

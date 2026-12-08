@@ -9,6 +9,7 @@ import xbmcgui
 import xbmcvfs
 
 from . import collectionmodel as C
+from . import moviesets as MS
 from . import smartplaylist as SP
 
 ADDON = xbmcaddon.Addon('script.kscapep.wall')
@@ -80,7 +81,12 @@ def members(cid, st, library, shown, days=None, kind=None):
     if c is None:
         return []
     if c.get('smart'):
-        return C.resolve_ids(SP.item_ids(c['smart'], kind.name if kind else 'movies'), library, shown)
+        name = kind.name if kind else 'movies'
+        found = C.resolve_ids(SP.item_ids(c['smart'], name), library, shown)
+        order = SP.title_order(c['smart'], name)
+        if order:           # in title order: the same A-Z as the Movies list (The 'Burbs under B)
+            found.sort(key=lambda p: MS.title_sort_key(p[0]), reverse=order == 'descending')
+        return found                # any other order the playlist names (year, rating, random...) is kept
     return C.resolve(c['members'], library, shown)
 
 

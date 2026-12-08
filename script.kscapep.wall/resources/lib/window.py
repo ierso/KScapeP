@@ -123,7 +123,7 @@ def in_title_order(kind, items):
         return items
     # KScapeP: one A-Z everywhere (the, a, an and leading punctuation ignored: "The 'Burbs" under B);
     # Kodi's own order has it first, and lists every "A ..." title under A
-    return sorted(items, key=lambda m: MS.order_key(MS.sort_key(getattr(m, 'sorttitle', '') or m.title)))
+    return sorted(items, key=MS.title_sort_key)
 
 
 def view_key(kind):

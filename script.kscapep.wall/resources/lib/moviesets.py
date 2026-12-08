@@ -39,6 +39,13 @@ def order_key(sort_title):
     return tuple(int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s))
 
 
+def title_sort_key(item):
+    """The wall's A-Z key for a movie or show: its sort title without "The", "A" or "An" or leading
+    punctuation ("The 'Burbs" files under B), numbers by value. The main lists and title-ordered
+    collections both sort by it."""
+    return order_key(sort_key(getattr(item, 'sorttitle', '') or item.title))
+
+
 def set_cover(setid, members, info, count_text):
     """The cover standing for `members` (in set order): set artwork, falling back to the first
     movie's poster; the set's synopsis, else how many movies and which years. The genres,

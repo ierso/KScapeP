@@ -54,6 +54,31 @@ def parse(text):
     return (root.get('type') or '').strip(), (root.findtext('name') or '').strip()
 
 
+TITLE_FIELDS = ('', 'title', 'sorttitle')       # a playlist with no order, or ordered by title
+
+
+def parse_order(text):
+    """(field, direction) a smart playlist sorts by: ('', 'ascending') when it names no order."""
+    try:
+        root = ET.fromstring((text or '').strip().encode('utf-8') if isinstance(text, str) else text)
+    except ET.ParseError:
+        return '', 'ascending'
+    order = root.find('order')
+    if order is None:
+        return '', 'ascending'
+    return (order.text or '').strip().lower(), (order.get('direction') or 'ascending').strip().lower()
+
+
+def title_direction(text):
+    """'ascending' / 'descending' when the playlist is in title order (or names none, so the library's
+    own title order), None when it sorts by anything else (year, rating, date added, random...): that
+    order is the playlist's own and stays."""
+    field, direction = parse_order(text)
+    if field not in TITLE_FIELDS:
+        return None
+    return 'descending' if direction == 'descending' else 'ascending'
+
+
 def stem(path):
     return re.sub(r'\.xsp$', '', path.rstrip('/').rsplit('/', 1)[-1], flags=re.I)
 
@@ -110,19 +135,33 @@ def item_ids(path, kind_name, rpc=None, read=None, now=None):
     the memory when the library changes."""
     if not path or kind_name not in ITEM_TYPE:
         return []
+    return list(_evaluate(path, kind_name, rpc, read, now)[0])
+
+
+def title_order(path, kind_name, rpc=None, read=None, now=None):
+    """'ascending' / 'descending' when the playlist at `path` is in title order, else None (see
+    title_direction)."""
+    if not path or kind_name not in ITEM_TYPE:
+        return None
+    return _evaluate(path, kind_name, rpc, read, now)[1]
+
+
+def _evaluate(path, kind_name, rpc, read, now):
     now = time.monotonic() if now is None else now
     hit = _cache.get((path, kind_name))
     if hit and now - hit[0] < TTL:
-        return list(hit[1])
+        return hit[1], hit[2]
     rpc, read = rpc or _default_rpc, read or _default_read
-    ids = []
-    if parse(read(path))[0] == PLAYLIST_TYPE[kind_name]:         # also false when the file is gone
+    ids, order = [], None
+    text = read(path)
+    if parse(text)[0] == PLAYLIST_TYPE[kind_name]:               # also false when the file is gone
+        order = title_direction(text)
         listing = rpc('Files.GetDirectory', {'directory': path, 'media': 'video'}).get('files') or []
         for f in listing:
             if f.get('type') == ITEM_TYPE[kind_name] and str(f.get('id') or '').isdigit() and int(f['id']) > 0:
                 ids.append(int(f['id']))
-    _cache[(path, kind_name)] = (now, ids)
-    return list(ids)
+    _cache[(path, kind_name)] = (now, ids, order)
+    return ids, order
 
 
 def invalidate():
