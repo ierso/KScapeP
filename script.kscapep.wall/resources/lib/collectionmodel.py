@@ -195,6 +195,51 @@ def resolve_ids(ids, library, shown):
     return out
 
 
+# ---- the Reorder collections dialog's focus rules (pure; reorderdialog.py applies them) -------------
+REORDER_ROWS = 12                    # rows script-kscape-reorder.xml has (tools/gen_reorder_xml.py)
+
+
+def arrow_enabled(col, i, n):
+    """Whether row `i` of `n` has its [up] ('up') or [down] ('down') button: none above the first row
+    or below the last (clamped, not wrapped)."""
+    return i > 0 if col == 'up' else i < n - 1
+
+
+def settle(col, i, n):
+    """`col` on row `i`, or the other button when that one is off: focus never rests on a disabled one."""
+    if arrow_enabled(col, i, n):
+        return col, i
+    other = 'down' if col == 'up' else 'up'
+    return (other, i) if arrow_enabled(other, i, n) else (col, i)
+
+
+def reorder_focus(focus, key, n, last='down'):
+    """Where focus goes from `focus` = (col, row) on `key` (up, down, left, right); col is 'up', 'down'
+    or 'done' (row ignored). Up and Down walk the rows, then Done, keeping to the same button where
+    there is one; Left and Right switch between a row's two (`last` is the one Up from Done lands
+    on). Edges clamp."""
+    col, i = focus
+    if key == 'left':
+        return ('up', i) if col == 'down' and arrow_enabled('up', i, n) else focus
+    if key == 'right':
+        return ('down', i) if col == 'up' and arrow_enabled('down', i, n) else focus
+    if key == 'up':
+        if col == 'done':
+            return settle(last, n - 1, n)
+        return settle(col, i - 1, n) if i > 0 else focus
+    if key == 'down':
+        if col == 'done':
+            return focus
+        return settle(col, i + 1, n) if i < n - 1 else ('done', n)
+    return focus
+
+
+def moved_focus(col, i, step, n):
+    """Where focus is after `col`'s button on row `i` swapped the collection `step` places: the same
+    collection's same button on its new row, or its other button if that one is off there."""
+    return settle(col, i + step, n)
+
+
 class Store:
     """The user's collections, saved to `path` after every change.
 
@@ -295,6 +340,20 @@ class Store:
         if c is not None:
             c['name'] = name
             self.save()
+
+    def index(self, cid):
+        return next((i for i, c in enumerate(self.items) if c['id'] == cid), -1)
+
+    def move(self, cid, step):
+        """Move collection `cid` `step` places along the tab bar (-1 left / up, +1 right / down).
+        False at either end, where there is nowhere to go. The order is the list's order, saved."""
+        i = self.index(cid)
+        j = i + step
+        if i < 0 or not 0 <= j < len(self.items):
+            return False
+        self.items[i], self.items[j] = self.items[j], self.items[i]
+        self.save()
+        return True
 
     def delete(self, cid):
         self.items = [c for c in self.items if c['id'] != cid]

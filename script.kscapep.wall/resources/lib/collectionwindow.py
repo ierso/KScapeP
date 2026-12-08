@@ -385,6 +385,8 @@ class CollectionsWindow(xbmcgui.WindowXML):
                     return ('script', S.Row('script', self.scenes.script(did), '', '', ''))
             return None
         entries = [('wall', tr(32167)), ('list', tr(32168)), ('create', tr(32158))]
+        if collectionui.can_reorder(self.store):
+            entries.append(('reorder', tr(collectionui.S_REORDER)))
         if not C.is_builtin(self.cid):
             entries += [('rename', tr(32159))]
             if self.store.is_smart(self.cid):
@@ -402,6 +404,9 @@ class CollectionsWindow(xbmcgui.WindowXML):
             if cid:
                 self.cid = cid
                 self._refresh()
+        elif choice == 'reorder':
+            collectionui.reorder(self.store)
+            self._refresh()                              # the tab bar in its new order, on the same tab
         elif choice == 'rename':
             name = collectionui.ask_name(collectionui.name_of(self.cid, self.store))
             if name:

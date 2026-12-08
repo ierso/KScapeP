@@ -21,6 +21,7 @@ S_ADD_HEADING = 32172
 S_COLLECTIONS = 32150
 S_SYSTEM, S_YOURS, S_CREATE = 32593, 32594, 32595
 S_MANUAL, S_SMART, S_PICK_SMART, S_NO_SMART, S_CHANGE_SMART = 32596, 32597, 32598, 32599, 32600
+S_REORDER, S_MOVE_UP, S_MOVE_DOWN, S_DONE, S_MOVE_HEADING, S_REORDER_HEADING = 32601, 32602, 32603, 32604, 32605, 32606
 
 
 def tr(string_id):
@@ -130,6 +131,55 @@ def change_playlist(kind, st, cid):
     st.set_smart(cid, chosen[1])
     SP.invalidate()
     return True
+
+
+def can_reorder(st):
+    """Reordering needs two or more of the user's collections (manual or smart)."""
+    return len(st.items) >= 2
+
+
+def move_options(st, cid):
+    """['up', 'down'] for collection `cid`, leaving out the one that has nowhere to go."""
+    i, n = st.index(cid), len(st.items)
+    return [o for o, ok in (('up', i > 0), ('down', 0 <= i < n - 1)) if ok]
+
+
+def reorder(st):
+    """Reorder Collections…: the row dialog (reorderdialog.py) for up to REORDER_ROWS collections, the
+    pick-and-move menus (reorder_menu) beyond that. True when the order changed."""
+    if len(st.items) > C.REORDER_ROWS:
+        return reorder_menu(st)
+    from . import reorderdialog
+    return reorderdialog.show(st)
+
+
+def reorder_menu(st):
+    """Reorder Collections… as menus: the user's collections top (leftmost tab) to bottom (rightmost). Pick one,
+    then Move up / Move down for as many places as wanted (the choice stays on the same action, so
+    repeating it is one key press each), Back to return; Done or Back leaves. Saved at every step.
+    Returns True when the order changed."""
+    changed = False
+    at = 0
+    while True:
+        st.poll()
+        n = len(st.items)
+        labels = [f'{i + 1}.  {c["name"]}' for i, c in enumerate(st.items)] + [tr(S_DONE)]
+        i = xbmcgui.Dialog().select(tr(S_REORDER_HEADING), labels, preselect=min(at, n))
+        if i < 0 or i >= n:
+            return changed
+        cid = st.items[i]['id']
+        action = None
+        while True:
+            options = move_options(st, cid)
+            names = {'up': tr(S_MOVE_UP), 'down': tr(S_MOVE_DOWN)}
+            heading = tr(S_MOVE_HEADING).format(st.get(cid)['name'], st.index(cid) + 1, n)
+            j = xbmcgui.Dialog().select(heading, [names[o] for o in options],
+                                        preselect=options.index(action) if action in options else 0)
+            if j < 0:
+                break
+            action = options[j]
+            changed = st.move(cid, -1 if action == 'up' else 1) or changed
+        at = st.index(cid)
 
 
 def keys_of(copies):

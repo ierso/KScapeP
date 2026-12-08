@@ -2097,3 +2097,35 @@ msgstr ""
 msgctxt "#32600"
 msgid "Change smart playlist…"
 msgstr ""
+
+msgctxt "#32601"
+msgid "Reorder collections…"
+msgstr ""
+
+msgctxt "#32602"
+msgid "Move up"
+msgstr ""
+
+msgctxt "#32603"
+msgid "Move down"
+msgstr ""
+
+msgctxt "#32604"
+msgid "Done"
+msgstr ""
+
+msgctxt "#32605"
+msgid "{0}: place {1} of {2} (top is the leftmost tab)"
+msgstr ""
+
+msgctxt "#32606"
+msgid "Reorder collections (top is the leftmost tab)"
+msgstr ""
+
+msgctxt "#32607"
+msgid "Reorder Collections"
+msgstr ""
+
+msgctxt "#32608"
+msgid "Top = leftmost tab · Bottom = rightmost tab"
+msgstr ""
