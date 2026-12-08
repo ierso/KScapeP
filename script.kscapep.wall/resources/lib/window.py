@@ -33,6 +33,7 @@ import xbmcvfs
 
 from . import geometry as G
 from . import badges, cache, collectionui, displayui, menu, modal, perf, ratings, state
+from . import smartplaylist
 from . import explore as E
 from . import moviesets as MS
 from . import regional as R
@@ -462,10 +463,12 @@ class LibraryMonitor(xbmc.Monitor):
 
     def onScanFinished(self, library):
         if library == self.kind.library:
+            smartplaylist.invalidate()          # smart playlist collections follow the library
             self.on_change()
 
     def onCleanFinished(self, library):
         if library == self.kind.library:
+            smartplaylist.invalidate()
             self.on_change()
 
     def onNotification(self, sender, method, data):
@@ -480,6 +483,7 @@ class LibraryMonitor(xbmc.Monitor):
         item = info.get('item', info)
         if not item.get('id'):
             return
+        smartplaylist.invalidate()               # a watched flag or edited tag can change a playlist
         update = method.endswith('OnUpdate') or own
         if item.get('type') in self.kind.child_types:
             if update:
@@ -1425,7 +1429,7 @@ class WallWindow(xbmcgui.WindowXML):
         if item and not MS.is_set(item):              # a set cover is no single movie
             actions += menu.favourite_entries(item, self.favs, self._is_favourite(item))
             actions.append(('collect', tr(collectionui.S_COLLECT)))
-            if self.collection is not None and self.store.get(self.collection):
+            if self.collection is not None and self.store.get(self.collection) and not self.store.is_smart(self.collection):
                 actions.append(('uncollect', tr(32165).format(collectionui.name_of(self.collection, self.store))))
             actions += S.item_entries(self.kind, item, self.scenes)
         actions.append(menu.exit_entry(self))
@@ -1573,7 +1577,7 @@ class WallWindow(xbmcgui.WindowXML):
         share a cover (kinds.visible)."""
         if self.collection is not None:
             shown = self.kind.visible(items)
-            return [m for m, _ in collectionui.members(self.collection, self.store, items, shown, self.new_days)]
+            return [m for m, _ in collectionui.members(self.collection, self.store, items, shown, self.new_days, self.kind)]
         if self.movie_set is not None:
             return self.kind.visible(MS.members_of(items, self.movie_set))
         if self.favourites_only:

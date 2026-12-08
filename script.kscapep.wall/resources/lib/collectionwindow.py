@@ -149,7 +149,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
         if cid == 'demos':
             return [(r, None) for r in S.script_rows(self.scenes)]
         shown = self._shown() if shown is None else shown
-        return collectionui.members(cid, self.store, self.all_movies, shown, self.days)
+        return collectionui.members(cid, self.store, self.all_movies, shown, self.days, self.kind)
 
     def _special(self):
         """'scene' or 'script' when the open collection lists scenes or Demo Scripts."""
@@ -384,7 +384,10 @@ class CollectionsWindow(xbmcgui.WindowXML):
             return None
         entries = [('wall', tr(32167)), ('list', tr(32168)), ('create', tr(32158))]
         if not C.is_builtin(self.cid):
-            entries += [('rename', tr(32159)), ('delete', tr(32160))]
+            entries += [('rename', tr(32159))]
+            if self.store.is_smart(self.cid):
+                entries += [('smart', tr(collectionui.S_CHANGE_SMART))]
+            entries += [('delete', tr(32160))]
         if self.cid == 'new':
             entries.append(('days', tr(32173).format(self.days)))
         choice = menu.show(None, None, entries)
@@ -393,7 +396,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
         if choice == 'search':
             return ('search', None)
         if choice == 'create':
-            cid = collectionui.create(self.store)
+            cid = collectionui.create_collection(self.kind, self.store)
             if cid:
                 self.cid = cid
                 self._refresh()
@@ -408,6 +411,9 @@ class CollectionsWindow(xbmcgui.WindowXML):
                 i = [c[0] for c in self.collections].index(self.cid)
                 self.store.delete(self.cid)
                 self.cid = self.collections[i - 1][0]           # the tab to its left
+                self._refresh()
+        elif choice == 'smart':
+            if collectionui.change_playlist(self.kind, self.store, self.cid):
                 self._refresh()
         elif choice == 'days':
             self._choose_days()
@@ -431,7 +437,7 @@ class CollectionsWindow(xbmcgui.WindowXML):
             return self._row_menu(movie)
         entries = [('collect', tr(32164))]
         entries += S.item_entries(self.kind, movie, self.scenes)
-        custom = not C.is_builtin(self.cid)
+        custom = not C.is_builtin(self.cid) and not self.store.is_smart(self.cid)   # a playlist is edited in Kodi
         if custom:
             entries += [('move', tr(32166)), ('uncollect', tr(32165).format(collectionui.name_of(self.cid, self.store)))]
         choice = menu.show(movie, self.favs, entries)

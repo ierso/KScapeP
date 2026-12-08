@@ -419,7 +419,7 @@ class ListWindow(xbmcgui.WindowXML):
             actions += menu.favourite_entries(movie, self.favs)
             if self.store is not None:
                 actions.append(('collect', tr(collectionui.S_COLLECT)))
-                if self.collection is not None and self.store.get(self.collection):
+                if self.collection is not None and self.store.get(self.collection) and not self.store.is_smart(self.collection):
                     actions.append(('uncollect', tr(32165).format(collectionui.name_of(self.collection, self.store))))
             actions += S.item_entries(self.kind, movie, scene_store)
         if listing:
@@ -472,7 +472,7 @@ class ListWindow(xbmcgui.WindowXML):
 
     def _drop_uncollected(self):
         """Listing a collection: take out rows whose movie has left it, keeping the band near."""
-        if self.collection is None or self.store.get(self.collection) is None:
+        if self.collection is None or self.store.get(self.collection) is None or self.store.is_smart(self.collection):
             return
         files = set(self.store.get(self.collection)['members'])
         inside = lambda m: any(f in files for f in self._files(m))

@@ -160,10 +160,36 @@ def resolve(keys, library, shown):
     return out
 
 
+def resolve_ids(ids, library, shown):
+    """The items a smart playlist collection lists, in the playlist's order, as (item, None) pairs:
+    `ids` (library ids of movies or shows) looked up in `library` (every copy), each mapped to the copy
+    `shown` on screen (merged duplicate movies), once each."""
+    by_id = {m.key: m for m in library}
+    by_title = {}
+    for m in shown:
+        by_title.setdefault(title_key(m), m)
+    shown_keys = {m.key for m in shown}
+    out, seen = [], set()
+    for i in ids:
+        m = by_id.get(i)
+        if m is None:
+            continue
+        rep = m if m.key in shown_keys else by_title.get(title_key(m))
+        if rep is not None and rep.key not in seen:
+            seen.add(rep.key)
+            out.append((rep, None))
+    return out
+
+
 class Store:
     """The user's collections, saved to `path` after every change.
 
-    {'version': 1, 'next': 3, 'collections': [{'id': 'c1', 'name': 'Watch Soon', 'members': [...]}]}
+    {'version': 1, 'next': 3, 'collections': [{'id': 'c1', 'name': 'Watch Soon', 'members': [...]},
+                                              {'id': 'c2', 'name': 'Global', 'members': [], 'smart': '<.xsp path>'}]}
+
+    A collection with a 'smart' path is a Smart Playlist collection: Kodi's playlist says what is in it
+    (smartplaylist.py), so its members are never stored or edited. Files saved before there were any
+    have no 'smart' and load as the manual collections they are.
     """
 
     def __init__(self, path):
@@ -190,6 +216,9 @@ class Store:
         self.items = [{'id': str(c['id']), 'name': str(c.get('name') or ''),
                        'members': list(c.get('members') or c.get('files') or [])}
                       for c in data.get('collections') or [] if c.get('id')]
+        for item, c in zip(self.items, [c for c in data.get('collections') or [] if c.get('id')]):
+            if c.get('smart'):
+                item['smart'] = str(c['smart'])
         self.next = max([int(data.get('next') or 1)] + [int(c['id'][1:]) + 1 for c in self.items
                                                          if c['id'][1:].isdigit()])
 
@@ -222,6 +251,31 @@ class Store:
         self.save()
         return cid
 
+    def create_smart(self, name, playlist):
+        """A collection backed by the smart playlist file `playlist` (never changed from here)."""
+        cid = self.create(name)
+        self.set_smart(cid, playlist)
+        return cid
+
+    def set_smart(self, cid, playlist):
+        c = self.get(cid)
+        if c is not None and playlist:
+            c['smart'] = playlist
+            c['members'] = []
+            self.save()
+
+    def smart(self, cid):
+        """The smart playlist path of collection `cid`, or '' for a manual collection."""
+        c = self.get(cid)
+        return (c or {}).get('smart', '')
+
+    def is_smart(self, cid):
+        return bool(self.smart(cid))
+
+    def manual(self):
+        """The collections whose members are picked by hand."""
+        return [c for c in self.items if not c.get('smart')]
+
     def rename(self, cid, name):
         c = self.get(cid)
         if c is not None:
@@ -235,17 +289,17 @@ class Store:
     def contains(self, cid, keys):
         """Whether the collection holds any of `keys` (member_key of each copy of one item)."""
         c = self.get(cid)
-        return c is not None and any(k in c['members'] for k in keys)
+        return c is not None and not c.get('smart') and any(k in c['members'] for k in keys)
 
     def add(self, cid, key):
         c = self.get(cid)
-        if c is not None and key and key not in c['members']:
+        if c is not None and not c.get('smart') and key and key not in c['members']:
             c['members'].append(key)
             self.save()
 
     def remove(self, cid, keys):
         c = self.get(cid)
-        if c is not None:
+        if c is not None and not c.get('smart'):
             c['members'] = [k for k in c['members'] if k not in keys]
             self.save()
 
@@ -253,7 +307,7 @@ class Store:
         """Put the collection in the order of `keys` (what is on screen); stored keys that are
         not on screen (an item missing from the library just now) keep their place at the end."""
         c = self.get(cid)
-        if c is None:
+        if c is None or c.get('smart'):
             return
         shown = [k for k in keys if k in c['members']]
         c['members'] = shown + [k for k in c['members'] if k not in shown]

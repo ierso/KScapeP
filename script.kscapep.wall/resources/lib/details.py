@@ -442,7 +442,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
             entry('fav', '', tr(32187), self.favs.contains(self.movie))
         entry('played', '', tr(32153), bool(self.details.get('playcount')))
         heading(tr(collectionui.S_YOURS))
-        for c in self.store.items:
+        for c in self.store.manual():              # a smart playlist collection fills itself
             entry('c', c['id'], c['name'], self.store.contains(c['id'], keys))
         entry('new', '', tr(collectionui.S_CREATE))
         self.collection_rows = [(k, cid) if k else None for k, cid, _ in rows]

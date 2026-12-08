@@ -2077,3 +2077,23 @@ msgstr ""
 msgctxt "#32704"
 msgid "Kodi colours every area of the screen it redraws. An area that stays coloured while nothing moves is redrawn every frame for nothing. Press again to turn it off."
 msgstr ""
+
+msgctxt "#32596"
+msgid "Manual collection"
+msgstr ""
+
+msgctxt "#32597"
+msgid "Smart playlist"
+msgstr ""
+
+msgctxt "#32598"
+msgid "Choose a smart playlist"
+msgstr ""
+
+msgctxt "#32599"
+msgid "No video smart playlists were found. Create one in Kodi (Videos, Playlists) and it will be listed here."
+msgstr ""
+
+msgctxt "#32600"
+msgid "Change smart playlist…"
+msgstr ""

@@ -2077,3 +2077,23 @@ msgstr "Afficher les zones redessinées (marche / arrêt)"
 msgctxt "#32704"
 msgid "Kodi colours every area of the screen it redraws. An area that stays coloured while nothing moves is redrawn every frame for nothing. Press again to turn it off."
 msgstr "Kodi colore chaque zone de l'écran qu'il redessine. Une zone qui reste colorée alors que rien ne bouge est redessinée à chaque image pour rien. Appuyez de nouveau pour désactiver."
+
+msgctxt "#32596"
+msgid "Manual collection"
+msgstr "Collection manuelle"
+
+msgctxt "#32597"
+msgid "Smart playlist"
+msgstr "Liste dynamique"
+
+msgctxt "#32598"
+msgid "Choose a smart playlist"
+msgstr "Choisir une liste dynamique"
+
+msgctxt "#32599"
+msgid "No video smart playlists were found. Create one in Kodi (Videos, Playlists) and it will be listed here."
+msgstr "Aucune liste dynamique vidéo trouvée. Créez-en une dans Kodi (Vidéos, Listes de lecture) et elle apparaîtra ici."
+
+msgctxt "#32600"
+msgid "Change smart playlist…"
+msgstr "Changer de liste dynamique…"
