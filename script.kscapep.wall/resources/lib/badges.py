@@ -72,6 +72,9 @@ def width(key, height=HEIGHT):
 
 
 RESOLUTIONS = ('4K', '1080p', '720p', '3D', 'SD', 'DVD')
+# Local badges drawn white-based (4K: gold turned white by tools/gen_local_badges.py) that the views tint with
+# the theme's amber, as the stock 4K and the HDR tag on the covers; other local resolution badges keep their own colours.
+TINTED_LOCAL = ('4K',)
 AMBER_FALLBACK = 'FFF5A01A'
 _amber = {}
 
@@ -99,5 +102,6 @@ def theme_amber():
 
 def res_tint(key):
     """Colour the views tint resolution badge `key` with: the theme's amber for the stock badges (white
-    with the text cut out), none for a private "-local" one, which brings its own colours."""
-    return 'FFFFFFFF' if key in RESOLUTIONS and local(key) else theme_amber()
+    with the text cut out), also for a private "-local" 4K (white-based art); none for the other "-local"
+    ones, which bring their own colours."""
+    return 'FFFFFFFF' if key in RESOLUTIONS and key not in TINTED_LOCAL and local(key) else theme_amber()

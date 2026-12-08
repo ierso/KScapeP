@@ -52,9 +52,16 @@ class TintTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d, mock.patch.object(badges, 'MEDIA', d), \
                 mock.patch.object(badges, 'theme_amber', return_value='FFF5A01A'):
             self.assertEqual(badges.res_tint('4K'), 'FFF5A01A')              # stock: the theme's amber
+            png(os.path.join(d, 'kscape-badge-sd-local.png'), 100, 90)
+            self.assertEqual(badges.res_tint('SD'), 'FFFFFFFF')
+            self.assertEqual(badges.res_tint('1080p'), 'FFF5A01A')
+
+    def test_local_4k_is_tinted_amber_like_the_hdr_tag(self):
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(badges, 'MEDIA', d), \
+                mock.patch.object(badges, 'theme_amber', return_value='FFF5A01A'):
             png(os.path.join(d, 'kscape-badge-4k-local.png'), 151, 90)
-            self.assertEqual(badges.res_tint('4K'), 'FFFFFFFF')
-            self.assertEqual(badges.res_tint('SD'), 'FFF5A01A')
+            self.assertEqual(badges.image('4K'), 'kscape-badge-4k-local.png')
+            self.assertEqual(badges.res_tint('4K'), 'FFF5A01A')
 
     def test_amber_is_read_from_the_theme_file(self):
         with tempfile.TemporaryDirectory() as d:

@@ -30,6 +30,22 @@ FILES = {'4k': ['4K'], 'hd': ['1080p', '720p'], 'sd': ['SD'], 'hdr10': ['hdr10']
 # Colours in the art that the views should tint instead (none needed so far; a baked amber gradient
 # would be {'file': ('url(#linear-gradient)', '#FFFFFF')}).
 TINTABLE = {}
+# Art whose baked colour (the 4K badge's gold gradient) is turned white, its black lettering kept, so the
+# views tint it with the theme's amber like the HDR tag and the stock 4K (badges.TINTED_LOCAL).
+WHITEN = {'4k'}
+WHITEN_AT = 140                                 # luminance from which a pixel counts as fully the art's colour
+
+
+def whiten(img):
+    """`img` with every colour pixel white and the dark lettering black, in between smoothly (edges stay soft)."""
+    px = img.load()
+    for yy in range(img.size[1]):
+        for xx in range(img.size[0]):
+            r, g, b, a = px[xx, yy]
+            if a:
+                v = min(255, round((0.299 * r + 0.587 * g + 0.114 * b) * 255 / WHITEN_AT))
+                px[xx, yy] = (v, v, v, a)
+    return img
 
 
 def with_background(svg, colour):
@@ -67,7 +83,8 @@ def render(stem, svg, workdir):
             alpha = max(0, min(255, alpha))
             if alpha:
                 op[xx, yy] = tuple(min(255, round(b[i] * 255 / alpha)) for i in range(3)) + (alpha,)
-    return out.resize((round(out.size[0] * HEIGHT / out.size[1]), HEIGHT), Image.LANCZOS)
+    out = out.resize((round(out.size[0] * HEIGHT / out.size[1]), HEIGHT), Image.LANCZOS)
+    return whiten(out) if stem in WHITEN else out
 
 
 def main():
