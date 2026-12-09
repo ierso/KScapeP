@@ -1,0 +1,148 @@
+[B]0.25.0[/B] (08-12-2026)
+- First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
+- New: collections can follow one of Kodi's smart playlists (movies or TV shows) and stay in step with your library. In Collections, press C and choose New collection to pick Manual or Smart Playlist, or Change smart playlist to relink one.
+- New: Hide from Main Movies, in a smart collection's tab menu. Its titles are kept off the main wall and list but still appear in the collection, Search and Explore. If the playlist is missing, the menu says so and nothing is hidden.
+- New: Reorder collections (press C in Collections), with a dialog that shows the new tab order as you move things.
+- New: the built-in collection tabs can be hidden from Skin Settings.
+- Titles now sort in one A-Z order everywhere (wall, list, collections and smart playlists sorted by title). "The", "A", "An" and leading punctuation are ignored.
+- The wall's focus panel now shows only the title and synopsis. Resolution and TMDB / Tomatometer scores are in the details view.
+- Fixed: the cover wall no longer flashes when entering or leaving the list view.
+- Fixed: the movie list sort order, and the A-Z sort key for titles in grouped collections.
+- The add-on's background services only run while KScapeP is the active skin.
+- Dialogs and panels are scaled the same way as in the original KScape.
+
+[B]0.24.1[/B] (12-11-2026)
+- Correction : dans le New wall test, en remontant depuis le bas du mur, les lignes du bas s'effaçaient une par une. Le réservoir de cases recyclées est passé de 6 à 7 lignes pour le mur jointif.
+- La cause : le réservoir est centré sur la caméra, ce qui laissait deux lignes d'avance au-dessus et aucune en dessous. Comme les jaquettes sont replacées pour la position visée pendant que le mur glisse encore, celles du bas étaient déjà recyclées vers le haut alors qu'on les voyait toujours. La descente, elle, avait sa ligne d'avance : c'est pour cela que le défaut ne se voyait que vers le haut.
+- Le mur classique n'est pas touché : il conserve ses 6 lignes et ses gouttières.
+
+[B]0.24.0[/B] (11-11-2026)
+- Les affiches du New wall test sont désormais jointives : plus aucune gouttière. Elles gardent exactement la même taille (186 x 279), donc les mêmes proportions ; il en tient davantage à l'écran, 10,3 colonnes sur 3,9 lignes au lieu de 9,1 sur 3,6.
+- Le cadre ambre reste autour de l'affiche sélectionnée et déborde donc sur ses voisines : la jaquette reste entière, et le cadre se lit comme une bordure posée sur la mosaïque.
+- Le panneau d'information couvre toujours trois cases, soit 536 px de large au lieu de 608.
+- Le mur classique garde ses gouttières de 24 px, inchangé.
+
+[B]0.23.0[/B] (11-11-2026)
+- Le fond fanart et son voile sont retirés, du mur comme de la fiche : le mur lui-même reste visible autour du panneau, comme pour la vue classique.
+- Le filet bleu sous le titre de la fiche est retiré.
+- Dans la foulée : la copie de la jaquette sélectionnée ne servait qu'à passer devant le fond, elle disparaît ; le cadre de sélection redevient celui de la vue classique. Le mur descend à 1147 contrôles (1457 pour le mur classique).
+
+[B]0.22.3[/B] (11-11-2026)
+- Le voile du fond passe du noir au blanc (60 %) et se place désormais SOUS le fanart au lieu d'être par-dessus. Les jaquettes reculent derrière une brume laiteuse, le fanart (50 %) se lit sur ce fond clair sans se mélanger au détail des affiches, et le panneau sombre se détache des deux. Au-dessus et en noir, le voile ne faisait qu'assombrir le mélange.
+
+[B]0.22.2[/B] (11-11-2026)
+- Fond fanart : 50 % d'opacité et teinte à 90 % de blanc (une seule valeur, 80E6E6E6), au lieu d'une image opaque.
+
+[B]0.22.1[/B] (11-11-2026)
+- Le filet bleu en haut du panneau est retiré (reste de la version en verre).
+- Plus de badge de résolution sur la jaquette sélectionnée : le panneau à côté donne déjà le format.
+- Fond fanart : voile sombre allégé (de 75 % à 55 %) et image rendue opaque. Les jaquettes ne transparaissent plus à travers : c'est la superposition des deux images, et non l'obscurité, qui rendait le fond boueux.
+
+[B]0.22.0[/B] (11-11-2026)
+La vue « New wall test » devient entièrement mate et plate. Tout le relief essayé depuis la 0.18.0 est retiré : il entrait en concurrence avec les affiches au lieu de les servir.
+- Plus de plaque de plexiglas, plus de projecteur sur la jaquette sélectionnée (agrandissement, ombre portée, reflet au sol, éclat), plus de verre sur le panneau (reflet, ombre, liseré, dégradé coloré), plus de vignettage, plus de dégradé en bas du mur.
+- Le panneau devient un aplat sombre opaque avec le filet de couleur du thème ; la sélection n'est plus marquée que par le cadre ambre.
+- Les animations perdent leurs zooms : l'ouverture est un simple fondu colonne par colonne, la réorganisation un fondu enchaîné pur.
+- La fiche suit : fond fanart sous un voile uniforme, panneau opaque, lignes de sélection à plat, ouverture et fermeture en fondu simple.
+- Le fond fanart est conservé.
+- Huit textures d'effets supprimées de l'add-on (352 Ko) ; le mur descend à 1160 contrôles, contre 1457 pour le mur classique.
+
+[B]0.21.1[/B] (11-11-2026)
+- Le plexiglas devient une vraie plaque : un seul reflet traverse tout l'écran et reste fixe pendant que les jaquettes défilent derrière, comme une vitrine. Il remplace le petit reflet répété sur chacune des 150 jaquettes (0.21.0), qui ressemblait à 150 taches plutôt qu'à du verre. Le reflet est une image de synthèse convertie en transparence (kscape-plexi.png).
+- Le mur redescend à 1171 contrôles (1327 en 0.21.0) : la plaque n'en coûte qu'un seul pour tout l'écran.
+
+[B]0.21.0[/B] (11-11-2026)
+- Toutes les jaquettes du mur sont sous plexiglas brillant, sélectionnées ou non : un reflet doux traverse chaque affiche, celle qui est sélectionnée en a un peu plus. (Le mur passe de 1174 à 1327 contrôles, soit toujours moins que le mur classique qui en a 1457.)
+- Le trait blanc en haut du panneau, de la jaquette sélectionnée et de la fiche est supprimé : il était moche à l'écran.
+
+[B]0.20.1[/B] (11-11-2026)
+- Plus aucun effet sur l'ambre : le cadre de la jaquette sélectionnée et le badge reviennent à l'aplat d'avant (le dégradé « métal » de la 0.20.0 était moche à l'écran).
+- Le verre poli devient franchement visible : le reflet des panneaux passe de 20 % à 37 % de blanc, l'arête lumineuse du haut de 1 à 2 px et nettement plus claire, l'ombre au pied du panneau plus marquée ; même chose sur la fiche et sur le reflet de la jaquette sélectionnée. En 0.20.0 l'effet était trop discret pour se voir sur un téléviseur.
+
+[B]0.20.0[/B] (11-11-2026)
+Vue « New wall test » : finition brillante, là où elle compte.
+- Panneaux en verre poli (le panneau du mur et la fiche) : un reflet doux en diagonale sur toute la surface, une ombre qui se dépose au pied du panneau et une arête lumineuse sur le bord supérieur. Ils ressemblent à une dalle de verre plutôt qu'à un rectangle translucide.
+- Cadre ambre métallique : chaque barre est un jonc poli (dégradé clair en haut, profond en bas) avec un éclat le long de la barre du haut, au lieu d'un aplat.
+- Jaquette sélectionnée laminée : un reflet fixe et un liseré lumineux en haut, comme une affiche sous plexiglas, en plus de l'éclat qui la traverse déjà.
+- Fiche : la ligne sélectionnée (menu et toutes les listes) est éclairée par le haut au lieu d'être un aplat de couleur.
+- Badge de la jaquette sélectionnée : un soupçon de brillance dans son fond.
+Les jaquettes du mur restent mates volontairement : c'est le contraste qui fait ressortir celle qui est sélectionnée, et aucun reflet n'est ajouté aux 156 cases que la box redessine en permanence.
+
+[B]0.19.0[/B] (11-11-2026)
+Vue « New wall test » :
+- L'ordre s'inverse : la réorganisation d'abord (2 s après le dernier appui), le panneau ensuite (~1 s après la fin de la vague, soit ~4 s). Ils ne se marchent plus dessus. Sans vague à venir (réorganisation automatique coupée, ou mur déjà organisé autour de ce film), le panneau arrive directement à 1,2 s.
+- Le synopsis du panneau défile lentement quand il dépasse ses quatre lignes (4 s d'attente, boucle), seulement pendant que le panneau est affiché.
+- Nouvelle fiche cinéma (films) : le fanart emplit tout l'écran sous un voile sombre, un dégradé côté texte et un vignettage ; panneaux en verre fumé aux couleurs du thème ; le clearlogo remplace le titre ; elle s'ouvre en fondu avec un léger épanouissement (plus de glissement par le bas) et se ferme en fondu. Mêmes boutons aux mêmes places. Elle ne s'ouvre que depuis le New wall test ; la fiche d'origine ne change pas (la nouvelle en est dérivée automatiquement, à l'octet près vérifié par les tests).
+Partout :
+- Lancer une vidéo n'affiche plus le grand logo KSCAPE sur fond noir : l'écran d'attente ne montre plus rien pendant 1,5 s, puis seulement un petit logo discret en bas à droite si l'attente dure (chargements longs). La fermeture forcée au bout de 10 s reste.
+
+[B]0.18.0[/B] (11-11-2026)
+Vue « New wall test » : version cinéma.
+- Fond fanart : quand le panneau s'ouvre, l'image du film emplit l'écran derrière le mur (fondu, léger recul, voile sombre et vignettage) ; les jaquettes transparaissent faiblement. Sans fanart, le mur s'assombrit simplement. Fanart et logo sont lus ensemble, une fois par film, en arrière-plan.
+- Jaquette vedette : reflet au sol (l'affiche inversée qui s'estompe) et éclat lumineux qui la traverse une fois à l'ouverture du panneau, en plus du zoom et de l'ombre.
+- Panneau en verre fumé plus opaque (90 % au lieu de 60 %) : le texte se lit sans les affiches derrière (retour vidéo).
+- Réorganisation en fondu enchaîné : chaque jaquette fond vers la nouvelle, toujours en vague depuis le film sélectionné — plus de lamelles noires à mi-retournement (retour vidéo). Un léger souffle accompagne la vague (coupé avec « Réduire les animations »).
+- Ouverture en cascade : les jaquettes apparaissent colonne par colonne, une seule fois à l'ouverture du mur.
+Le mur classique et les autres vues ne changent pas.
+
+[B]0.17.0[/B] (11-11-2026)
+- Nouvelle vue « New wall test » (nom provisoire), à côté du mur actuel : C > View Options > New wall test (On / Off). Le choix est mémorisé (films et séries séparément) et le mur se rouvre sur la même jaquette. Le mur classique, la liste, les collections et les autres vues ne changent pas.
+- Badges de format : seulement sur la jaquette sélectionnée, quand le mur s'arrête dessus (les autres jaquettes n'en portent plus, ce qui allège aussi le mur pour la box).
+- Projecteur : quand le panneau apparaît, la jaquette sélectionnée avance (légèrement agrandie, avec une ombre portée) et le reste du mur s'assombrit ; tout revient à la touche suivante.
+- Panneau en verre fumé aux couleurs du thème (fond translucide, reflet et liseré en haut), avec le logo du film (clearlogo) à la place du titre quand la bibliothèque en a un.
+- Compteur en bas à droite, en texte simple sur un dégradé sombre le long du bas du mur.
+- Réorganisation en vague : les jaquettes qui changent se retournent sur place, de proche en proche depuis la jaquette sélectionnée, au lieu de traverser l'écran (plus de cases vides pendant l'animation, et deux fois plus court). Le panneau s'efface pendant la vague et revient après.
+
+[B]0.16.2[/B] (11-11-2026)
+- « Mesurer les performances » est désactivé par défaut. Il est coupé une fois à la mise à jour (Kodi gardait la valeur enregistrée par les versions précédentes) ; ensuite votre choix est respecté.
+
+[B]0.16.1[/B] (06-11-2026)
+- Version alignée sur la skin (aucun changement dans l'add-on du mur).
+
+[B]0.16.0[/B] (06-11-2026)
+- Français : tout l'add-on du mur est traduit (501 chaînes : menus, mur, listes, fiches, collections, scènes, filtres, réglages).
+- Formats régionaux de Kodi : dates (« Ajouté le 6 novembre », « 2 septembre 1964 »), heure sur 24 h, durées (2 h 43), montants (150 000 000 $).
+- Titres classés comme en France quand Kodi est en français : sans l'article (Le, La, Les, L', The) et sans accents (Été avec E).
+- Classifications françaises (Tous publics, -10, -12, -16, -18) dans l'ordre pour le tri de la liste.
+- Fiches : TMDB répond en français (biographie anglaise si la française manque) ; biographies sur Wikipédia en français, puis en anglais si la page française n'existe pas.
+
+[B]0.15.5[/B] (06-11-2026)
+- Version alignée sur la skin (aucun changement dans l'add-on du mur).
+
+[B]0.15.4[/B] (06-11-2026)
+- Version alignée sur la skin (aucun changement dans l'add-on du mur).
+
+[B]0.15.3[/B] (06-11-2026)
+- Mur rempli ligne par ligne : de A à Z de gauche à droite, puis la ligne suivante (avant : colonne par colonne, ce qui semblait aléatoire en lisant une ligne).
+- Menu C > View Options > Sort by : Alphabetical, Release date (les plus récents d'abord) ou Date added (les derniers ajoutés d'abord). Le choix est mémorisé (films et séries séparément) ; le mur repart de sa première jaquette. Une saga regroupée est classée selon son film le plus récent. Les murs d'une collection ou d'une saga gardent leur propre ordre.
+- La bibliothèque est relue une fois au premier lancement (dates de sortie ajoutées au cache).
+
+[B]0.15.2[/B] (06-11-2026)
+- Défilement vertical du mur comme l'horizontal : à chaque changement de ligne, le mur défile d'une seule ligne et le cadre reste sur la ligne du milieu (avant : saut de 2 lignes et recentrage dès qu'on dépassait la 3e ligne). En haut et en bas du mur, le cadre se déplace sans faire défiler.
+
+[B]0.15.1[/B] (06-11-2026)
+- Le service ne relève plus la météo (plus affichée sur l'Accueil).
+
+[B]0.15.0[/B] (06-11-2026)
+- Mur plus léger : badges dessinés par un seul bouton à largeur automatique au lieu d'une image par largeur (1457 contrôles au lieu de 3641 dans le XML du mur, 485 visibles).
+- Touches plus réactives : les cases qui changent de place après un déplacement sont posées en arrière-plan, juste après l'appui.
+- Réorganisation (shuffle) plus fluide : seules les jaquettes visibles s'envolent ; les cases hors écran ne reçoivent plus d'appel, et la mise en attente se fait en une seule fois sur le groupe.
+- Overlay de performance : temps de pose en arrière-plan (« wall.place ») mesuré et résumé à la fermeture du mur.
+
+[B]0.14.4[/B] (06-11-2026)
+- Boutons sans « pulsation » au focus (pulseonselect) : le bouton invisible qui reçoit le focus du mur faisait redessiner tout l'écran 60 fois par seconde au repos.
+
+[B]0.14.3[/B] (06-11-2026)
+- TinyPPI : polices déclarées exactement comme il les attend (special://xbmc/media/Fonts/arial.ttf) ; la 0.14.2 ne suffisait pas.
+- Pastille « lecture en cours » (Accueil, murs, listes, Collections) : l'illustration du film remplace la mini-vidéo en direct, soupçonnée de faire redessiner l'écran 60 fois par seconde.
+
+[B]0.14.2[/B] (06-11-2026)
+- Polices font23_narrow et font32 incluses : TinyPPI ne modifie plus la skin et ne la recharge plus au lancement d'une vidéo.
+- Le logo de chargement du mur ne pulse plus une fois caché (suspecté de faire redessiner l'écran en permanence).
+- Réglages de l'add-on > Performance : bouton « Show redrawn areas » (zones redessinées par Kodi).
+
+[B]0.14.1[/B] (06-11-2026)
+- KScapeX : version de KScape (Oxiadust, 0.14.0) dédiée à l'Ugoos AM6B+ sous CoreELEC avdvplus.
+- Identifiants propres (skin.kscapep, script.kscapep.wall) : s'installe sans conflit avec KScape.
+- La skin installe automatiquement l'add-on du mur (script.kscapep.wall).
+- Version de test : mesures de performance (overlay en haut à gauche, lignes kscape.perf dans kodi.log).

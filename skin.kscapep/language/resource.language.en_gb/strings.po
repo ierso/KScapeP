@@ -1,0 +1,352 @@
+# Kodi Media Center language file
+# Addon Name: KScapeP
+# Addon id: skin.kscapep
+# Addon Provider: stefxg
+msgid ""
+msgstr ""
+"Project-Id-Version: skin.kscapep\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#31001"
+msgid "KScape"
+msgstr ""
+
+msgctxt "#31010"
+msgid "Your movie library is empty"
+msgstr ""
+
+msgctxt "#31011"
+msgid "Add a movie source and scan it into the library, then return here."
+msgstr ""
+
+msgctxt "#31012"
+msgid "Wall"
+msgstr ""
+
+msgctxt "#31013"
+msgid "Back"
+msgstr ""
+
+#. Minutes suffix for runtime, e.g. "117 min"
+msgctxt "#31014"
+msgid "min"
+msgstr ""
+
+msgctxt "#31015"
+msgid "Loading library…"
+msgstr ""
+
+msgctxt "#31016"
+msgid "Switch skin"
+msgstr ""
+
+msgctxt "#31020"
+msgid "Play"
+msgstr ""
+
+msgctxt "#31021"
+msgid "Pause"
+msgstr ""
+
+msgctxt "#31022"
+msgid "Back 30 s"
+msgstr ""
+
+msgctxt "#31023"
+msgid "Forward 30 s"
+msgstr ""
+
+msgctxt "#31024"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#31025"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#31026"
+msgid "Off"
+msgstr ""
+
+msgctxt "#31027"
+msgid "Stop"
+msgstr ""
+
+#. Subtitles on, language unknown
+msgctxt "#31028"
+msgid "On"
+msgstr ""
+
+#. Followed by the clock time the movie finishes
+msgctxt "#31029"
+msgid "Ends at"
+msgstr ""
+
+msgctxt "#31040"
+msgid "Event log"
+msgstr ""
+
+#. Skin settings: radio button, skin setting ReducedMotion
+msgctxt "#31041"
+msgid "Reduce motion"
+msgstr ""
+
+#. Skin settings: section heading
+msgctxt "#31042"
+msgid "Home screen"
+msgstr ""
+
+#. Skin settings: radio button, skin setting HomeNoArtwork
+msgctxt "#31043"
+msgid "Hide the background artwork"
+msgstr ""
+
+#. Skin settings: radio button, skin setting HomeNoClock
+msgctxt "#31044"
+msgid "Hide the clock"
+msgstr ""
+
+#. Skin settings: radio button, skin setting HomeNoCaption
+msgctxt "#31045"
+msgid "Hide the movie title over the background"
+msgstr ""
+
+#. Home: view card
+msgctxt "#31050"
+msgid "List"
+msgstr ""
+
+#. Home: view card
+msgctxt "#31051"
+msgid "Covers"
+msgstr ""
+
+#. Home: view card (music)
+msgctxt "#31053"
+msgid "Now Playing"
+msgstr ""
+
+#. Home: Now Playing card with no music
+msgctxt "#31054"
+msgid "Nothing playing"
+msgstr ""
+
+#. Home: top-left player strip
+msgctxt "#31055"
+msgid "NOW PLAYING"
+msgstr ""
+
+#. Home: top-left player strip
+msgctxt "#31056"
+msgid "PAUSED"
+msgstr ""
+
+#. Home: view card (movies)
+msgctxt "#31057"
+msgid "Collections"
+msgstr ""
+
+#. Skin settings: section heading
+msgctxt "#31046"
+msgid "Colours"
+msgstr ""
+
+#. Skin settings: the main colour of the theme
+msgctxt "#31047"
+msgid "Theme colour"
+msgstr ""
+
+#. Skin settings: the highlight colour (selection frame, badges)
+msgctxt "#31048"
+msgid "Highlight colour"
+msgstr ""
+
+msgctxt "#31058"
+msgid "No bookmarks yet. Add one while the video plays."
+msgstr ""
+
+msgctxt "#31059"
+msgid "Colour"
+msgstr ""
+
+msgctxt "#31061"
+msgid "Local subtitle available"
+msgstr ""
+
+msgctxt "#31062"
+msgid "Video"
+msgstr ""
+
+msgctxt "#31063"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#31064"
+msgid "Player"
+msgstr ""
+
+msgctxt "#31065"
+msgid "General"
+msgstr ""
+
+msgctxt "#31066"
+msgid "Movie versions"
+msgstr ""
+
+msgctxt "#31067"
+msgid "Display & aspect ratio"
+msgstr ""
+
+msgctxt "#31068"
+msgid "Format badges on covers"
+msgstr ""
+
+msgctxt "#31069"
+msgid "Version Play starts"
+msgstr ""
+
+msgctxt "#31070"
+msgid "Prefer 3D versions"
+msgstr ""
+
+msgctxt "#31071"
+msgid "Interface aspect ratio"
+msgstr ""
+
+msgctxt "#31072"
+msgid "CinemaScope poster wall"
+msgstr ""
+
+msgctxt "#31073"
+msgid "Vertical UI offset"
+msgstr ""
+
+msgctxt "#31074"
+msgid "Horizontal UI offset"
+msgstr ""
+
+msgctxt "#31075"
+msgid "Safe area / overscan"
+msgstr ""
+
+msgctxt "#31076"
+msgid "Preview layout"
+msgstr ""
+
+msgctxt "#31077"
+msgid "Motion of the walls and screens."
+msgstr ""
+
+msgctxt "#31078"
+msgid "The theme colour and the highlight colour of every screen."
+msgstr ""
+
+msgctxt "#31079"
+msgid "What the Home screen shows behind its navigation bar."
+msgstr ""
+
+msgctxt "#31080"
+msgid "Movies with several versions (Kodi's Manage versions, or copies of one film) show once: which version Play starts, and the format badges."
+msgstr ""
+
+msgctxt "#31081"
+msgid "For ultrawide screens and CinemaScope projector screens. Auto adapts to the screen Kodi draws on; a 2.35, 2.39 or 2.40 screen fed a 16:9 signal must be chosen by hand."
+msgstr ""
+
+msgctxt "#31082"
+msgid "Shown"
+msgstr ""
+
+msgctxt "#31083"
+msgid "Hidden"
+msgstr ""
+
+#. KScapeP: playback controls, second row - Kodi's audio settings during playback
+msgctxt "#31084"
+msgid "Audio settings"
+msgstr ""
+
+#. KScapeP: playback controls, second row - Kodi's video settings during playback
+msgctxt "#31085"
+msgid "Video settings"
+msgstr ""
+
+#. KScapeP: playback controls, second row - Kodi's subtitle settings during playback
+msgctxt "#31086"
+msgid "Subtitle settings"
+msgstr ""
+
+#. KScapeP: playback controls, second row - search and download subtitles
+msgctxt "#31087"
+msgid "Find subtitles"
+msgstr ""
+
+#. KScapeP: playback controls, second row - bookmarks and chapters
+msgctxt "#31088"
+msgid "Bookmarks"
+msgstr ""
+
+#. KScapeP: playback controls, second row - the movie's information over the video
+msgctxt "#31089"
+msgid "Information"
+msgstr ""
+
+#. KScapeP: playback controls, second row - Kodi's player process info (decoder, resolution, HDR...)
+msgctxt "#31090"
+msgid "Playback info"
+msgstr ""
+
+#. Skin settings: radio button, skin setting HomeViewCards (KScapeP: the view cards above Movies and TV Shows)
+msgctxt "#31091"
+msgid "Show the view cards above Movies and TV Shows"
+msgstr ""
+
+#. Fontset name (Settings > Interface > Skin > Fonts): the optional personal-use Kaleidescape typeface (skin.kscapep/fonts, git-ignored)
+msgctxt "#31093"
+msgid "KScape (Kaleidescape font)"
+msgstr ""
+
+msgctxt "#31094"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#31095"
+msgid "Which tabs the Collections view shows. Hiding a tab only removes it from that view."
+msgstr ""
+
+msgctxt "#31096"
+msgid "Show the New tab"
+msgstr ""
+
+msgctxt "#31097"
+msgid "Show the Paused tab"
+msgstr ""
+
+msgctxt "#31098"
+msgid "Show the Played tab"
+msgstr ""
+
+msgctxt "#31099"
+msgid "Show the Scenes tab"
+msgstr ""
+
+msgctxt "#31100"
+msgid "Show the Demo Scripts tab"
+msgstr ""
+
+#. KScapeP: Skin settings: Power menu category
+msgctxt "#31101"
+msgid "Power menu"
+msgstr ""
+
+#. KScapeP: Skin settings > Power menu: description
+msgctxt "#31102"
+msgid "Keeps HDMI-CEC wake working by activating the screensaver instead of quitting (off = default Quit)."
+msgstr ""
+
+#. KScapeP: Skin settings > Power menu: skin setting QuitTriggersScreensaver
+msgctxt "#31103"
+msgid "Quit starts the screensaver"
+msgstr ""

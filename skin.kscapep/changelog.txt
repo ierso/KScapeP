@@ -1,0 +1,106 @@
+[B]0.25.0[/B] (08-12-2026)
+- First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
+- Version aligned with the wall add-on: smart playlist collections, Hide from Main Movies, the restored Home view cards and the new Blue - Amber default theme.
+- Skin Settings can now show or hide the built-in collection tabs (New, Paused, Played, Scenes, Demo Scripts) and turn on the Home view cards ("Show the view cards above Movies and TV Shows" under Home screen), which are off by default.
+- Skin Settings > Power menu: an opt-in toggle (off by default) that makes Quit start the screensaver instead of quitting Kodi, for HDMI-CEC setups.
+
+[B]0.24.1[/B] (12-11-2026)
+- Version alignée sur l'add-on du mur (lignes du bas qui s'effaçaient en remontant).
+
+[B]0.24.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (affiches jointives dans le New wall test).
+
+[B]0.23.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (fond fanart, voile et filet bleu retirés).
+
+[B]0.22.3[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (voile clair sous le fanart).
+
+[B]0.22.2[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (dosage du fond fanart).
+
+[B]0.22.1[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (filet bleu et badge retirés, fond fanart plus clair et plus net).
+
+[B]0.22.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (New wall test entièrement mat et plat).
+
+[B]0.21.1[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (plexiglas en une seule plaque fixe).
+
+[B]0.21.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (toutes les jaquettes sous plexiglas, trait blanc supprimé).
+
+[B]0.20.1[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (ambre sans effet, verre poli plus visible).
+
+[B]0.20.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (New wall test : verre poli, cadre métallique, jaquette laminée).
+
+[B]0.19.0[/B] (11-11-2026)
+- Écran d'attente discret : plus de grand logo KSCAPE sur fond noir au lancement d'une vidéo (rien pendant 1,5 s, puis un petit logo en bas à droite si l'attente dure).
+- Version alignée sur l'add-on du mur (New wall test : vague avant panneau, synopsis défilant, fiche cinéma).
+
+[B]0.18.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (New wall test : version cinéma — fond fanart, reflet, éclat, fondu enchaîné, cascade, souffle).
+
+[B]0.17.0[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (nouvelle vue « New wall test »).
+
+[B]0.16.2[/B] (11-11-2026)
+- Version alignée sur l'add-on du mur (mesure des performances désactivée par défaut).
+
+[B]0.16.1[/B] (06-11-2026)
+- Réglages CoreELEC : entrée « CoreELEC » dans Paramètres et dans le sous-menu Système de l'Accueil (seule l'entrée LibreELEC existait, masquée sur CoreELEC).
+- Fenêtres des réglages CoreELEC (service.coreelec.settings) : polices qu'elles demandent ajoutées (font10, font12, font13_title, font16caps, font23_title, font24_title) ; sans elles Kodi affichait tout leur texte dans la même taille (descriptions trop grandes, titres pas plus gros que le texte).
+
+[B]0.16.0[/B] (06-11-2026)
+- Français : toute la skin est traduite (resource.language.fr_fr) ; elle suit la langue de Kodi (Paramètres > Interface > Régional > Langue).
+- Commandes de lecture en français ; largeurs des boutons ajustées (Infos techniques, Scène précédente).
+- Accueil : durée du film au format français (1 h 40).
+
+[B]0.15.5[/B] (06-11-2026)
+- Playback info ouvre TinyPPI (script.tinyppi) quand il est installé et activé : toutes les données avdvplus (Dolby Vision RPU / EL / version CM, métadonnées L1 / L5 / L6, VS10, files d'attente, objets Atmos, logos et disposition des enceintes). Un second appui le referme. Sans TinyPPI, l'écran d'infos de Kodi reste utilisé.
+
+[B]0.15.4[/B] (06-11-2026)
+- Playback info se ferme de nouveau : le panneau se rouvrait aussitôt après chaque fermeture (condition d'affichage au niveau de la fenêtre, que Kodi applique comme « ouvert tant que la lecture dure »). Le bouton Playback info ou la touche O l'affichent et le masquent.
+- Playback info : RAM et cache avant le CPU (la liste des 6 cœurs repoussait la RAM hors de la ligne) ; format de pixel « unknown » masqué.
+
+[B]0.15.3[/B] (06-11-2026)
+- Suit l'add-on du mur 0.15.3 (mur rempli ligne par ligne, tri alphabétique / date de sortie / date d'ajout).
+- Commandes de lecture : seconde ligne de 7 boutons, même style (Bas depuis la première) : Playback info (données techniques du lecteur en haut à gauche, marche / arrêt), Audio settings, Video settings, Subtitle settings (réglages de Kodi), Find subtitles (téléchargement), Bookmarks (signets et chapitres), Information (fiche du film sur la vidéo). Le panneau remonte d'une ligne.
+- Commandes de lecture : Stop passe tout à gauche de la première ligne (les commandes s'ouvrent toujours sur Play).
+- Playback info : type de dynamique affiché sous la résolution (Dolby Vision, HDR10, HDR10+, HLG en ambre, sinon SDR).
+
+[B]0.15.2[/B] (06-11-2026)
+- Suit l'add-on du mur 0.15.2 (défilement vertical ligne par ligne, cadre au milieu).
+- Système > Vidéos : sources, partages, dossiers et fichiers en liste (nom à gauche, taille ou date à droite) au lieu de la grille d'affiches ; la grille reste pour les films, séries, sagas et saisons de la bibliothèque.
+
+[B]0.15.1[/B] (06-11-2026)
+- Accueil épuré : plus de logo KScape, d'horloge ni de météo dans la barre ; onglets centrés.
+- Musique retirée de la barre.
+- Films et Séries ouvrent directement la dernière vue utilisée (mur ou liste) : plus de vignettes List / Covers / Collections au-dessus des onglets (Accueil beaucoup plus léger : Includes_Home 136 lignes au lieu de 8 234).
+- Système > Vidéos : accès aux sources (partages) et aux fichiers.
+- Sous-menus : marge autour des libellés, les libellés longs ne se touchent plus.
+- Réglages de la skin : option « masquer l'horloge » retirée.
+
+[B]0.15.0[/B] (06-11-2026)
+- Suit l'add-on du mur 0.15.0 (mur plus léger, touches plus réactives, réorganisation plus fluide).
+
+[B]0.14.4[/B] (06-11-2026)
+- Boutons sans « pulsation » au focus (pulseonselect) : le bouton invisible qui reçoit le focus du mur faisait redessiner tout l'écran 60 fois par seconde au repos.
+
+[B]0.14.3[/B] (06-11-2026)
+- TinyPPI : polices déclarées exactement comme il les attend (special://xbmc/media/Fonts/arial.ttf) ; la 0.14.2 ne suffisait pas.
+- Pastille « lecture en cours » (Accueil, murs, listes, Collections) : l'illustration du film remplace la mini-vidéo en direct, soupçonnée de faire redessiner l'écran 60 fois par seconde.
+
+[B]0.14.2[/B] (06-11-2026)
+- Polices font23_narrow et font32 incluses : TinyPPI ne modifie plus la skin et ne la recharge plus au lancement d'une vidéo.
+- Le logo de chargement du mur ne pulse plus une fois caché (suspecté de faire redessiner l'écran en permanence).
+- Réglages de l'add-on > Performance : bouton « Show redrawn areas » (zones redessinées par Kodi).
+
+[B]0.14.1[/B] (06-11-2026)
+- KScapeX : version de KScape (Oxiadust, 0.14.0) dédiée à l'Ugoos AM6B+ sous CoreELEC avdvplus.
+- Identifiants propres (skin.kscapep, script.kscapep.wall) : s'installe sans conflit avec KScape.
+- La skin installe automatiquement l'add-on du mur (script.kscapep.wall).
+- Version de test : mesures de performance (overlay en haut à gauche, lignes kscape.perf dans kodi.log).

@@ -28,6 +28,13 @@ bleeds evenly on all four sides. Frames are solid bars, so their edges stay cris
 KScapeX: Home shows no view cards (CARD_KINDS is empty): Movies and TV Shows open their last
 view directly and Music is gone from the bar. KScapeHomeCards then only holds the category router.
 
+KScapeP: the same generator for skin.kscapep (`python3 tools/gen_home_xml.py p`; no argument
+writes skin.kscapex as before). KScapeP's bar is Movies / TV Shows / System / Power, centred, and
+its Movies and TV Shows can show the cards (no Music): List, Covers, Collections above the tab.
+They are off unless the skin setting HomeViewCards is on (Skin Settings > Home Screen), and then
+every card, its darkening and its routing is gated by it, so with the setting off Home is what
+it was without cards.
+
 Includes written: KScapeHomeCards (the dimming, the card columns, their edge target and the
 category router), KScapeHomeNowPlaying (what is playing, top right of Home under the clock,
 live video for a video).
@@ -35,9 +42,15 @@ live video for a video).
 import os
 import sys
 
+# 'x' = skin.kscapex (no cards), 'p' = skin.kscapep (cards behind the HomeViewCards setting).
+VARIANT = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else os.environ.get('KSCAPE_VARIANT', 'x')
+if VARIANT not in ('x', 'p'):
+    raise SystemExit(f'gen_home_xml: unknown variant {VARIANT!r} (x or p)')
+SKIN, WALL = f'skin.kscape{VARIANT}', f'script.kscape{VARIANT}.wall'
+
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(TOOLS, '..')
-sys.path.insert(0, os.path.join(ROOT, 'script.kscapex.wall'))
+sys.path.insert(0, os.path.join(ROOT, WALL))
 sys.path.insert(0, TOOLS)
 from resources.lib import geometry as G  # noqa: E402
 from resources.lib import listmodel as L  # noqa: E402
@@ -59,17 +72,21 @@ PANEL_BLUE = 'kscape_blue'
 CARD_BG = 'FF1A1A1F'
 WALL_BG = 'FF060607'
 
-# Home's bar (Home.xml): the logo, the time and weather, then the tabs. Each column of cards is
-# centred over its tab.
-TAB_LEFT, TAB_W = 770, 230
-TAB_X = {name: round(TAB_LEFT + i * TAB_W + (TAB_W - CARD_W) / 2) for i, name in enumerate(('movies', 'music', 'tv'))}
+# Home's bar (Home.xml). Each column of cards is centred over its tab. KScapeP's tabs start at the
+# bar list's left (500: Movies, TV Shows, System, Power, 230 wide each, centred on the screen).
+TAB_W = 230
+TAB_LEFT, TAB_NAMES = (500, ('movies', 'tv')) if VARIANT == 'p' else (770, ('movies', 'music', 'tv'))
+TAB_X = {name: round(TAB_LEFT + i * TAB_W + (TAB_W - CARD_W) / 2) for i, name in enumerate(TAB_NAMES)}
+# KScapeP: the skin setting that shows the cards at all (Skin Settings > Home Screen).
+GATE = 'Skin.HasSetting(HomeViewCards)' if VARIANT == 'p' else ''
+ADDON_ON = f'System.AddonIsEnabled({WALL})' + (f' + {GATE}' if GATE else '')
 
 KINDS = [
     # name, tab x, layout, art, list spec, list columns -> info label, band art, extra card
     dict(name='movies', x=TAB_X['movies'], layout=G.POSTER, art='Art(poster)', spec=L.MOVIES, title='Label',
          cols={'genre': 'Genre', 'cast': 'Writer', 'director': 'Director', 'year': 'Year'},
          path='videodb://movies/titles/', sort='title', body='Plot', recent='videodb://recentlyaddedmovies/'),
-    dict(name='music', x=TAB_X['music'], layout=G.SQUARE, art='Art(thumb)', spec=L.MUSIC, title='Artist',
+    dict(name='music', x=TAB_X.get('music', 0), layout=G.SQUARE, art='Art(thumb)', spec=L.MUSIC, title='Artist',
          cols={'album': 'Label', 'genre': 'Genre', 'year': 'Year'},
          path='musicdb://albums/', sort='artist', body='Artist', nowplaying=True,
          recent='musicdb://recentlyaddedalbums/'),
@@ -81,7 +98,7 @@ IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and
 # 906x: the library's most recently added titles, for the Collections card
 LIST_IDS = {'movies': 9021, 'music': 9022, 'tv': 9023}
 FOCUS_ROW = {'movies': 2, 'music': 3, 'tv': 2}  # the bottom card, nearest the bar
-CARD_KINDS = ()                  # KScapeX: no view cards on Home ('movies', 'music', 'tv' upstream)
+CARD_KINDS = ('movies', 'tv') if VARIANT == 'p' else ()   # KScapeX: none ('movies', 'music', 'tv' upstream)
 
 
 def n(v):
@@ -253,8 +270,8 @@ def collections_card(k):
     tx = CX.TEXT_X * S
     lw = CX.LIST_W * S
     out = image(0, 0, CARD_W, CARD_H, 'white.png', 'kscape_bg')
-    out += label(tx, VOFF + CX.HEAD_Y * S, 120, 6, '$ADDON[script.kscapex.wall 32156]', 'kscape_micro', 'kscape_amber')
-    out += label(tx, VOFF + (CX.HEAD_Y + 30) * S, 160, 11, '$ADDON[script.kscapex.wall 32151]', 'kscape_tiny_bold', 'FFFFFFFF')
+    out += label(tx, VOFF + CX.HEAD_Y * S, 120, 6, f'$ADDON[{WALL} 32156]', 'kscape_micro', 'kscape_amber')
+    out += label(tx, VOFF + (CX.HEAD_Y + 30) * S, 160, 11, f'$ADDON[{WALL} 32151]', 'kscape_tiny_bold', 'FFFFFFFF')
 
     def row(i, y):
         return group(label(tx, y, lw - tx - 8, row_h, item(src, i, 'Label'), 'kscape_micro', 'kscape_tint_row', ind='\t\t\t\t\t\t'),
@@ -290,7 +307,7 @@ def collections_card(k):
         x = CX.TAB_LEFT * S + j * tw
         if j == 0:
             out += image(x, bar_y, tw, CX.TAB_H * S, 'white.png', 'kscape_blue_focus')
-        out += label(x, bar_y, tw, CX.TAB_H * S, f'$ADDON[script.kscapex.wall {sid}]', 'kscape_micro_bold', 'FFFFFFFF',
+        out += label(x, bar_y, tw, CX.TAB_H * S, f'$ADDON[{WALL} {sid}]', 'kscape_micro_bold', 'FFFFFFFF',
                      extra='\t\t\t\t\t<align>center</align>\n\t\t\t\t\t<aligny>center</aligny>\n')
     return out
 
@@ -398,7 +415,7 @@ def card_list(k, top, count):
     content = ''.join(f'''
 					<item>
 						<label>$LOCALIZE[{sid}]</label>
-						<onclick>RunScript(script.kscapex.wall,{k["name"]},{view})</onclick>
+						<onclick>RunScript({WALL},{k["name"]},{view})</onclick>
 					</item>''' for sid, view in views)
     # Kodi clips a container's items to the container, so the list starts AMBER_OUT further left
     # and up than the cards and everything in an item is shifted back by as much: the amber frame
@@ -456,7 +473,7 @@ def stack(k):
     title = {'movies': 'Movies', 'music': 'Music', 'tv': 'TV Shows'}[k['name']]
     return f'''		<control type="group">
 			<description>{title}: view cards above the tab</description>
-			<visible>String.IsEqual(Container(9000).ListItem.Property(id),{k["name"]}) + System.AddonIsEnabled(script.kscapex.wall)</visible>
+			<visible>String.IsEqual(Container(9000).ListItem.Property(id),{k["name"]}) + {ADDON_ON}</visible>
 			<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 			<animation effect="slide" start="0,40" end="0,0" time="260" tween="cubic" easing="out">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
@@ -577,10 +594,11 @@ NOW_PLAYING = '''	<!-- What is playing, top right of Home: clear of the submenus
 '''
 
 
-def main():
+def build():
+    """The text of skin.kscape<VARIANT>'s 1080i/Includes_Home.xml."""
     kinds = [k for k in KINDS if k['name'] in CARD_KINDS]
     stacks = ''.join(stack(k) for k in kinds)
-    addon = 'System.AddonIsEnabled(script.kscapex.wall)'
+    addon = ADDON_ON
     sub = 'String.IsEqual(Container(9000).ListItem.Property(hassub),true)'
     dim = edge = ''
     to_cards = ''
@@ -616,7 +634,7 @@ def main():
     xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/gen_home_xml.py from the views' geometry. Do not edit by hand. -->
 <includes>
-	<!-- The view cards above the tabs named in CARD_KINDS (none in KScapeX): List, Covers,
+	<!-- The view cards above the tabs named in CARD_KINDS ({'none in KScapeX' if not CARD_KINDS else 'Movies and TV Shows in KScapeP, shown when Skin.HasSetting(HomeViewCards)'}): List, Covers,
 	     Collections (and Now Playing for music), each the real view at 1/6 scale. Up from the tab
 	     enters the cards; Down from the bottom card or Back returns to the bar. -->
 	<include name="KScapeHomeCards">
@@ -640,9 +658,13 @@ def main():
 
 {NOW_PLAYING}</includes>
 '''
-    out = os.path.join(ROOT, 'skin.kscapex', '1080i', 'Includes_Home.xml')
+    return xml
+
+
+def main():
+    out = os.path.join(ROOT, SKIN, '1080i', 'Includes_Home.xml')
     with open(out, 'w') as f:
-        f.write(xml)
+        f.write(build())
     print(f'wrote {out}')
 
 

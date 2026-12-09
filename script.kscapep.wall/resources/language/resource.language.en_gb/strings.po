@@ -1,0 +1,2143 @@
+# Kodi Media Center language file
+# Addon Name: KScapeP wall
+# Addon id: script.kscapep.wall
+# Addon Provider: stefxg
+msgid ""
+msgstr ""
+"Project-Id-Version: script.kscapep.wall\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: en_GB\n"
+
+msgctxt "#32001"
+msgid "Loading library…"
+msgstr ""
+
+msgctxt "#32002"
+msgid "Your movie library is empty"
+msgstr ""
+
+msgctxt "#32010"
+msgid "Cover wall"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Shuffle related covers automatically"
+msgstr ""
+
+msgctxt "#32012"
+msgid "Reduce motion"
+msgstr ""
+
+msgctxt "#32020"
+msgid "KScape"
+msgstr ""
+
+msgctxt "#32021"
+msgid "Shuffle related covers now"
+msgstr ""
+
+msgctxt "#32024"
+msgid "Reload library"
+msgstr ""
+
+msgctxt "#32027"
+msgid "Choose a skin"
+msgstr ""
+
+msgctxt "#32028"
+msgid "No other skins are installed."
+msgstr ""
+
+msgctxt "#32030"
+msgid "On"
+msgstr ""
+
+msgctxt "#32031"
+msgid "Off"
+msgstr ""
+
+#. Runtime; {} is a number
+msgctxt "#32040"
+msgid "{} hour"
+msgstr ""
+
+msgctxt "#32041"
+msgid "{} hours"
+msgstr ""
+
+msgctxt "#32042"
+msgid "{} minute"
+msgstr ""
+
+msgctxt "#32043"
+msgid "{} minutes"
+msgstr ""
+
+#. Video aspect ratio; {} is e.g. 1.78
+msgctxt "#32044"
+msgid "{} aspect ratio"
+msgstr ""
+
+#. List view column headings
+msgctxt "#32050"
+msgid "Title"
+msgstr ""
+
+msgctxt "#32051"
+msgid "Genre"
+msgstr ""
+
+msgctxt "#32052"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#32053"
+msgid "Director"
+msgstr ""
+
+msgctxt "#32054"
+msgid "Year"
+msgstr ""
+
+msgctxt "#32055"
+msgid "Time"
+msgstr ""
+
+msgctxt "#32056"
+msgid "Rating"
+msgstr ""
+
+msgctxt "#32057"
+msgid "Quality"
+msgstr ""
+
+#. Info screen headings
+msgctxt "#32061"
+msgid "Synopsis"
+msgstr ""
+
+msgctxt "#32062"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#32063"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#32064"
+msgid "Director"
+msgstr ""
+
+msgctxt "#32065"
+msgid "Collection"
+msgstr ""
+
+#. Info screen menu
+msgctxt "#32066"
+msgid "Return"
+msgstr ""
+
+msgctxt "#32067"
+msgid "Resume Movie"
+msgstr ""
+
+msgctxt "#32068"
+msgid "Play Movie"
+msgstr ""
+
+msgctxt "#32069"
+msgid "Play Trailer"
+msgstr ""
+
+#. Switch from the list view to the cover wall
+msgctxt "#32070"
+msgid "Cover wall"
+msgstr ""
+
+#. Switch from the cover wall to the list view
+msgctxt "#32071"
+msgid "List view"
+msgstr ""
+
+#. Wall status: no albums in the music library
+msgctxt "#32003"
+msgid "Your music library is empty"
+msgstr ""
+
+#. Wall status: no TV shows in the library
+msgctxt "#32004"
+msgid "Your TV library is empty"
+msgstr ""
+
+#. Favourites view, nothing in Kodi's favourites for this kind
+msgctxt "#32005"
+msgid "No favourites yet"
+msgstr ""
+
+#. Favourites view, second line
+msgctxt "#32006"
+msgid "Press C on a title and choose Add to Favourites."
+msgstr ""
+
+#. List column (music): artist
+msgctxt "#32080"
+msgid "Artist"
+msgstr ""
+
+#. List column (music): album
+msgctxt "#32081"
+msgid "Album"
+msgstr ""
+
+#. List column (TV): network or studio
+msgctxt "#32082"
+msgid "Network"
+msgstr ""
+
+#. List column (TV): number of seasons
+msgctxt "#32083"
+msgid "Seasons"
+msgstr ""
+
+#. List column (TV): number of episodes
+msgctxt "#32084"
+msgid "Episodes"
+msgstr ""
+
+#. C menu
+msgctxt "#32090"
+msgid "Add to Favourites"
+msgstr ""
+
+#. C menu
+msgctxt "#32091"
+msgid "Remove from Favourites"
+msgstr ""
+
+#. C menu
+msgctxt "#32092"
+msgid "Search…"
+msgstr ""
+
+#. Search keyboard heading
+msgctxt "#32093"
+msgid "Search movies"
+msgstr ""
+
+#. Search keyboard heading
+msgctxt "#32094"
+msgid "Search music"
+msgstr ""
+
+#. Search keyboard heading
+msgctxt "#32095"
+msgid "Search TV shows"
+msgstr ""
+
+#. Search results heading; {} is the query
+msgctxt "#32096"
+msgid "Search “{}”: 1 result"
+msgstr ""
+
+#. Search results heading; query, count
+msgctxt "#32097"
+msgid "Search “{}”: {} results"
+msgstr ""
+
+#. Search results, nothing found
+msgctxt "#32098"
+msgid "No movies match “{}”"
+msgstr ""
+
+#. Search results, nothing found
+msgctxt "#32099"
+msgid "No albums match “{}”"
+msgstr ""
+
+#. Search results, nothing found
+msgctxt "#32100"
+msgid "No TV shows match “{}”"
+msgstr ""
+
+#. Album screen menu
+msgctxt "#32110"
+msgid "Play Album"
+msgstr ""
+
+#. Album screen list heading
+msgctxt "#32111"
+msgid "Tracks"
+msgstr ""
+
+#. TV show screen list heading
+msgctxt "#32112"
+msgid "Seasons"
+msgstr ""
+
+#. TV show screen list heading
+msgctxt "#32113"
+msgid "Episodes"
+msgstr ""
+
+#. Season name; {} is the number
+msgctxt "#32114"
+msgid "Season {}"
+msgstr ""
+
+#. Season 0
+msgctxt "#32115"
+msgid "Specials"
+msgstr ""
+
+#. Episode count
+msgctxt "#32116"
+msgid "{} episodes"
+msgstr ""
+
+#. Track count
+msgctxt "#32117"
+msgid "{} tracks"
+msgstr ""
+
+#. Track count, one
+msgctxt "#32118"
+msgid "{} track"
+msgstr ""
+
+#. Episode count, one
+msgctxt "#32119"
+msgid "1 episode"
+msgstr ""
+
+#. Watched episode count
+msgctxt "#32120"
+msgid "({} watched)"
+msgstr ""
+
+#. TV show screen menu; the episode code is shown beside it
+msgctxt "#32121"
+msgid "Play Episode"
+msgstr ""
+
+#. TV show screen menu
+msgctxt "#32122"
+msgid "Resume Episode"
+msgstr ""
+
+#. Episode with a resume point; {} is the time
+msgctxt "#32123"
+msgid "Resume from {}"
+msgstr ""
+
+#. Episode with a resume point
+msgctxt "#32124"
+msgid "Play from beginning"
+msgstr ""
+
+#. Now Playing header
+msgctxt "#32130"
+msgid "Now Playing"
+msgstr ""
+
+#. Now Playing, no music
+msgctxt "#32131"
+msgid "Nothing is playing"
+msgstr ""
+
+#. Now Playing, no music, hint
+msgctxt "#32132"
+msgid "Choose an album in Music to start listening."
+msgstr ""
+
+#. Now Playing state
+msgctxt "#32133"
+msgid "PLAYING"
+msgstr ""
+
+#. Now Playing state
+msgctxt "#32134"
+msgid "PAUSED"
+msgstr ""
+
+#. Now Playing queue heading
+msgctxt "#32135"
+msgid "Up next"
+msgstr ""
+
+#. Now Playing button
+msgctxt "#32136"
+msgid "Previous"
+msgstr ""
+
+#. Now Playing button
+msgctxt "#32138"
+msgid "Stop"
+msgstr ""
+
+#. Now Playing button
+msgctxt "#32139"
+msgid "Next"
+msgstr ""
+
+#. Now Playing button
+msgctxt "#32140"
+msgid "Play"
+msgstr ""
+
+#. Now Playing button
+msgctxt "#32141"
+msgid "Pause"
+msgstr ""
+
+msgctxt "#32150"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#32151"
+msgid "New"
+msgstr ""
+
+msgctxt "#32152"
+msgid "Paused"
+msgstr ""
+
+msgctxt "#32153"
+msgid "Played"
+msgstr ""
+
+msgctxt "#32154"
+msgid "{} movies"
+msgstr ""
+
+msgctxt "#32155"
+msgid "1 movie"
+msgstr ""
+
+msgctxt "#32156"
+msgid "Kept up to date by Kodi"
+msgstr ""
+
+msgctxt "#32157"
+msgid "Your collection"
+msgstr ""
+
+msgctxt "#32158"
+msgid "New collection…"
+msgstr ""
+
+msgctxt "#32159"
+msgid "Rename collection…"
+msgstr ""
+
+msgctxt "#32160"
+msgid "Delete collection…"
+msgstr ""
+
+msgctxt "#32161"
+msgid "Added on {}"
+msgstr ""
+
+msgctxt "#32162"
+msgid "Paused on {} at {}"
+msgstr ""
+
+msgctxt "#32163"
+msgid "Played on {}"
+msgstr ""
+
+msgctxt "#32164"
+msgid "Add to collection…"
+msgstr ""
+
+msgctxt "#32165"
+msgid "Remove from “{}”"
+msgstr ""
+
+msgctxt "#32166"
+msgid "Move"
+msgstr ""
+
+msgctxt "#32167"
+msgid "Open as cover wall"
+msgstr ""
+
+msgctxt "#32168"
+msgid "Open as list"
+msgstr ""
+
+msgctxt "#32169"
+msgid "Collection name"
+msgstr ""
+
+msgctxt "#32170"
+msgid "Delete “{}”?"
+msgstr ""
+
+msgctxt "#32171"
+msgid "The collection is removed; its movies stay in your library."
+msgstr ""
+
+msgctxt "#32172"
+msgid "Collections for “{}”"
+msgstr ""
+
+msgctxt "#32173"
+msgid "New: added in the last {} days…"
+msgstr ""
+
+msgctxt "#32174"
+msgid "{} days"
+msgstr ""
+
+msgctxt "#32175"
+msgid "This collection is empty"
+msgstr ""
+
+msgctxt "#32176"
+msgid "Press C on a title and choose Add to collection…."
+msgstr ""
+
+msgctxt "#32177"
+msgid "Nothing added in the last {} days"
+msgstr ""
+
+msgctxt "#32178"
+msgid "Nothing paused"
+msgstr ""
+
+msgctxt "#32179"
+msgid "Nothing played yet"
+msgstr ""
+
+msgctxt "#32180"
+msgid "Up / Down to move it, Select to put it down"
+msgstr ""
+
+msgctxt "#32181"
+msgid "New collection: recently added period"
+msgstr ""
+
+msgctxt "#32182"
+msgid "Collections"
+msgstr ""
+
+msgctxt "#32183"
+msgid "{} albums"
+msgstr ""
+
+msgctxt "#32184"
+msgid "1 album"
+msgstr ""
+
+msgctxt "#32185"
+msgid "{} TV shows"
+msgstr ""
+
+msgctxt "#32186"
+msgid "1 TV show"
+msgstr ""
+
+msgctxt "#32187"
+msgid "Favourites"
+msgstr ""
+
+msgctxt "#32190"
+msgid "Blue"
+msgstr ""
+
+msgctxt "#32191"
+msgid "Crimson"
+msgstr ""
+
+msgctxt "#32192"
+msgid "Emerald"
+msgstr ""
+
+msgctxt "#32193"
+msgid "Violet"
+msgstr ""
+
+msgctxt "#32194"
+msgid "Teal"
+msgstr ""
+
+msgctxt "#32195"
+msgid "Graphite"
+msgstr ""
+
+msgctxt "#32196"
+msgid "Amber"
+msgstr ""
+
+msgctxt "#32197"
+msgid "White"
+msgstr ""
+
+msgctxt "#32198"
+msgid "Cyan"
+msgstr ""
+
+msgctxt "#32199"
+msgid "Lime"
+msgstr ""
+
+msgctxt "#32200"
+msgid "Rose"
+msgstr ""
+
+msgctxt "#32201"
+msgid "Theme colour"
+msgstr ""
+
+msgctxt "#32202"
+msgid "Highlight colour"
+msgstr ""
+
+msgctxt "#32210"
+msgid "Scenes"
+msgstr ""
+
+msgctxt "#32211"
+msgid "Demo Scripts"
+msgstr ""
+
+msgctxt "#32212"
+msgid "{} scenes"
+msgstr ""
+
+msgctxt "#32213"
+msgid "1 scene"
+msgstr ""
+
+msgctxt "#32214"
+msgid "{} demo scripts"
+msgstr ""
+
+msgctxt "#32215"
+msgid "1 demo script"
+msgstr ""
+
+msgctxt "#32216"
+msgid "Mark scene start"
+msgstr ""
+
+msgctxt "#32217"
+msgid "Mark scene end"
+msgstr ""
+
+msgctxt "#32218"
+msgid "Scene start marked at {}. Open the controls again to mark the end."
+msgstr ""
+
+msgctxt "#32219"
+msgid "New scene"
+msgstr ""
+
+msgctxt "#32220"
+msgid "Name: {}"
+msgstr ""
+
+msgctxt "#32221"
+msgid "Start: {}"
+msgstr ""
+
+msgctxt "#32222"
+msgid "End: {}"
+msgstr ""
+
+msgctxt "#32223"
+msgid "Length: {}"
+msgstr ""
+
+msgctxt "#32224"
+msgid "Save"
+msgstr ""
+
+msgctxt "#32225"
+msgid "Description: {}"
+msgstr ""
+
+msgctxt "#32226"
+msgid "Scene start (H:MM:SS)"
+msgstr ""
+
+msgctxt "#32227"
+msgid "Scene end (H:MM:SS)"
+msgstr ""
+
+msgctxt "#32228"
+msgid "Scene name"
+msgstr ""
+
+msgctxt "#32229"
+msgid "The end must come after the start."
+msgstr ""
+
+msgctxt "#32230"
+msgid "A scene must last at least one second."
+msgstr ""
+
+msgctxt "#32231"
+msgid "That is past the end of the video."
+msgstr ""
+
+msgctxt "#32232"
+msgid "That is not a time. Use H:MM:SS, for example 1:02:30."
+msgstr ""
+
+msgctxt "#32233"
+msgid "Scene saved: {}"
+msgstr ""
+
+msgctxt "#32234"
+msgid "Scenes can be made from library movies and TV episodes."
+msgstr ""
+
+msgctxt "#32235"
+msgid "Description"
+msgstr ""
+
+msgctxt "#32236"
+msgid "Edit scene"
+msgstr ""
+
+msgctxt "#32238"
+msgid "The scene is removed from every demo script. The video itself is not touched."
+msgstr ""
+
+msgctxt "#32239"
+msgid "The demo script is removed. Its scenes and the videos stay."
+msgstr ""
+
+msgctxt "#32240"
+msgid "{} scenes are missing and were skipped"
+msgstr ""
+
+msgctxt "#32241"
+msgid "“{}” is missing and was skipped"
+msgstr ""
+
+msgctxt "#32242"
+msgid "Could not play “{}”. Skipped."
+msgstr ""
+
+msgctxt "#32243"
+msgid "Demo finished"
+msgstr ""
+
+msgctxt "#32244"
+msgid "Scene {} of {}"
+msgstr ""
+
+msgctxt "#32245"
+msgid "Demo script name"
+msgstr ""
+
+msgctxt "#32246"
+msgid "Back to normal playback"
+msgstr ""
+
+msgctxt "#32247"
+msgid "Play Scene"
+msgstr ""
+
+msgctxt "#32248"
+msgid "Edit Scene"
+msgstr ""
+
+msgctxt "#32249"
+msgid "Rename Scene"
+msgstr ""
+
+msgctxt "#32250"
+msgid "Add to Demo Script…"
+msgstr ""
+
+msgctxt "#32251"
+msgid "Remove from Demo Script"
+msgstr ""
+
+msgctxt "#32252"
+msgid "Delete Scene"
+msgstr ""
+
+msgctxt "#32253"
+msgid "View Scenes"
+msgstr ""
+
+msgctxt "#32254"
+msgid "Create Scene"
+msgstr ""
+
+msgctxt "#32255"
+msgid "Add Scene to Demo Script…"
+msgstr ""
+
+msgctxt "#32256"
+msgid "Play Demo Script"
+msgstr ""
+
+msgctxt "#32257"
+msgid "Edit Demo Script"
+msgstr ""
+
+msgctxt "#32258"
+msgid "Rename Demo Script"
+msgstr ""
+
+msgctxt "#32259"
+msgid "Duplicate Demo Script"
+msgstr ""
+
+msgctxt "#32260"
+msgid "Delete Demo Script"
+msgstr ""
+
+msgctxt "#32261"
+msgid "New demo script…"
+msgstr ""
+
+msgctxt "#32262"
+msgid "Copy of {}"
+msgstr ""
+
+msgctxt "#32263"
+msgid "Cut"
+msgstr ""
+
+msgctxt "#32264"
+msgid "Fade to black"
+msgstr ""
+
+msgctxt "#32265"
+msgid "Black pause"
+msgstr ""
+
+msgctxt "#32266"
+msgid "Transition: {}"
+msgstr ""
+
+msgctxt "#32267"
+msgid "Transition length: {} s"
+msgstr ""
+
+msgctxt "#32268"
+msgid "Play once"
+msgstr ""
+
+msgctxt "#32269"
+msgid "Loop the script"
+msgstr ""
+
+msgctxt "#32270"
+msgid "Loop one scene: {}"
+msgstr ""
+
+msgctxt "#32271"
+msgid "Loop: {}"
+msgstr ""
+
+msgctxt "#32272"
+msgid "Which scene loops?"
+msgstr ""
+
+msgctxt "#32273"
+msgid "Done"
+msgstr ""
+
+msgctxt "#32274"
+msgid "Previous scene"
+msgstr ""
+
+msgctxt "#32275"
+msgid "Next scene"
+msgstr ""
+
+msgctxt "#32276"
+msgid "Keep watching"
+msgstr ""
+
+msgctxt "#32277"
+msgid "Not in the library"
+msgstr ""
+
+msgctxt "#32278"
+msgid "Preview Scene"
+msgstr ""
+
+msgctxt "#32279"
+msgid "Move up"
+msgstr ""
+
+msgctxt "#32280"
+msgid "Move down"
+msgstr ""
+
+msgctxt "#32281"
+msgid "Add scenes…"
+msgstr ""
+
+msgctxt "#32282"
+msgid "This demo script has no scenes yet"
+msgstr ""
+
+msgctxt "#32283"
+msgid "No scenes yet"
+msgstr ""
+
+msgctxt "#32284"
+msgid "During a movie or episode, open the controls and choose Mark scene start."
+msgstr ""
+
+msgctxt "#32285"
+msgid "No demo scripts yet"
+msgstr ""
+
+msgctxt "#32286"
+msgid "Press C on this tab and choose New demo script…."
+msgstr ""
+
+msgctxt "#32287"
+msgid "Choose a scene"
+msgstr ""
+
+msgctxt "#32288"
+msgid "Demo scripts for “{}”"
+msgstr ""
+
+msgctxt "#32289"
+msgid "Play"
+msgstr ""
+
+msgctxt "#32290"
+msgid "Duplicate"
+msgstr ""
+
+msgctxt "#32291"
+msgid "Delete"
+msgstr ""
+
+msgctxt "#32292"
+msgid "Edit…"
+msgstr ""
+
+msgctxt "#32293"
+msgid "Moments saved from your videos"
+msgstr ""
+
+msgctxt "#32294"
+msgid "Scenes played one after another"
+msgstr ""
+
+msgctxt "#32295"
+msgid "Undo shuffle"
+msgstr ""
+
+msgctxt "#32300"
+msgid "Explore"
+msgstr ""
+
+msgctxt "#32301"
+msgid "Play Scenes"
+msgstr ""
+
+msgctxt "#32302"
+msgid "RELATED"
+msgstr ""
+
+msgctxt "#32303"
+msgid "COLLECTION"
+msgstr ""
+
+msgctxt "#32304"
+msgid "DIRECTOR"
+msgstr ""
+
+msgctxt "#32305"
+msgid "CAST"
+msgstr ""
+
+msgctxt "#32306"
+msgid "GENRES"
+msgstr ""
+
+msgctxt "#32307"
+msgid "YEAR"
+msgstr ""
+
+msgctxt "#32308"
+msgid "COUNTRY"
+msgstr ""
+
+msgctxt "#32309"
+msgid "Related Movies"
+msgstr ""
+
+msgctxt "#32310"
+msgid "Play All Scenes"
+msgstr ""
+
+msgctxt "#32311"
+msgid "Create scene…"
+msgstr ""
+
+msgctxt "#32312"
+msgid "Import chapters…"
+msgstr ""
+
+msgctxt "#32313"
+msgid "No scenes for this movie yet."
+msgstr ""
+
+msgctxt "#32314"
+msgid "Create one here by typing where it starts and ends, import the chapters of the file, or mark one while the movie plays (OK → Mark scene start, then Mark scene end)."
+msgstr ""
+
+msgctxt "#32315"
+msgid "Chapter {}"
+msgstr ""
+
+msgctxt "#32316"
+msgid "No chapters were found in this file."
+msgstr ""
+
+msgctxt "#32317"
+msgid "Import chapters of “{}”"
+msgstr ""
+
+msgctxt "#32318"
+msgid "{} scenes imported"
+msgstr ""
+
+msgctxt "#32319"
+msgid "1 scene imported"
+msgstr ""
+
+msgctxt "#32320"
+msgid "Genre"
+msgstr ""
+
+msgctxt "#32321"
+msgid "Actor"
+msgstr ""
+
+msgctxt "#32322"
+msgid "Director"
+msgstr ""
+
+msgctxt "#32323"
+msgid "Year"
+msgstr ""
+
+msgctxt "#32324"
+msgid "Decade"
+msgstr ""
+
+msgctxt "#32325"
+msgid "Country"
+msgstr ""
+
+msgctxt "#32326"
+msgid "Resolution"
+msgstr ""
+
+msgctxt "#32327"
+msgid "Video format"
+msgstr ""
+
+msgctxt "#32328"
+msgid "Audio format"
+msgstr ""
+
+msgctxt "#32329"
+msgid "TMDB rating"
+msgstr ""
+
+msgctxt "#32330"
+msgid "Rotten Tomatoes"
+msgstr ""
+
+msgctxt "#32331"
+msgid "Duration"
+msgstr ""
+
+msgctxt "#32332"
+msgid "Watched status"
+msgstr ""
+
+msgctxt "#32333"
+msgid "Collection"
+msgstr ""
+
+msgctxt "#32334"
+msgid "Related movies"
+msgstr ""
+
+msgctxt "#32335"
+msgid "Related to {}"
+msgstr ""
+
+msgctxt "#32337"
+msgid "Add to favourite scenes"
+msgstr ""
+
+msgctxt "#32338"
+msgid "Remove from favourite scenes"
+msgstr ""
+
+msgctxt "#32339"
+msgid "Ratings"
+msgstr ""
+
+msgctxt "#32340"
+msgid "Short (under 1h 35m)"
+msgstr ""
+
+msgctxt "#32341"
+msgid "Medium (1h 35m to 2h 15m)"
+msgstr ""
+
+msgctxt "#32342"
+msgid "Long (over 2h 15m)"
+msgstr ""
+
+msgctxt "#32343"
+msgid "Watched"
+msgstr ""
+
+msgctxt "#32344"
+msgid "Unwatched"
+msgstr ""
+
+msgctxt "#32345"
+msgid "In progress"
+msgstr ""
+
+msgctxt "#32346"
+msgid "{}s"
+msgstr ""
+
+msgctxt "#32347"
+msgid "{} or more"
+msgstr ""
+
+msgctxt "#32348"
+msgid "{}% or more"
+msgstr ""
+
+msgctxt "#32349"
+msgid "Year range…"
+msgstr ""
+
+msgctxt "#32350"
+msgid "From year"
+msgstr ""
+
+msgctxt "#32351"
+msgid "To year"
+msgstr ""
+
+msgctxt "#32352"
+msgid "Filters"
+msgstr ""
+
+msgctxt "#32353"
+msgid "Add filter…"
+msgstr ""
+
+msgctxt "#32354"
+msgid "Remove “{}”"
+msgstr ""
+
+msgctxt "#32355"
+msgid "Clear all filters"
+msgstr ""
+
+msgctxt "#32356"
+msgid "Filter…"
+msgstr ""
+
+msgctxt "#32357"
+msgid "No movies match these filters"
+msgstr ""
+
+msgctxt "#32358"
+msgid "C → Filter… changes them; Back returns to the whole library"
+msgstr ""
+
+msgctxt "#32359"
+msgid "Name of the new scene"
+msgstr ""
+
+msgctxt "#32360"
+msgid "Every chapter of this file is already a scene."
+msgstr ""
+
+msgctxt "#32361"
+msgid "Ratings"
+msgstr ""
+
+msgctxt "#32362"
+msgid "OMDb API key, for Rotten Tomatoes scores (optional)"
+msgstr ""
+
+msgctxt "#32363"
+msgid "Movies whose library entry has no Tomatometer can ask OMDb (omdbapi.com) for one, one movie at a time, using your own free key. Answers are kept for a month. Leave empty to never contact OMDb."
+msgstr ""
+
+msgctxt "#32364"
+msgid "UP NEXT"
+msgstr ""
+
+msgctxt "#32365"
+msgid "The trailer did not start. If it is a YouTube trailer, check the YouTube add-on (Settings → Add-ons) and your network."
+msgstr ""
+
+msgctxt "#32366"
+msgid "Formats"
+msgstr ""
+
+msgctxt "#32367"
+msgid "Play Version"
+msgstr ""
+
+msgctxt "#32368"
+msgid "{} versions"
+msgstr ""
+
+msgctxt "#32369"
+msgid "Choose a version"
+msgstr ""
+
+msgctxt "#32370"
+msgid "Resume from {}"
+msgstr ""
+
+msgctxt "#32371"
+msgid "Play from the beginning"
+msgstr ""
+
+msgctxt "#32372"
+msgid "4K first (then 1080p, 720p, SD)"
+msgstr ""
+
+msgctxt "#32373"
+msgid "1080p first"
+msgstr ""
+
+msgctxt "#32374"
+msgid "720p first"
+msgstr ""
+
+msgctxt "#32375"
+msgid "SD first"
+msgstr ""
+
+msgctxt "#32376"
+msgid "Kodi's default version"
+msgstr ""
+
+msgctxt "#32377"
+msgid "Version Play starts"
+msgstr ""
+
+msgctxt "#32380"
+msgid "Auto (recommended)"
+msgstr ""
+
+msgctxt "#32381"
+msgid "16:9 Standard"
+msgstr ""
+
+msgctxt "#32382"
+msgid "21:9 Ultrawide"
+msgstr ""
+
+msgctxt "#32383"
+msgid "2.35:1 CinemaScope"
+msgstr ""
+
+msgctxt "#32384"
+msgid "2.39:1 CinemaScope"
+msgstr ""
+
+msgctxt "#32385"
+msgid "2.40:1 CinemaScope"
+msgstr ""
+
+msgctxt "#32386"
+msgid "Automatic layout"
+msgstr ""
+
+msgctxt "#32387"
+msgid "Two poster rows"
+msgstr ""
+
+msgctxt "#32388"
+msgid "Three poster rows"
+msgstr ""
+
+msgctxt "#32389"
+msgid "Interface aspect ratio"
+msgstr ""
+
+msgctxt "#32390"
+msgid "CinemaScope poster wall"
+msgstr ""
+
+msgctxt "#32391"
+msgid "Vertical UI offset"
+msgstr ""
+
+msgctxt "#32392"
+msgid "Horizontal UI offset"
+msgstr ""
+
+msgctxt "#32393"
+msgid "Safe area / overscan"
+msgstr ""
+
+msgctxt "#32394"
+msgid "Keep this layout?"
+msgstr ""
+
+msgctxt "#32395"
+msgid "KScape now uses the new display settings. Without an answer they go back in {} seconds."
+msgstr ""
+
+msgctxt "#32396"
+msgid "this screen: {} — {} × {}"
+msgstr ""
+
+msgctxt "#32397"
+msgid "{} px"
+msgstr ""
+
+msgctxt "#32398"
+msgid "{} %"
+msgstr ""
+
+msgctxt "#32399"
+msgid "KScape draws inside the amber frame"
+msgstr ""
+
+msgctxt "#32400"
+msgid "Line it up with your screen using the aspect ratio, offsets and safe area.[CR]Back closes the preview."
+msgstr ""
+
+#. C menu section headings
+msgctxt "#32401"
+msgid "View Options"
+msgstr ""
+
+msgctxt "#32402"
+msgid "Misc Options"
+msgstr ""
+
+msgctxt "#32403"
+msgid "Actions"
+msgstr ""
+
+#. C menu: switch between the cover wall and the list view; the current view shows beside it
+msgctxt "#32404"
+msgid "View"
+msgstr ""
+
+msgctxt "#32405"
+msgid "Reduce Motion"
+msgstr ""
+
+msgctxt "#32406"
+msgid "Automatic Shuffle"
+msgstr ""
+
+msgctxt "#32407"
+msgid "Exit to Wall"
+msgstr ""
+
+msgctxt "#32408"
+msgid "Exit to Home Page"
+msgstr ""
+
+msgctxt "#32409"
+msgid "Exit to Collections"
+msgstr ""
+
+#. Item counter with filters or a search: "42 of 248 movies"
+msgctxt "#32410"
+msgid "{} of {}"
+msgstr ""
+
+#. C menu toggle on the movies cover wall: one cover per Kodi movie set
+msgctxt "#32411"
+msgid "Group by Collection"
+msgstr ""
+
+msgctxt "#32412"
+msgid "Group movies by collection (Kodi movie sets) on the cover wall"
+msgstr ""
+
+#. KScapeP: C menu entry on the cover wall (View Options), and the heading of its choices
+msgctxt "#32413"
+msgid "Sort by"
+msgstr ""
+
+#. KScapeP: wall order - by title (library order)
+msgctxt "#32414"
+msgid "Alphabetical"
+msgstr ""
+
+#. KScapeP: wall order - newest release first
+msgctxt "#32415"
+msgid "Release date"
+msgstr ""
+
+#. KScapeP: wall order - most recently added first
+msgctxt "#32416"
+msgid "Date added"
+msgstr ""
+
+msgctxt "#32417"
+msgid "New wall test"
+msgstr ""
+
+msgctxt "#32420"
+msgid "Cast & Crew"
+msgstr ""
+
+msgctxt "#32421"
+msgid "Details"
+msgstr ""
+
+msgctxt "#32422"
+msgid "Play Extra"
+msgstr ""
+
+msgctxt "#32423"
+msgid "Choose Art"
+msgstr ""
+
+msgctxt "#32424"
+msgid "Refresh"
+msgstr ""
+
+msgctxt "#32425"
+msgid "Artist"
+msgstr ""
+
+msgctxt "#32426"
+msgid "Information"
+msgstr ""
+
+msgctxt "#32427"
+msgid "Add to Queue"
+msgstr ""
+
+msgctxt "#32428"
+msgid "Play Next"
+msgstr ""
+
+msgctxt "#32429"
+msgid "Mark as Watched"
+msgstr ""
+
+msgctxt "#32430"
+msgid "Mark as Unwatched"
+msgstr ""
+
+msgctxt "#32431"
+msgid "Play All"
+msgstr ""
+
+msgctxt "#32432"
+msgid "Show on the Wall"
+msgstr ""
+
+msgctxt "#32433"
+msgid "Browse for an image…"
+msgstr ""
+
+msgctxt "#32434"
+msgid "Remove"
+msgstr ""
+
+msgctxt "#32435"
+msgid "Songs"
+msgstr ""
+
+msgctxt "#32436"
+msgid "Albums"
+msgstr ""
+
+msgctxt "#32440"
+msgid "Original title"
+msgstr ""
+
+msgctxt "#32441"
+msgid "Tagline"
+msgstr ""
+
+msgctxt "#32442"
+msgid "Released"
+msgstr ""
+
+msgctxt "#32443"
+msgid "Runtime"
+msgstr ""
+
+msgctxt "#32444"
+msgid "Genres"
+msgstr ""
+
+msgctxt "#32445"
+msgid "Directors"
+msgstr ""
+
+msgctxt "#32446"
+msgid "Writers"
+msgstr ""
+
+msgctxt "#32447"
+msgid "Studios"
+msgstr ""
+
+msgctxt "#32448"
+msgid "Production companies"
+msgstr ""
+
+msgctxt "#32449"
+msgid "Country"
+msgstr ""
+
+msgctxt "#32450"
+msgid "Original language"
+msgstr ""
+
+msgctxt "#32451"
+msgid "Audio languages"
+msgstr ""
+
+msgctxt "#32452"
+msgid "Subtitles"
+msgstr ""
+
+msgctxt "#32453"
+msgid "Certification"
+msgstr ""
+
+msgctxt "#32454"
+msgid "Ratings"
+msgstr ""
+
+msgctxt "#32455"
+msgid "Your rating"
+msgstr ""
+
+msgctxt "#32456"
+msgid "Top 250"
+msgstr ""
+
+msgctxt "#32457"
+msgid "Tags"
+msgstr ""
+
+msgctxt "#32458"
+msgid "Collection"
+msgstr ""
+
+msgctxt "#32459"
+msgid "Budget"
+msgstr ""
+
+msgctxt "#32460"
+msgid "Box office"
+msgstr ""
+
+msgctxt "#32461"
+msgid "Awards"
+msgstr ""
+
+msgctxt "#32462"
+msgid "Added"
+msgstr ""
+
+msgctxt "#32463"
+msgid "Last played"
+msgstr ""
+
+msgctxt "#32464"
+msgid "Plays"
+msgstr ""
+
+msgctxt "#32465"
+msgid "Database IDs"
+msgstr ""
+
+msgctxt "#32466"
+msgid "File"
+msgstr ""
+
+msgctxt "#32467"
+msgid "Video"
+msgstr ""
+
+msgctxt "#32468"
+msgid "Audio"
+msgstr ""
+
+msgctxt "#32469"
+msgid "Network"
+msgstr ""
+
+msgctxt "#32470"
+msgid "First aired"
+msgstr ""
+
+msgctxt "#32471"
+msgid "Seasons"
+msgstr ""
+
+msgctxt "#32472"
+msgid "Episodes"
+msgstr ""
+
+msgctxt "#32473"
+msgid "Status"
+msgstr ""
+
+msgctxt "#32474"
+msgid "Aired"
+msgstr ""
+
+msgctxt "#32475"
+msgid "Season / Episode"
+msgstr ""
+
+msgctxt "#32476"
+msgid "Born"
+msgstr ""
+
+msgctxt "#32477"
+msgid "Formed"
+msgstr ""
+
+msgctxt "#32478"
+msgid "Died"
+msgstr ""
+
+msgctxt "#32479"
+msgid "Disbanded"
+msgstr ""
+
+msgctxt "#32480"
+msgid "Years active"
+msgstr ""
+
+msgctxt "#32481"
+msgid "Styles"
+msgstr ""
+
+msgctxt "#32482"
+msgid "Moods"
+msgstr ""
+
+msgctxt "#32483"
+msgid "Instruments"
+msgstr ""
+
+msgctxt "#32484"
+msgid "Type"
+msgstr ""
+
+msgctxt "#32485"
+msgid "Members"
+msgstr ""
+
+msgctxt "#32486"
+msgid "Record label"
+msgstr ""
+
+msgctxt "#32487"
+msgid "Themes"
+msgstr ""
+
+msgctxt "#32488"
+msgid "Rating"
+msgstr ""
+
+msgctxt "#32489"
+msgid "Duration"
+msgstr ""
+
+msgctxt "#32490"
+msgid "Tracks"
+msgstr ""
+
+msgctxt "#32491"
+msgid "Composer"
+msgstr ""
+
+msgctxt "#32492"
+msgid "Lyricist"
+msgstr ""
+
+msgctxt "#32493"
+msgid "Artist"
+msgstr ""
+
+msgctxt "#32494"
+msgid "Album"
+msgstr ""
+
+msgctxt "#32495"
+msgid "Track"
+msgstr ""
+
+msgctxt "#32496"
+msgid "Disc"
+msgstr ""
+
+msgctxt "#32497"
+msgid "Bitrate"
+msgstr ""
+
+msgctxt "#32498"
+msgid "Sample rate"
+msgstr ""
+
+msgctxt "#32499"
+msgid "Channels"
+msgstr ""
+
+msgctxt "#32500"
+msgid "Codec"
+msgstr ""
+
+msgctxt "#32501"
+msgid "Comment"
+msgstr ""
+
+msgctxt "#32502"
+msgid "Year"
+msgstr ""
+
+msgctxt "#32503"
+msgid "Origin"
+msgstr ""
+
+msgctxt "#32504"
+msgid "Also known as"
+msgstr ""
+
+msgctxt "#32505"
+msgid "Credits"
+msgstr ""
+
+msgctxt "#32506"
+msgid "Guest stars"
+msgstr ""
+
+msgctxt "#32507"
+msgid "Added"
+msgstr ""
+
+msgctxt "#32508"
+msgid "Sort name"
+msgstr ""
+
+msgctxt "#32509"
+msgid "Gender"
+msgstr ""
+
+msgctxt "#32510"
+msgid "MusicBrainz ID"
+msgstr ""
+
+msgctxt "#32511"
+msgid "Play count"
+msgstr ""
+
+msgctxt "#32512"
+msgid "Original release"
+msgstr ""
+
+msgctxt "#32520"
+msgid "Cast"
+msgstr ""
+
+msgctxt "#32521"
+msgid "In your library"
+msgstr ""
+
+msgctxt "#32522"
+msgid "Filmography"
+msgstr ""
+
+msgctxt "#32523"
+msgid "Discography"
+msgstr ""
+
+msgctxt "#32524"
+msgid "Songs in your library"
+msgstr ""
+
+msgctxt "#32525"
+msgid "Details"
+msgstr ""
+
+msgctxt "#32526"
+msgid "Play Extra"
+msgstr ""
+
+msgctxt "#32527"
+msgid "as {}"
+msgstr ""
+
+msgctxt "#32528"
+msgid "Director"
+msgstr ""
+
+msgctxt "#32529"
+msgid "Writer"
+msgstr ""
+
+msgctxt "#32530"
+msgid "Born {} in {}"
+msgstr ""
+
+msgctxt "#32531"
+msgid "Born {}"
+msgstr ""
+
+msgctxt "#32532"
+msgid "Died {}"
+msgstr ""
+
+msgctxt "#32533"
+msgid "Kodi's library holds no biography. Turn on Look up biographies, or add your TMDB API key, in KScape's settings."
+msgstr ""
+
+msgctxt "#32534"
+msgid "{} in your library"
+msgstr ""
+
+msgctxt "#32535"
+msgid "None of their movies is in your library yet."
+msgstr ""
+
+msgctxt "#32536"
+msgid "Kodi has no cast for this title."
+msgstr ""
+
+msgctxt "#32537"
+msgid "Kodi has no further details for this title."
+msgstr ""
+
+msgctxt "#32538"
+msgid "Looking up…"
+msgstr ""
+
+msgctxt "#32539"
+msgid "1 movie in your library"
+msgstr ""
+
+msgctxt "#32540"
+msgid "{} movies in your library"
+msgstr ""
+
+msgctxt "#32541"
+msgid "{} albums in your library"
+msgstr ""
+
+msgctxt "#32542"
+msgid "{} songs in your library"
+msgstr ""
+
+msgctxt "#32550"
+msgid "Choose art type"
+msgstr ""
+
+msgctxt "#32551"
+msgid "Choose {}"
+msgstr ""
+
+msgctxt "#32552"
+msgid "Artwork updated"
+msgstr ""
+
+msgctxt "#32553"
+msgid "No other images are available. Use Browse to pick a file."
+msgstr ""
+
+msgctxt "#32554"
+msgid "Current"
+msgstr ""
+
+msgctxt "#32555"
+msgid "Refresh the information for \"{}\" from its scraper?"
+msgstr ""
+
+msgctxt "#32556"
+msgid "Ignore the local NFO file and use the scraper?"
+msgstr ""
+
+msgctxt "#32557"
+msgid "Refreshing…"
+msgstr ""
+
+msgctxt "#32558"
+msgid "Information refreshed"
+msgstr ""
+
+msgctxt "#32559"
+msgid "Kodi could not refresh this item"
+msgstr ""
+
+msgctxt "#32560"
+msgid "Kodi refreshes music information from Settings > Media > Music > Scrape. Nothing to refresh here."
+msgstr ""
+
+msgctxt "#32561"
+msgid "No extras found for this title."
+msgstr ""
+
+msgctxt "#32562"
+msgid "Play Extra"
+msgstr ""
+
+msgctxt "#32563"
+msgid "Removed"
+msgstr ""
+
+msgctxt "#32570"
+msgid "Trailer"
+msgstr ""
+
+msgctxt "#32571"
+msgid "Behind the Scenes"
+msgstr ""
+
+msgctxt "#32572"
+msgid "Deleted Scenes"
+msgstr ""
+
+msgctxt "#32573"
+msgid "Interviews"
+msgstr ""
+
+msgctxt "#32574"
+msgid "Featurettes"
+msgstr ""
+
+msgctxt "#32575"
+msgid "Shorts"
+msgstr ""
+
+msgctxt "#32576"
+msgid "Scenes"
+msgstr ""
+
+msgctxt "#32577"
+msgid "Extras"
+msgstr ""
+
+msgctxt "#32580"
+msgid "Poster"
+msgstr ""
+
+msgctxt "#32581"
+msgid "Fanart"
+msgstr ""
+
+msgctxt "#32582"
+msgid "Banner"
+msgstr ""
+
+msgctxt "#32583"
+msgid "Clear logo"
+msgstr ""
+
+msgctxt "#32584"
+msgid "Clear art"
+msgstr ""
+
+msgctxt "#32585"
+msgid "Landscape"
+msgstr ""
+
+msgctxt "#32586"
+msgid "Disc art"
+msgstr ""
+
+msgctxt "#32587"
+msgid "Key art"
+msgstr ""
+
+msgctxt "#32588"
+msgid "Thumbnail"
+msgstr ""
+
+msgctxt "#32590"
+msgid "TMDB API key, for budget, biographies and filmographies (optional)"
+msgstr ""
+
+msgctxt "#32591"
+msgid "Kodi's library has no budget, box office, biographies or filmographies. With your own free key from themoviedb.org, KScape asks TMDB for the title or person you are looking at, one at a time, and keeps the answer for a month. Leave empty to never contact TMDB."
+msgstr ""
+
+msgctxt "#32592"
+msgid "Information screens"
+msgstr ""
+
+msgctxt "#32513"
+msgid "Conductor"
+msgstr ""
+
+msgctxt "#32514"
+msgid "Play"
+msgstr ""
+
+msgctxt "#32543"
+msgid "1 album in your library"
+msgstr ""
+
+msgctxt "#32544"
+msgid "1 song in your library"
+msgstr ""
+
+msgctxt "#32515"
+msgid "Your Rating…"
+msgstr ""
+
+msgctxt "#32516"
+msgid "Your rating"
+msgstr ""
+
+msgctxt "#32517"
+msgid "No rating"
+msgstr ""
+
+msgctxt "#32518"
+msgid "Add or Manage Extras…"
+msgstr ""
+
+msgctxt "#32519"
+msgid "Kodi could not open its extras manager for this movie"
+msgstr ""
+
+msgctxt "#32545"
+msgid "No biography was found online for this person."
+msgstr ""
+
+msgctxt "#32546"
+msgid "Full Information (Embuary)"
+msgstr ""
+
+msgctxt "#32547"
+msgid "Source: {}"
+msgstr ""
+
+msgctxt "#32548"
+msgid "Look up biographies of cast and crew on Wikipedia"
+msgstr ""
+
+msgctxt "#32549"
+msgid "Kodi's library holds no biographies. When you open a person from Cast & Crew, KScape asks Wikipedia and Wikidata (no key needed) for their biography, birth and picture, by name, one person at a time, and keeps the answer for a month. Turn off to never contact them."
+msgstr ""
+
+msgctxt "#32593"
+msgid "System Collections"
+msgstr ""
+
+msgctxt "#32594"
+msgid "Your Collections"
+msgstr ""
+
+msgctxt "#32595"
+msgid "Create a Collection"
+msgstr ""
+
+msgctxt "#32700"
+msgid "Performance"
+msgstr ""
+
+msgctxt "#32701"
+msgid "Measure performance"
+msgstr ""
+
+msgctxt "#32702"
+msgid "Writes timings and a sample a second (FPS, CPU, memory, temperature) to kodi.log as kscape.perf lines, and shows them over the screen. For testing on the box; turn off afterwards."
+msgstr ""
+
+msgctxt "#32703"
+msgid "Show redrawn areas (on / off)"
+msgstr ""
+
+msgctxt "#32704"
+msgid "Kodi colours every area of the screen it redraws. An area that stays coloured while nothing moves is redrawn every frame for nothing. Press again to turn it off."
+msgstr ""
+
+msgctxt "#32596"
+msgid "Manual collection"
+msgstr ""
+
+msgctxt "#32597"
+msgid "Smart playlist"
+msgstr ""
+
+msgctxt "#32598"
+msgid "Choose a smart playlist"
+msgstr ""
+
+msgctxt "#32599"
+msgid "No video smart playlists were found. Create one in Kodi (Videos, Playlists) and it will be listed here."
+msgstr ""
+
+msgctxt "#32600"
+msgid "Change smart playlist…"
+msgstr ""
+
+msgctxt "#32601"
+msgid "Reorder collections…"
+msgstr ""
+
+msgctxt "#32602"
+msgid "Move up"
+msgstr ""
+
+msgctxt "#32603"
+msgid "Move down"
+msgstr ""
+
+msgctxt "#32604"
+msgid "Done"
+msgstr ""
+
+msgctxt "#32605"
+msgid "{0}: place {1} of {2} (top is the leftmost tab)"
+msgstr ""
+
+msgctxt "#32606"
+msgid "Reorder collections (top is the leftmost tab)"
+msgstr ""
+
+msgctxt "#32607"
+msgid "Reorder Collections"
+msgstr ""
+
+msgctxt "#32608"
+msgid "Top = leftmost tab · Bottom = rightmost tab"
+msgstr ""
+
+msgctxt "#32609"
+msgid "Hide from Main Movies"
+msgstr ""
+
+msgctxt "#32610"
+msgid "Hide from Main TV Shows"
+msgstr ""
+
+msgctxt "#32611"
+msgid "playlist missing"
+msgstr ""

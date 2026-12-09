@@ -1,0 +1,40 @@
+# Changelog
+
+All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
+
+## [0.25.0] - 2026-12-08
+
+The first release of KScapeP, forked from [stefxg/KScapeX](https://github.com/stefxg/KScapeX) 0.24.1
+(itself based on [Oxiadust/KScape](https://github.com/Oxiadust/KScape)).
+
+### Added
+- Smart playlist collections. A collection can now follow one of Kodi's video smart playlists (movies or
+  TV shows), so it stays in step with your library. In Collections, press C and choose New collection to
+  pick Manual or Smart Playlist, or Change smart playlist to point an existing one at another playlist.
+- Hide from Main Movies (Main TV Shows in the TV library). Turn it on in a smart collection's tab menu to
+  keep its titles off the main wall and list. They still appear in the collection itself, in Search and in
+  Explore. If the playlist has gone missing, the menu says so and nothing is hidden.
+- Reorder collections. In Collections, press C and choose Reorder collections to move tabs up and down in
+  a dialog that shows the new order as you go.
+- Skin Settings > Collections now lets you show or hide the built-in New, Paused, Played, Scenes and
+  Demo Scripts tabs.
+- The Home view cards (List, Covers and Collections) are back above Movies and TV Shows, restored from
+  KScape. They are off by default; turn on "Show the view cards above Movies and TV Shows" in
+  Skin Settings > Home screen.
+- A Graphite - Amber colour theme, now that Blue is the default.
+- Skin Settings > Power menu: an opt-in toggle (off by default) that makes Quit close dialogs and start the
+  screensaver instead of quitting Kodi, so HDMI-CEC setups can standby and wake from the remote.
+
+### Changed
+- The default colour theme is now Blue - Amber, with a new Kaleidescape-style blue and amber palette.
+- Titles now sort in a single A-Z order in the wall, lists, collections and smart playlists sorted by
+  title. "The", "A", "An" and leading punctuation are ignored, so "The 'Burbs" sits under B.
+- The wall's focus panel shows only the title and synopsis. The resolution badge and the TMDB and
+  Tomatometer scores now appear in the details view.
+- Dialogs and panels are scaled the same way as in the original KScape.
+- The wall add-on's background services only run while KScapeP is the active skin, so KScape, KScapeX and
+  KScapeP can be installed side by side.
+
+### Fixed
+- The cover wall no longer flashes when you enter or leave the list view.
+- The movie list sort order, and the A-Z sort key for titles in grouped collections.
