@@ -22,6 +22,8 @@ The first release of KScapeP, forked from [stefxg/KScapeX](https://github.com/st
   KScape. They are off by default; turn on "Show the view cards above Movies and TV Shows" in
   Skin Settings > Home screen.
 - A Graphite - Amber colour theme, now that Blue is the default.
+- Skin Settings > Power menu: an opt-in toggle (off by default) that makes Quit close dialogs and start the
+  screensaver instead of quitting Kodi, so HDMI-CEC setups can standby and wake from the remote.
 
 ### Changed
 - The default colour theme is now Blue - Amber, with a new Kaleidescape-style blue and amber palette.
