@@ -1,6 +1,6 @@
 """Unit tests for KScapeP's Home view cards (List, Covers, Collections above Movies and TV Shows).
 
-The cards are generated (tools/gen_home_xml.py p -> skin.kscapep/1080i/Includes_Home.xml) and
+The cards are generated (tools/gen_home_xml.py -> skin.kscapep/1080i/Includes_Home.xml) and
 shown only while the skin setting HomeViewCards is on (Skin Settings > Home Screen). These tests
 check the shipped XML is what the generator writes, that nothing of the cards is reachable
 without the setting, that the setting is where it should be, and that every card action is one
@@ -27,11 +27,11 @@ def read(*parts):
 
 
 def generator():
-    """tools/gen_home_xml.py loaded as its 'p' variant, leaving sys.path and sys.modules as found."""
+    """tools/gen_home_xml.py loaded as a module, leaving sys.path and sys.modules as found."""
     path = os.path.join(ROOT, 'tools', 'gen_home_xml.py')
     spec = importlib.util.spec_from_file_location('gen_home_xml_p', path)
     module = importlib.util.module_from_spec(spec)
-    with mock.patch.dict(sys.modules), mock.patch.dict(os.environ, {'KSCAPE_VARIANT': 'p'}), \
+    with mock.patch.dict(sys.modules), \
             mock.patch.object(sys, 'path', list(sys.path)):
         spec.loader.exec_module(module)
     return module

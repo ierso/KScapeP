@@ -2,6 +2,18 @@
 
 All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
 
+## [0.25.1] - 2026-12-09
+
+### Added
+- An Interface item in the System submenu on Home, which opens Kodi's Interface settings.
+
+### Changed
+- This repository now holds KScapeP only. `skin.kscapex` and `script.kscapex.wall` are removed, and
+  the build and generator tools (`build_zips.sh`, `gen_*.py`, `kodi_smoke_test.sh`) target
+  `skin.kscapep` and `script.kscapep.wall` directly, without the old KScapeX variant option.
+- `gen_badges.py` keeps the hand-written part of `badges.py` when it regenerates.
+- README documents installation, building the zips and development.
+
 ## [0.25.0] - 2026-12-08
 
 The first release of KScapeP, forked from [stefxg/KScapeX](https://github.com/stefxg/KScapeX) 0.24.1
@@ -26,7 +38,7 @@ The first release of KScapeP, forked from [stefxg/KScapeX](https://github.com/st
   screensaver instead of quitting Kodi, so HDMI-CEC setups can standby and wake from the remote.
 
 ### Changed
-- The default colour theme is now Blue - Amber, with a new Kaleidescape-style blue and amber palette.
+- The default colour theme is now Blue - Amber, with a new blue and amber palette.
 - Titles now sort in a single A-Z order in the wall, lists, collections and smart playlists sorted by
   title. "The", "A", "An" and leading punctuation are ignored, so "The 'Burbs" sits under B.
 - The wall's focus panel shows only the title and synopsis. The resolution badge and the TMDB and

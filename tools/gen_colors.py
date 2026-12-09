@@ -1,7 +1,6 @@
-"""Generate skin.kscapex's colour themes (skin.kscapex/colors/*.xml).
+"""Generate skin.kscapep's colour themes (skin.kscapep/colors/*.xml).
 
-Usage: python3 tools/gen_colors.py [p]
-       no argument writes skin.kscapex; `p` writes skin.kscapep (KScapeP, whose default is Blue)
+Usage: python3 tools/gen_colors.py   (KScapeP's default is Blue)
 
 KScape is drawn in two colours: a main colour (the blue of the info screen, the list band, the
 tabs and bars, and the bluish text on dark backgrounds) and a highlight colour (the amber of the
@@ -10,7 +9,7 @@ named colours below, so a theme only has to give them new values.
 
 defaults.xml is the default pair (Graphite with Amber; Blue with Amber for KScapeP). Every other main / highlight pair gets a file named
 "<Main> - <Highlight>", the name Kodi's skin colours setting (lookandfeel.skincolors) takes;
-Skin settings sets it (script.kscapex.wall's colours.py). Each shade of the main colour keeps its
+Skin settings sets it (script.kscapep.wall's colours.py). Each shade of the main colour keeps its
 lightness and transparency and takes the theme's hue, with its saturation scaled as the theme's
 base colour is to the default blue's, so contrast stays as designed.
 """
@@ -18,11 +17,8 @@ import colorsys
 import os
 import sys
 
-VARIANT = sys.argv[1] if __name__ == '__main__' and len(sys.argv) > 1 else os.environ.get('KSCAPE_VARIANT', 'x')
-if VARIANT not in ('x', 'p'):
-    raise SystemExit(f'gen_colors: unknown variant {VARIANT!r} (x or p)')
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT = os.path.join(ROOT, f'skin.kscape{VARIANT}', 'colors')
+OUT = os.path.join(ROOT, 'skin.kscapep', 'colors')
 
 # Shades of the main colour, as designed in Blue (ARGB).
 MAIN = {
@@ -72,7 +68,7 @@ HIGHLIGHTS = {
     'Lime': 'A6E22E',
     'Rose': 'FF5C8A',
 }
-DEFAULT = ('Blue', 'Amber') if VARIANT == 'p' else ('Graphite', 'Amber')     # KScapeP defaults to Blue
+DEFAULT = ('Blue', 'Amber')     # KScapeP defaults to Blue
 
 
 def hls(rgb):
