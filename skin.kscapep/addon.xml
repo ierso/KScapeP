@@ -14,7 +14,7 @@
 		<description lang="en_GB">A cinematic Kodi skin: edge-to-edge animated cover walls for movies, music and TV shows with related-title shuffling, list views, collections (New, Paused, Played and your own), scenes and Demo Scripts, favourites, search, Now Playing, colour themes, and a Home screen with rotating library artwork and live now-playing video. Requires the KScape wall add-on (script.kscapep.wall) for the animated wall.</description>
 		<license>MIT AND GPL-2.0-only</license>
 		<platform>all</platform>
-		<source>https://github.com/ierso/KScapeX</source>
+		<source>https://github.com/ierso/KScapeP</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.png</fanart>
