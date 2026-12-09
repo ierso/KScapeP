@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<addon id="script.kscapep.wall" version="0.25.0" name="KScapeP wall" provider-name="ierso">
+<addon id="script.kscapep.wall" version="0.25.1" name="KScapeP wall" provider-name="ierso">
 	<requires>
 		<import addon="xbmc.python" version="3.0.1"/>
 	</requires>

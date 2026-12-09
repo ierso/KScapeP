@@ -1,3 +1,7 @@
+[B]0.25.1[/B] (09-12-2026)
+- New: an Interface item in the System submenu opens Kodi's Interface settings.
+- KScapeX is no longer shipped in this repository; KScapeP is built and packaged on its own.
+
 [B]0.25.0[/B] (08-12-2026)
 - First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
 - Version aligned with the wall add-on: smart playlist collections, Hide from Main Movies, the restored Home view cards and the new Blue - Amber default theme.

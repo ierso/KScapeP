@@ -1,3 +1,7 @@
+[B]0.25.1[/B] (09-12-2026)
+- Version aligned with the skin (Interface item in the System submenu).
+- KScapeX is no longer shipped in this repository; the build tools target KScapeP only.
+
 [B]0.25.0[/B] (08-12-2026)
 - First KScapeP release, forked from stefxg/KScapeX 0.24.1 (based on Oxiadust/KScape).
 - New: collections can follow one of Kodi's smart playlists (movies or TV shows) and stay in step with your library. In Collections, press C and choose New collection to pick Manual or Smart Playlist, or Change smart playlist to relink one.
