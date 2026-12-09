@@ -192,8 +192,11 @@
 						</item>
 						<item>
 							<label>$LOCALIZE[13009]</label>
-							<onclick>Quit()</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + System.ShowExitButton</visible>
+							<description>KScapeP: Skin Settings > Power menu > Quit starts the screensaver: close every dialog, then the screensaver, instead of Quit()</description>
+							<onclick condition="!Skin.HasSetting(QuitTriggersScreensaver)">Quit()</onclick>
+							<onclick condition="Skin.HasSetting(QuitTriggersScreensaver)">Dialog.Close(all,true)</onclick>
+							<onclick condition="Skin.HasSetting(QuitTriggersScreensaver)">ActivateScreensaver</onclick>
+							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + [System.ShowExitButton | Skin.HasSetting(QuitTriggersScreensaver)]</visible>
 						</item>
 					</content>
 				</control>

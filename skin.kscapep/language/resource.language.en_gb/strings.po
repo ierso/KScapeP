@@ -335,3 +335,18 @@ msgstr ""
 msgctxt "#31100"
 msgid "Show the Demo Scripts tab"
 msgstr ""
+
+#. KScapeP: Skin settings: Power menu category
+msgctxt "#31101"
+msgid "Power menu"
+msgstr ""
+
+#. KScapeP: Skin settings > Power menu: description
+msgctxt "#31102"
+msgid "Keeps HDMI-CEC wake working by activating the screensaver instead of quitting (off = default Quit)."
+msgstr ""
+
+#. KScapeP: Skin settings > Power menu: skin setting QuitTriggersScreensaver
+msgctxt "#31103"
+msgid "Quit starts the screensaver"
+msgstr ""

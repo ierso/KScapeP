@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Skin settings window (WINDOW_SKIN_SETTINGS). Kodi contract: none; all ids here are KScape's own.
-     Categories on the left (9100), the selected one's settings on the right (9201-9206):
+     Categories on the left (9100), the selected one's settings on the right (9201-9207):
      General      Skin.HasSetting(ReducedMotion)
      Colours      the theme's main and highlight colour, picked by script.kscapep.wall (colours.py), which
                   sets Kodi's skin colours setting (colors/*.xml, made by tools/gen_colors.py)
@@ -8,6 +8,9 @@
      Collections  Skin.HasSetting(HideTabNew | HideTabPaused | HideTabPlayed | HideTabScenes | HideTabDemos):
                   a built-in tab of the Collections view is hidden while its setting is on (read by
                   script.kscapep.wall, collectionui.tab_shown); off, the default, shows every tab
+     Power menu   Skin.HasSetting(QuitTriggersScreensaver): Quit (Home > Power and Kodi's power menu) closes every
+                  dialog and starts the screensaver instead of quitting Kodi, for HDMI-CEC standby setups; off, the
+                  default, is Kodi's own Quit
      Movie versions  Skin.HasSetting(KScapeHideFormatBadges | KScapePrefer3D),
                   Skin.String(KScapeVersionPreference) (versionsui.py)
      Display & aspect ratio  Skin.String(KScapeAspect | KScapeScopeRows | KScapeVOffset | KScapeHOffset |
@@ -50,6 +53,7 @@
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),versions)">9204</onright>
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),display)">9205</onright>
 				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),collections)">9206</onright>
+				<onright condition="String.IsEqual(Container(9100).ListItem.Property(id),power)">9207</onright>
 				<scrolltime>0</scrolltime>
 				<itemlayout width="400" height="72">
 					<control type="image">
@@ -112,6 +116,11 @@
 						<label>$LOCALIZE[31094]</label>
 						<property name="id">collections</property>
 						<onclick>SetFocus(9206)</onclick>
+					</item>
+					<item>
+						<label>$LOCALIZE[31101]</label>
+						<property name="id">power</property>
+						<onclick>SetFocus(9207)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[31066]</label>
@@ -532,6 +541,46 @@
 					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
 					<selected>!Skin.HasSetting(HideTabDemos)</selected>
 					<onclick>Skin.ToggleSetting(HideTabDemos)</onclick>
+				</control>
+			</control>
+			<control type="label">
+				<left>440</left>
+				<top>88</top>
+				<width>1040</width>
+				<height>110</height>
+				<font>kscape_small</font>
+				<textcolor>kscape_text_dim</textcolor>
+				<wrapmultiline>true</wrapmultiline>
+				<label>$LOCALIZE[31102]</label>
+				<visible>String.IsEqual(Container(9100).ListItem.Property(id),power)</visible>
+			</control>
+			<control type="grouplist" id="9207">
+				<left>440</left>
+				<top>206</top>
+				<width>1040</width>
+				<height>580</height>
+				<orientation>vertical</orientation>
+				<itemgap>8</itemgap>
+				<onleft>9100</onleft>
+				<onright>9100</onright>
+				<visible>String.IsEqual(Container(9100).ListItem.Property(id),power)</visible>
+				<control type="radiobutton" id="161">
+					<description>KScapeP: Quit starts the screensaver instead of quitting Kodi; off by default</description>
+					<include content="SystemButton">
+						<param name="width" value="1040"/>
+						<param name="height" value="72"/>
+					</include>
+					<label>$LOCALIZE[31103]</label>
+					<radioposx>950</radioposx>
+					<radioposy>21</radioposy>
+					<radiowidth>64</radiowidth>
+					<radioheight>30</radioheight>
+					<textureradioonfocus colordiffuse="kscape_amber">white.png</textureradioonfocus>
+					<textureradioonnofocus colordiffuse="kscape_amber">white.png</textureradioonnofocus>
+					<textureradioofffocus colordiffuse="kscape_text_off">white.png</textureradioofffocus>
+					<textureradiooffnofocus colordiffuse="kscape_text_off">white.png</textureradiooffnofocus>
+					<selected>Skin.HasSetting(QuitTriggersScreensaver)</selected>
+					<onclick>Skin.ToggleSetting(QuitTriggersScreensaver)</onclick>
 				</control>
 			</control>
 		</control>
