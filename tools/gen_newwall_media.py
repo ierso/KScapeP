@@ -1,4 +1,4 @@
-"""Generate the sound of the "New wall test" view (script.kscapex.wall/resources/lib/
+"""Generate the sound of the "New wall test" view (script.kscapep.wall/resources/lib/
 newwall.py), into resources/sounds:
 
   kscape-whoosh.wav   soft noise sweep played when the wall rearranges (xbmc.playSFX)
@@ -15,7 +15,7 @@ import random
 import struct
 import wave as wavemod
 
-ADDON = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'script.kscapex.wall')
+ADDON = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'script.kscapep.wall')
 SOUNDS = os.path.join(ADDON, 'resources', 'sounds')
 
 

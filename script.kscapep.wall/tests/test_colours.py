@@ -11,7 +11,6 @@ for name in ('xbmc', 'xbmcaddon', 'xbmcgui'):          # colours.py only needs t
     sys.modules.setdefault(name, types.ModuleType(name))
 sys.modules['xbmcaddon'].Addon = lambda *a, **k: None
 
-os.environ['KSCAPE_VARIANT'] = 'p'              # KScapeP's themes (its default is Blue)
 import gen_colors  # noqa: E402
 from resources.lib import colours  # noqa: E402
 

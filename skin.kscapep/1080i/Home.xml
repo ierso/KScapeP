@@ -3,7 +3,7 @@
      bottom (Movies / TV Shows / System / Power), centred. KScapeP: no wordmark, clock or weather
      on the bar, no Music, and no view cards unless Skin Settings > Home Screen > view cards is on:
      Movies and TV Shows open their last view (wall or list) directly; with it on, Up from either
-     enters its List, Covers and Collections cards (generated: tools/gen_home_xml.py p). System and Power show, as in Aeon Nox: SiLVO, a submenu strip above the bar;
+     enters its List, Covers and Collections cards (generated: tools/gen_home_xml.py). System and Power show, as in Aeon Nox: SiLVO, a submenu strip above the bar;
      Up enters it, Down or Back return; Left/Right switch category with it still open (past the
      ends of the strip). System's submenu starts with Videos (sources and files).
      While something plays, Back or Escape return to it: Kodi itself sends Back to full-screen
