@@ -144,6 +144,12 @@
 							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
 						</item>
 						<item>
+							<description>KScapeP: Kodi's Interface settings (Skin > Fonts, language, regional)</description>
+							<label>$LOCALIZE[14206]</label>
+							<onclick>ActivateWindow(InterfaceSettings)</onclick>
+							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
+						</item>
+						<item>
 							<label>$LOCALIZE[7]</label>
 							<onclick>ActivateWindow(FileManager)</onclick>
 							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
