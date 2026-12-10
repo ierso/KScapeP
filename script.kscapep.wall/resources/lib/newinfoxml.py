@@ -54,31 +54,31 @@ def transform(xml):
 					<texture colordiffuse="kscape_bg">kscape-white.png</texture>
 				</control>''')
     out = _swap(out, '''					<description>Left column</description>
-					<top>64</top>
+					<top>60</top>
 					<width>480</width>
-					<height>920</height>
+					<height>924</height>
 					<texture colordiffuse="kscape_blue_dark">kscape-white.png</texture>''',
                 '''					<description>Left column</description>
-					<top>64</top>
+					<top>60</top>
 					<width>480</width>
-					<height>920</height>
+					<height>924</height>
 					<texture colordiffuse="59000000">kscape-white.png</texture>''')
     # Header: a quiet band with a line in the theme colour, the clear logo in place of the title.
     out = _swap(out, '''				<control type="image">
 					<description>Header strip</description>
 					<width>1728</width>
-					<height>64</height>
+					<height>60</height>
 					<texture colordiffuse="kscape_blue_head">kscape-white.png</texture>
 				</control>''', '''				<control type="image">
 					<description>Header strip (quiet)</description>
 					<width>1728</width>
-					<height>64</height>
+					<height>60</height>
 					<texture colordiffuse="46000000">kscape-white.png</texture>
 				</control>''')
     out = _swap(out, '''				<control type="label">
 					<left>30</left>
 					<width>1660</width>
-					<height>64</height>
+					<height>60</height>
 					<aligny>center</aligny>
 					<font>kscape_info_head</font>
 					<textcolor>FFFFFFFF</textcolor>
@@ -86,7 +86,7 @@ def transform(xml):
 				</control>''', '''				<control type="label">
 					<left>30</left>
 					<width>1660</width>
-					<height>64</height>
+					<height>60</height>
 					<aligny>center</aligny>
 					<font>kscape_info_head</font>
 					<textcolor>FFFFFFFF</textcolor>
@@ -96,7 +96,7 @@ def transform(xml):
 				<control type="image">
 					<description>Clear logo in place of the title</description>
 					<left>30</left>
-					<top>5</top>
+					<top>3</top>
 					<width>620</width>
 					<height>54</height>
 					<aspectratio align="left" aligny="center">keep</aspectratio>

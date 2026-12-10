@@ -12,20 +12,38 @@
 		<control type="group">
 			<description>Display &amp; aspect ratio root (Includes_Display.xml)</description>
 			<include>KScapeDisplay</include>
+			<control type="image">
+				<description>Dims everything behind the dialog</description>
+				<left>-400</left>
+				<top>-400</top>
+				<width>2720</width>
+				<height>1880</height>
+				<texture colordiffuse="B3000000">kscape-white.png</texture>
+				<animation effect="fade" start="0" end="100" time="160" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
+			</control>
+			<control type="image">
+				<description>Left vignette, fading inward toward the dialog</description>
+				<left>0</left>
+				<top>-400</top>
+				<width>96</width>
+				<height>1880</height>
+				<texture colordiffuse="FF000000">kscape-hfade.png</texture>
+			</control>
+			<control type="image">
+				<description>Right vignette, fading inward toward the dialog</description>
+				<left>1824</left>
+				<top>-400</top>
+				<width>96</width>
+				<height>1880</height>
+				<texture flipx="true" colordiffuse="FF000000">kscape-hfade.png</texture>
+			</control>
 			<control type="group">
-				<description>Panel: slides up from the bottom edge, as in the reference</description>
+				<description>Panel: flush to the bottom edge (bottom 0, no border or shadow), slides up as in the reference</description>
 				<left>96</left>
-				<top>48</top>
+				<top>96</top>
 				<animation effect="fade" start="0" end="100" time="260" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
 				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
-				<control type="image">
-					<description>Shadow on the wall</description>
-					<left>-24</left>
-					<top>-24</top>
-					<width>1776</width>
-					<height>1032</height>
-					<texture colordiffuse="90000000">kscape-white.png</texture>
-				</control>
 				<control type="image">
 					<description>Solid panel, no gradient and no transparency</description>
 					<width>1728</width>
@@ -34,21 +52,21 @@
 				</control>
 				<control type="image">
 					<description>Left column</description>
-					<top>64</top>
+					<top>60</top>
 					<width>480</width>
-					<height>920</height>
+					<height>924</height>
 					<texture colordiffuse="59000000">kscape-white.png</texture>
 				</control>
 				<control type="image">
 					<description>Header strip (quiet)</description>
 					<width>1728</width>
-					<height>64</height>
+					<height>60</height>
 					<texture colordiffuse="46000000">kscape-white.png</texture>
 				</control>
 				<control type="label">
 					<left>30</left>
 					<width>1660</width>
-					<height>64</height>
+					<height>60</height>
 					<aligny>center</aligny>
 					<font>kscape_info_head</font>
 					<textcolor>FFFFFFFF</textcolor>
@@ -58,7 +76,7 @@
 				<control type="image">
 					<description>Clear logo in place of the title</description>
 					<left>30</left>
-					<top>5</top>
+					<top>3</top>
 					<width>620</width>
 					<height>54</height>
 					<aspectratio align="left" aligny="center">keep</aspectratio>
