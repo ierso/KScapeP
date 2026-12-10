@@ -212,15 +212,6 @@
 				<wrapmultiline>true</wrapmultiline>
 				<visible>!String.IsEmpty(Window.Property(empty))</visible>
 			</control>
-			<control type="label">
-				<left>150</left>
-				<top>420</top>
-				<width>1040</width>
-				<height>120</height>
-				<font>kscape_title</font>
-				<textcolor>FFE6E6EA</textcolor>
-				<label>$INFO[Window.Property(status)]</label>
-			</control>
 			<control type="group">
 				<description>The focused movie's poster</description>
 				<visible>Control.HasFocus(9200)</visible>

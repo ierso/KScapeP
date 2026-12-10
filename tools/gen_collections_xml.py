@@ -16,7 +16,6 @@ Window properties (CollectionsWindow sets them):
   preview0..3, previews       posters of its first movies, and how many there are (0..4)
   empty                       what to do when it is empty
   moving                      '1' while a movie is carried to a new place (Move)
-  status                      loading text
 Item properties: tabs - count, builtin, divider (after the last built-in tab); movies - sub (when
 added / paused / played), poster, badge, fav.
 """
@@ -211,7 +210,7 @@ def build(square=False):
 			<texturenofocus/>
 			<visible>false</visible>
 		</control>
-{movie_list()}{img(0, LIST_TOP, LIST_W, 70, BG, 'kscape-fade.png')}{img(0, TAB_TOP - 110, LIST_W, 110, BG, 'kscape-fade.png', flip=True)}{lab(HEAD_X, HEAD_Y, 1000, 30, '$INFO[Window.Property(kindlabel)]', 'kscape_list_head', AMBER)}{lab(HEAD_X, HEAD_Y + 30, 1060, 56, '$INFO[Window.Property(heading)]', 'kscape_title', 'FFFFFFFF')}{lab(HEAD_X, HEAD_Y + 86, 1000, 34, '$INFO[Window.Property(count)]', 'kscape_small', TEXT_DIM)}{lab(TEXT_X, 420, 1040, 200, '$INFO[Window.Property(empty)]', 'kscape_title', 'FFE6E6EA', chr(9) * 3 + '<wrapmultiline>true</wrapmultiline>' + chr(10) + vis('!String.IsEmpty(Window.Property(empty))', chr(9) * 2))}{lab(TEXT_X, 420, 1040, 120, '$INFO[Window.Property(status)]', 'kscape_title', 'FFE6E6EA')}{right_side(square)}{tabs()}{np_chip.chip()}	</controls>
+{movie_list()}{img(0, LIST_TOP, LIST_W, 70, BG, 'kscape-fade.png')}{img(0, TAB_TOP - 110, LIST_W, 110, BG, 'kscape-fade.png', flip=True)}{lab(HEAD_X, HEAD_Y, 1000, 30, '$INFO[Window.Property(kindlabel)]', 'kscape_list_head', AMBER)}{lab(HEAD_X, HEAD_Y + 30, 1060, 56, '$INFO[Window.Property(heading)]', 'kscape_title', 'FFFFFFFF')}{lab(HEAD_X, HEAD_Y + 86, 1000, 34, '$INFO[Window.Property(count)]', 'kscape_small', TEXT_DIM)}{lab(TEXT_X, 420, 1040, 200, '$INFO[Window.Property(empty)]', 'kscape_title', 'FFE6E6EA', chr(9) * 3 + '<wrapmultiline>true</wrapmultiline>' + chr(10) + vis('!String.IsEmpty(Window.Property(empty))', chr(9) * 2))}{right_side(square)}{tabs()}{np_chip.chip()}	</controls>
 </window>
 '''
 

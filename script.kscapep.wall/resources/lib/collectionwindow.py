@@ -91,11 +91,9 @@ class CollectionsWindow(xbmcgui.WindowXML):
         self.reload_again = False
         self.moving = None                       # row index of the movie being moved
         self.setProperty('moving', '')
-        self.setProperty('status', tr(32001))
         self.all_movies, _, cached, _ = load_library(self.kind)
         if cached:
             threading.Thread(target=self._refresh_status, daemon=True).start()
-        self.setProperty('status', '')
         self.monitor = LibraryMonitor(self.kind, self._start_reload, self._item_changed)
         self.collections = []
         self.state_key = STATE_KEY if self.kind.name == 'movies' else f'{STATE_KEY}_{self.kind.name}'
