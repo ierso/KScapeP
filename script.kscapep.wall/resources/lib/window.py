@@ -143,6 +143,7 @@ def saved_sort(kind):
 
 PANEL_FACTS = False     # KScapeP: the focus panel shows title and synopsis only; the resolution badge and the
                         # TMDB / Tomatometer scores wait for the details view (details.py)
+FRAME_REVEAL_S = 0.3                   # after the first placement, the frame fades in (wallxml.FRAME_FADE_MS)
 PROP_FRAME = 'kscape.frame'            # wallxml.focus_frame: set once the frame is placed
 PROP_HANDOFF = 'kscape.handoff'        # wallxml.HANDOFF: the wall is only the way into the list view
 
@@ -1133,8 +1134,17 @@ class WallWindow(xbmcgui.WindowXML):
             self.camera.setAnimations(cam)
         HOME.setProperty(self.prop_motion, f'{self.frame_glide.token}.{self.cam_glide.token}')
         if frame is not None and not self.frame_on:
-            self.setProperty(PROP_FRAME, '1')
-            self.frame_on = True
+            self.frame_on = True         # the frame is placed now, but shown a moment later (fade in)
+            threading.Timer(FRAME_REVEAL_S, self._reveal_frame).start()
+
+    def _reveal_frame(self):
+        """Show the focus frame, placed on its cover by _commit, once the covers have had a moment
+        to load: it never sits on empty or grey cells while the wall opens."""
+        if self.frame_on and not self.closing:
+            try:
+                self.setProperty(PROP_FRAME, '1')
+            except RuntimeError:         # the window has closed
+                pass
 
     def _settle(self, now):
         """Idle wall: finished glides become static placements (Glide.settle)."""

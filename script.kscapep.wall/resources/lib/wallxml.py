@@ -52,6 +52,7 @@ BADGE_MIN_W = 44              # the narrowest badge box (two characters), at 16:
 HEART_BOX, HEART = 40, 26     # favourite marker, top right of the cover
 FACT_ROW_H, BADGE_IMG_H = 34, 26   # badge and ratings row under the synopsis (badges.py widths)
 CAPTION_H = 62
+FRAME_FADE_MS = 200                                # the focus frame fading in once the wall is ready
 PANEL_FADE_IN_MS, PANEL_FADE_OUT_MS = 160, 120     # the info panel with Reduce motion
 
 
@@ -206,11 +207,14 @@ def focus_frame(L):
     t, tx = L.frame, G.fx(L)
     w, h = L.cover_w + 2 * tx, L.cover_h + 2 * t
     bars = [(0, 0, w, t), (0, h - t, w, t), (0, t, tx, h - 2 * t), (w - tx, t, tx, h - 2 * t)]
-    out = [f'''			<control type="group" id="1001">
-				<description>Focus frame: hidden until window.py sets Window.Property(kscape.frame), once it is placed</description>
+    out = [f'''			<control type="group">
+				<description>Focus frame reveal: hidden until window.py sets Window.Property(kscape.frame) (the wall is placed and its covers have had a moment to load), then fades in. A wrapper, because Python replaces the animations of the frame itself.</description>
+				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>
+				<animation effect="fade" start="0" end="100" time="{FRAME_FADE_MS}">Visible</animation>
+			<control type="group" id="1001">
+				<description>Focus frame</description>
 				<width>{w}</width>
-				<height>{h}</height>
-				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>''']
+				<height>{h}</height>''']
     for n, (x, y, bw, bh) in enumerate(bars):
         out.append(f'''				<control type="image" id="{1002 + n}">
 					<left>{x}</left>
@@ -219,6 +223,7 @@ def focus_frame(L):
 					<height>{bh}</height>
 					<texture colordiffuse="{AMBER}">kscape-white.png</texture>
 				</control>''')
+    out.append('			</control>')
     out.append('			</control>')
     return '\n'.join(out)
 

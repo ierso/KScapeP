@@ -135,14 +135,18 @@ class NewWallXmlTest(unittest.TestCase):
     def test_the_focus_frame_is_the_classic_one(self):
         frame = wallxml.focus_frame(G.POSTER_TIGHT)
         self.assertIn(frame, self.xml)                           # four flat amber bars, as always
-        self.assertNotIn('animation', frame)                     # nothing grows when selected
+        self.assertNotIn('effect="zoom"', frame)                 # nothing grows when selected
+        self.assertNotIn('effect="slide"', frame)
+        self.assertEqual(frame.count('<animation'), 1)           # only the reveal: a fade in once shown
+        self.assertIn('Window.Property(kscape.frame)', frame)    # hidden until the wall is placed
 
     def test_the_frame_lies_over_its_neighbours(self):
         # With no gutter the amber bars have nowhere else to go: they sit on the four
         # neighbours rather than cropping the selected poster (the inset alternative).
         T = G.POSTER_TIGHT
         self.assertGreater(G.fx(T), 0)
-        frame = ET.fromstring(f'<r>{wallxml.focus_frame(T)}</r>').find('control')
+        frame = next(c for c in ET.fromstring(f'<r>{wallxml.focus_frame(T)}</r>').iter('control')
+                     if c.get('id') == '1001')
         self.assertEqual(int(frame.find('width').text), T.cover_w + 2 * G.fx(T))
         self.assertEqual(int(frame.find('height').text), T.cover_h + 2 * T.frame)
 

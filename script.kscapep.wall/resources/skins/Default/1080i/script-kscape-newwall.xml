@@ -9071,11 +9071,14 @@
 				</control>
 			</control>
 			</control>
+			<control type="group">
+				<description>Focus frame reveal: hidden until window.py sets Window.Property(kscape.frame) (the wall is placed and its covers have had a moment to load), then fades in. A wrapper, because Python replaces the animations of the frame itself.</description>
+				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>
+				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
 			<control type="group" id="1001">
-				<description>Focus frame: hidden until window.py sets Window.Property(kscape.frame), once it is placed</description>
+				<description>Focus frame</description>
 				<width>230</width>
 				<height>323</height>
-				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>
 				<control type="image" id="1002">
 					<left>0</left>
 					<top>0</top>
@@ -9104,6 +9107,7 @@
 					<height>279</height>
 					<texture colordiffuse="kscape_amber">kscape-white.png</texture>
 				</control>
+			</control>
 			</control>
 			<control type="group" id="1900">
 				<description>Info panel beside the focused cover (placed by Python)</description>
