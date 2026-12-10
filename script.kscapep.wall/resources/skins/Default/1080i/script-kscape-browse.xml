@@ -32,7 +32,7 @@
 				<control type="image">
 					<description>Left column</description>
 					<top>64</top>
-					<width>480</width>
+					<width>469</width>
 					<height>920</height>
 					<texture colordiffuse="kscape_blue_dark">kscape-white.png</texture>
 				</control>
@@ -64,20 +64,28 @@
 
 				<control type="group">
 					<description>Album cover (square) or show / season poster, with a fallback card</description>
-					<left>30</left>
-					<top>88</top>
+					<left>21</left>
+					<top>85</top>
 					<control type="group">
 						<visible>String.IsEqual(Window.Property(shape),square)</visible>
+												<control type="image" id="160">
+							<description>Cover drop shadow: soft black ~35%, 3px down and right, 12px of blur around the card (sized by Python)</description>
+							<left>-9</left>
+							<top>-9</top>
+							<width>451</width>
+							<height>451</height>
+							<texture border="24" colordiffuse="59000000">kscape-poster-shadow.png</texture>
+						</control>
 						<control type="image" id="161">
-							<width>420</width>
-							<height>420</height>
+							<width>427</width>
+							<height>427</height>
 							<texture colordiffuse="FF1A1A1F">kscape-white.png</texture>
 						</control>
 						<control type="textbox" id="162">
 							<left>24</left>
 							<top>24</top>
-							<width>372</width>
-							<height>372</height>
+							<width>379</width>
+							<height>379</height>
 							<align>center</align>
 							<aligny>center</aligny>
 							<font>kscape_panel_title</font>
@@ -86,8 +94,8 @@
 							<visible>String.IsEmpty(Window.Property(art))</visible>
 						</control>
 						<control type="image" id="163">
-							<width>420</width>
-							<height>420</height>
+							<width>427</width>
+							<height>427</height>
 							<aspectratio>scale</aspectratio>
 							<fadetime>150</fadetime>
 							<texture background="true">$INFO[Window.Property(art)]</texture>
@@ -95,16 +103,24 @@
 					</control>
 					<control type="group">
 						<visible>String.IsEqual(Window.Property(shape),poster)</visible>
+												<control type="image" id="170">
+							<description>Cover drop shadow: soft black ~35%, 3px down and right, 12px of blur around the card (sized by Python)</description>
+							<left>-9</left>
+							<top>-9</top>
+							<width>451</width>
+							<height>634</height>
+							<texture border="24" colordiffuse="59000000">kscape-poster-shadow.png</texture>
+						</control>
 						<control type="image" id="171">
-							<width>420</width>
-							<height>630</height>
+							<width>427</width>
+							<height>610</height>
 							<texture colordiffuse="FF1A1A1F">kscape-white.png</texture>
 						</control>
 						<control type="textbox" id="172">
 							<left>24</left>
 							<top>24</top>
-							<width>372</width>
-							<height>582</height>
+							<width>379</width>
+							<height>562</height>
 							<align>center</align>
 							<aligny>center</aligny>
 							<font>kscape_panel_title</font>
@@ -113,8 +129,8 @@
 							<visible>String.IsEmpty(Window.Property(art))</visible>
 						</control>
 						<control type="image" id="173">
-							<width>420</width>
-							<height>630</height>
+							<width>427</width>
+							<height>610</height>
 							<aspectratio>scale</aspectratio>
 							<fadetime>150</fadetime>
 							<texture background="true">$INFO[Window.Property(art)]</texture>
@@ -136,28 +152,28 @@
 
 				<control type="list" id="100">
 					<description>Return / Play Album, or Return / Play next episode</description>
-					<top>734</top>
-					<width>480</width>
-					<height>240</height>
+					<top>716</top>
+					<width>469</width>
+					<height>260</height>
 					<onup>901</onup>
 					<ondown>901</ondown>
 					<onleft>901</onleft>
 					<onright>300</onright>
 					<scrolltime>0</scrolltime>
-					<itemlayout width="480" height="60">
+					<itemlayout width="469" height="52">
 						<control type="label">
-							<left>30</left>
+							<left>21</left>
 							<width>300</width>
-							<height>60</height>
+							<height>52</height>
 							<aligny>center</aligny>
 							<font>kscape_menu</font>
 							<textcolor>kscape_tint_light</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
-							<left>300</left>
+							<right>21</right>
 							<width>150</width>
-							<height>60</height>
+							<height>52</height>
 							<align>right</align>
 							<aligny>center</aligny>
 							<font>kscape_small</font>
@@ -165,26 +181,27 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="480" height="60">
+					<focusedlayout width="469" height="52">
 						<control type="image">
-							<width>480</width>
-							<height>60</height>
-							<texture colordiffuse="kscape_blue_light">kscape-white.png</texture>
+							<description>Focus: white at ~28% on the left, fading to nothing before the right edge</description>
+							<width>469</width>
+							<height>52</height>
+							<texture colordiffuse="47FFFFFF">kscape-hfade.png</texture>
 							<visible>Control.HasFocus(100)</visible>
 						</control>
 						<control type="label">
-							<left>30</left>
+							<left>21</left>
 							<width>300</width>
-							<height>60</height>
+							<height>52</height>
 							<aligny>center</aligny>
 							<font>kscape_menu</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
-							<left>300</left>
+							<right>21</right>
 							<width>150</width>
-							<height>60</height>
+							<height>52</height>
 							<align>right</align>
 							<aligny>center</aligny>
 							<font>kscape_small</font>
@@ -194,20 +211,29 @@
 					</focusedlayout>
 				</control>
 
+				<control type="image">
+					<description>Scroll fade: sidebar blue, clear at the top to solid at the bottom edge; gone at the end of the menu</description>
+					<top>912</top>
+					<width>469</width>
+					<height>72</height>
+					<texture flipy="true" colordiffuse="kscape_blue_dark">kscape-fade.png</texture>
+					<visible>Container(100).HasNext</visible>
+				</control>
+
 				<control type="textbox" id="210">
 					<description>Facts: artist, year, genres, tracks / network, rating, episodes</description>
-					<left>530</left>
+					<left>549</left>
 					<top>88</top>
-					<width>1150</width>
+					<width>1131</width>
 					<height>76</height>
 					<font>kscape_panel_body</font>
 					<textcolor>kscape_text</textcolor>
 				</control>
 				<control type="textbox" id="221">
 					<description>Album review or show plot</description>
-					<left>530</left>
+					<left>549</left>
 					<top>186</top>
-					<width>1150</width>
+					<width>1131</width>
 					<height>152</height>
 					<font>kscape_panel_body</font>
 					<textcolor>kscape_tint_light</textcolor>
@@ -215,9 +241,9 @@
 				</control>
 				<control type="label" id="230">
 					<description>Tracks / Seasons / Episodes</description>
-					<left>530</left>
+					<left>549</left>
 					<top>360</top>
-					<width>1150</width>
+					<width>1131</width>
 					<height>44</height>
 					<font>kscape_info_label</font>
 					<textcolor>FFFFFFFF</textcolor>
@@ -225,16 +251,16 @@
 
 				<control type="list" id="300">
 					<description>Tracks, seasons or episodes</description>
-					<left>510</left>
+					<left>529</left>
 					<top>408</top>
-					<width>1190</width>
+					<width>1171</width>
 					<height>546</height>
 					<onup>901</onup>
 					<ondown>901</ondown>
 					<onleft>100</onleft>
 					<onright>901</onright>
 					<scrolltime tween="cubic" easing="out">200</scrolltime>
-					<itemlayout width="1190" height="84">
+					<itemlayout width="1171" height="84">
 						<control type="image">
 							<description>Unwatched</description>
 							<left>8</left>
@@ -284,15 +310,15 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="1190" height="84">
+					<focusedlayout width="1171" height="84">
 						<control type="image">
-							<width>1190</width>
+							<width>1171</width>
 							<height>84</height>
 							<texture colordiffuse="kscape_blue_light">kscape-white.png</texture>
 							<visible>Control.HasFocus(300)</visible>
 						</control>
 						<control type="image">
-							<width>1190</width>
+							<width>1171</width>
 							<height>84</height>
 							<texture colordiffuse="kscape_blue_mid">kscape-white.png</texture>
 							<visible>!Control.HasFocus(300)</visible>
@@ -345,6 +371,14 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</focusedlayout>
+				</control>
+				<control type="image">
+					<description>Sidebar drop shadow: ~45% black fading to clear over 20px, below the header, over the right pane</description>
+					<left>469</left>
+					<top>64</top>
+					<width>20</width>
+					<height>920</height>
+					<texture colordiffuse="73000000">kscape-hfade.png</texture>
 				</control>
 			</control>
 	

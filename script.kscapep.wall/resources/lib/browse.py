@@ -38,17 +38,18 @@ PLAY = (xbmcgui.ACTION_PLAYER_PLAY,)
 
 MENU, ENTRIES = 100, 300
 SUMMARY, PLOT, HEADING = 210, 221, 230
-ART_TOP = 88
-ART_W = 420
-ART_H = {'square': 420, 'poster': 630}
-MENU_GAP = 16
-MENU_ROW_H = 60                      # the menu's rows (script-kscape-browse.xml)
-MENU_BOTTOM = 974
-MIN_ART = 300                        # the artwork shrinks to this to make room for the menu
-ART_IDS = {'square': (161, 162, 163), 'poster': (171, 172, 173)}   # card, fallback text, image
+ART_TOP = 85                         # 21px under the header strip (64), like the left and right insets
+ART_W = 427                          # the sidebar is 469 wide: 21px each side of the artwork
+ART_H = {'square': 427, 'poster': 610}
+ART_ASPECT = 0.7                     # posters are 0.7:1, as on the movie info screen
+SHADOW_BLUR, SHADOW_OFFSET = 12, 3   # the cover shadow texture's soft edge, and its shift down and right
+MENU_GAP = 21
+MENU_ROW_H = 52                      # the menu's rows (script-kscape-browse.xml), five visible under a poster
+MENU_BOTTOM = 976                    # 8px above the panel's bottom edge, as on the movie info screen
+ART_IDS = {'square': (160, 161, 162, 163), 'poster': (170, 171, 172, 173)}   # shadow, card, fallback text, image
 # Right-hand column (panel pixels), see the XML.
 RIGHT_TOP, RIGHT_BOTTOM = 88, 954
-TEXT_W, BODY_PX, LINE_H = 1150, 29, 38
+TEXT_W, BODY_PX, LINE_H = 1131, 29, 38
 GAP = 22
 HEADING_H = 48
 
@@ -90,8 +91,7 @@ class BrowseDialog(xbmcgui.WindowXMLDialog):
         self.setProperty('title', title)
         self.setProperty('art', art or '')
         self.setProperty('shape', shape)
-        room = MENU_BOTTOM - ART_TOP - MENU_GAP - menu_rows * MENU_ROW_H
-        art_h = max(MIN_ART, min(ART_H[shape], room))
+        art_h = ART_H[shape]                  # always full size: the menu scrolls instead of squeezing the artwork
         self._size_art(shape, art_h)
         top = ART_TOP + art_h + MENU_GAP
         self.menu.setPosition(self.menu.getX(), top)
@@ -122,13 +122,16 @@ class BrowseDialog(xbmcgui.WindowXMLDialog):
 
     def _size_art(self, shape, h):
         """The artwork as tall as the menu below it leaves room for, centred in the column."""
-        w = h if shape == 'square' else int(round(h * 2 / 3.0))
+        w = h if shape == 'square' else int(round(h * ART_ASPECT))
         x = (ART_W - w) // 2
-        card, text, image = (self.getControl(i) for i in ART_IDS[shape])
+        shadow, card, text, image = (self.getControl(i) for i in ART_IDS[shape])
         for c in (card, image):
             c.setPosition(x, 0)
             c.setWidth(w)
             c.setHeight(h)
+        shadow.setPosition(x + SHADOW_OFFSET - SHADOW_BLUR, SHADOW_OFFSET - SHADOW_BLUR)
+        shadow.setWidth(w + 2 * SHADOW_BLUR)
+        shadow.setHeight(h + 2 * SHADOW_BLUR)
         text.setPosition(x + 24, 24)
         text.setWidth(max(1, w - 48))
         text.setHeight(max(1, h - 48))
