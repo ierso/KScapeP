@@ -127,7 +127,10 @@ class NewWallXmlTest(unittest.TestCase):
             self.assertNotIn(texture, fiche, texture)
             self.assertFalse(os.path.exists(os.path.join(MEDIA, texture)), texture)
         self.assertNotIn('kscape-fade.png', self.xml)            # no gradient left on the wall
-        self.assertNotIn('kscape-hfade.png', fiche)
+        # The fiche's one gradient is the pair of backdrop vignettes (left and right) that dim the
+        # wall around the panel; nothing on the panel itself fades.
+        self.assertEqual(fiche.count('kscape-hfade.png'), 2)
+        self.assertEqual(fiche.count('Left vignette') + fiche.count('Right vignette'), 2)
         # The only zoom left is the fanart easing back once behind the panel.
         for xml in (self.xml, fiche):
             self.assertEqual(xml.count('effect="zoom"'), xml.count('effect="zoom" start="106"'))

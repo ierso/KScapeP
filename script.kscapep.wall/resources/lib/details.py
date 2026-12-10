@@ -52,7 +52,8 @@ RIGHT = (xbmcgui.ACTION_MOVE_RIGHT,)
 UP_DOWN = (xbmcgui.ACTION_MOVE_UP, xbmcgui.ACTION_MOVE_DOWN, xbmcgui.ACTION_PAGE_UP, xbmcgui.ACTION_PAGE_DOWN)
 
 MENU = 100
-POSTER_CARD, POSTER_TEXT, POSTER_ART, POSTER_BADGE = 151, 152, 153, 154
+POSTER_SHADOW, POSTER_CARD, POSTER_TEXT, POSTER_ART, POSTER_BADGE = 150, 151, 152, 153, 154
+SHADOW_BLUR, SHADOW_OFFSET = 12, 3      # the shadow texture's soft edge, and its shift down and right
 EXPLORE_LIST, SCENE_LIST, CAST_LIST, DETAILS_LIST, COLLECT_LIST = 310, 410, 510, 610, 710
 PAGE_KEYS = ('explore', 'scenes', 'cast', 'details', 'collections')
 PAGE_LISTS = (EXPLORE_LIST, SCENE_LIST, CAST_LIST, DETAILS_LIST, COLLECT_LIST)
@@ -79,7 +80,7 @@ FACT_H = 44                    # the facts / badges line and the ratings line
 SECTION_GAP = 26
 ROW_GAP = 18
 MENU_ROW = 52
-POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 30, 88, 420, 630
+POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 21, 81, 408, 612   # 21px insets: left, top (under the header), right, and above the menu
 
 
 def tr(string_id):
@@ -165,7 +166,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         items.append(('details', tr(ST.DETAILS), '▶'))
         items.append(('explore', tr(32300), '▶'))
         menu_ctl = self.getControl(MENU)
-        self._size_poster(POSTER_H)               # the menu's own size is fixed in the XML (4 rows)
+        self._size_poster(POSTER_H)               # the menu's own size is fixed in the XML (5 rows)
         menu_ctl.reset()
         listitems = []
         for key, label, label2 in items:
@@ -186,6 +187,10 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
             c.setPosition(x - POSTER_X, 0)
             c.setWidth(w)
             c.setHeight(h)
+        shadow = self.getControl(POSTER_SHADOW)        # hidden in the flat New wall test fiche
+        shadow.setPosition(x - POSTER_X + SHADOW_OFFSET - SHADOW_BLUR, SHADOW_OFFSET - SHADOW_BLUR)
+        shadow.setWidth(w + 2 * SHADOW_BLUR)
+        shadow.setHeight(h + 2 * SHADOW_BLUR)
         text = self.getControl(POSTER_TEXT)
         text.setPosition(x - POSTER_X + 24, 24)
         text.setWidth(w - 48)

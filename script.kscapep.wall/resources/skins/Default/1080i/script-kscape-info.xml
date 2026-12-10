@@ -59,7 +59,7 @@
 				<control type="image">
 					<description>Left column</description>
 					<top>60</top>
-					<width>480</width>
+					<width>450</width>
 					<height>924</height>
 					<texture colordiffuse="kscape_blue_dark">kscape-white.png</texture>
 				</control>
@@ -81,18 +81,26 @@
 
 				<control type="group">
 					<description>Poster with fallback card and quality badge (sized by Python to leave room for the menu)</description>
-					<left>30</left>
-					<top>88</top>
+					<left>21</left>
+					<top>81</top>
+					<control type="image" id="150">
+						<description>Poster drop shadow: soft black ~35%, 3px down and right, 12px of blur around the card (sized by Python)</description>
+						<left>-9</left>
+						<top>-9</top>
+						<width>432</width>
+						<height>636</height>
+						<texture border="24" colordiffuse="59000000">kscape-poster-shadow.png</texture>
+					</control>
 					<control type="image" id="151">
-						<width>420</width>
-						<height>630</height>
+						<width>408</width>
+						<height>612</height>
 						<texture colordiffuse="FF1A1A1F">kscape-white.png</texture>
 					</control>
 					<control type="textbox" id="152">
 						<left>24</left>
 						<top>24</top>
-						<width>372</width>
-						<height>582</height>
+						<width>360</width>
+						<height>564</height>
 						<align>center</align>
 						<aligny>center</aligny>
 						<font>kscape_panel_title</font>
@@ -101,15 +109,15 @@
 						<visible>String.IsEmpty(Window.Property(poster))</visible>
 					</control>
 					<control type="image" id="153">
-						<width>420</width>
-						<height>630</height>
+						<width>408</width>
+						<height>612</height>
 						<aspectratio>scale</aspectratio>
 						<fadetime>150</fadetime>
 						<texture background="true">$INFO[Window.Property(poster)]</texture>
 					</control>
 					<control type="group" id="154">
-						<left>330</left>
-						<top>588</top>
+						<left>318</left>
+						<top>570</top>
 						<control type="group">
 						<visible>!String.IsEmpty(Window.Property(badge))</visible>
 						<control type="image">
@@ -139,24 +147,25 @@
 
 				<control type="list" id="100">
 					<description>Return / Resume / Play / Trailer / Play Scenes / Explore (placed by Python)</description>
-					<top>734</top>
-					<width>480</width>
-					<height>208</height>
+					<top>714</top>
+					<left>0</left>
+					<width>450</width>
+					<height>260</height>
 					<onup>100</onup>
 					<ondown>100</ondown>
 					<onleft>999</onleft>
 					<onright>999</onright>
 					<scrolltime>0</scrolltime>
-					<itemlayout width="480" height="52">
+					<itemlayout width="450" height="52">
 						<control type="image">
 							<description>The page this entry opened, while its list has focus</description>
-							<width>480</width>
+							<width>450</width>
 							<height>52</height>
 							<texture colordiffuse="kscape_blue_mid">kscape-white.png</texture>
 							<visible>String.IsEqual(ListItem.Property(action),Window.Property(page))</visible>
 						</control>
 						<control type="label">
-							<left>30</left>
+							<left>21</left>
 							<width>300</width>
 							<height>52</height>
 							<aligny>center</aligny>
@@ -165,7 +174,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
-							<right>30</right>
+							<right>21</right>
 							<width>150</width>
 							<height>52</height>
 							<align>right</align>
@@ -175,14 +184,15 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</itemlayout>
-					<focusedlayout width="480" height="52">
+					<focusedlayout width="450" height="52">
 						<control type="image">
-							<width>480</width>
+							<description>Focus: white at ~28% on the left, fading to nothing before the right edge</description>
+							<width>450</width>
 							<height>52</height>
-							<texture colordiffuse="kscape_blue_light">kscape-white.png</texture>
+							<texture colordiffuse="47FFFFFF">kscape-hfade.png</texture>
 						</control>
 						<control type="label">
-							<left>30</left>
+							<left>21</left>
 							<width>300</width>
 							<height>52</height>
 							<aligny>center</aligny>
@@ -191,7 +201,7 @@
 							<label>$INFO[ListItem.Label]</label>
 						</control>
 						<control type="label">
-							<right>30</right>
+							<right>21</right>
 							<width>150</width>
 							<height>52</height>
 							<align>right</align>
@@ -201,6 +211,15 @@
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
 					</focusedlayout>
+				</control>
+
+				<control type="image">
+					<description>Scroll fade: sidebar blue, clear at the top to solid at the bottom edge; gone at the end of the menu</description>
+					<top>912</top>
+					<width>450</width>
+					<height>72</height>
+					<texture flipy="true" colordiffuse="kscape_blue_dark">kscape-fade.png</texture>
+					<visible>Container(100).HasNext</visible>
 				</control>
 
 				<control type="group" id="200">
@@ -918,6 +937,14 @@
 							</control>
 						</focusedlayout>
 					</control>
+				</control>
+				<control type="image">
+					<description>Sidebar drop shadow: ~45% black fading to clear over 20px, below the header, over the right pane</description>
+					<left>450</left>
+					<top>60</top>
+					<width>20</width>
+					<height>924</height>
+					<texture colordiffuse="73000000">kscape-hfade.png</texture>
 				</control>
 			</control>
 	
