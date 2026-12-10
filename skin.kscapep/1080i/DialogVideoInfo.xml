@@ -59,8 +59,7 @@
 					<height>250</height>
 					<font>kscape_panel_body</font>
 					<textcolor>kscape_tint_light</textcolor>
-					<label>$INFO[ListItem.Tagline,[I],[/I][CR]]$INFO[ListItem.Plot]</label>
-					<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
+					<label>$INFO[ListItem.Plot]</label>
 				</control>
 				<control type="label">
 					<left>400</left>

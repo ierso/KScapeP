@@ -45,7 +45,7 @@ def transform(xml):
     # Flat: drop the classic fiche's sidebar shadow, scroll fade and focus gradient.
     out = _swap(out, '''				<control type="image">
 					<description>Sidebar drop shadow: ~45% black fading to clear over 20px, below the header, over the right pane</description>
-					<left>450</left>
+					<left>469</left>
 					<top>60</top>
 					<width>20</width>
 					<height>924</height>
@@ -55,7 +55,7 @@ def transform(xml):
     out = _swap(out, '''				<control type="image">
 					<description>Scroll fade: sidebar blue, clear at the top to solid at the bottom edge; gone at the end of the menu</description>
 					<top>912</top>
-					<width>450</width>
+					<width>469</width>
 					<height>72</height>
 					<texture flipy="true" colordiffuse="kscape_blue_dark">kscape-fade.png</texture>
 					<visible>Container(100).HasNext</visible>
@@ -63,10 +63,10 @@ def transform(xml):
 
 ''', '')
     out = _swap(out, '''							<description>Focus: white at ~28% on the left, fading to nothing before the right edge</description>
-							<width>450</width>
+							<width>469</width>
 							<height>52</height>
 							<texture colordiffuse="47FFFFFF">kscape-hfade.png</texture>''',
-                '''							<width>450</width>
+                '''							<width>469</width>
 							<height>52</height>
 							<texture colordiffuse="kscape_blue_light">kscape-white.png</texture>''')
     out = _swap(out, '''						<texture border="24" colordiffuse="59000000">kscape-poster-shadow.png</texture>''',
@@ -84,12 +84,12 @@ def transform(xml):
 				</control>''')
     out = _swap(out, '''					<description>Left column</description>
 					<top>60</top>
-					<width>450</width>
+					<width>469</width>
 					<height>924</height>
 					<texture colordiffuse="kscape_blue_dark">kscape-white.png</texture>''',
                 '''					<description>Left column</description>
 					<top>60</top>
-					<width>450</width>
+					<width>469</width>
 					<height>924</height>
 					<texture colordiffuse="59000000">kscape-white.png</texture>''')
     # Header: a quiet band with a line in the theme colour, the clear logo in place of the title.

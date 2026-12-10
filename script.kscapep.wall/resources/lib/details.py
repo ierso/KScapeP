@@ -73,14 +73,15 @@ DIM = 'FF9AB4E6'
 # Layout, in panel pixels (see script-kscape-info.xml).
 TOP, BOTTOM = 88, 954
 BODY_PX, LINE_H = 29, 38
-TEXT_W = 1150                  # synopsis width
-VALUE_W = 910                  # values beside a heading
+TEXT_W = 1131                  # synopsis width
+VALUE_W = 891                  # values beside a heading
 HEADING_H = 44
 FACT_H = 44                    # the facts / badges line and the ratings line
 SECTION_GAP = 26
 ROW_GAP = 18
 MENU_ROW = 52
-POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 21, 81, 408, 612   # 21px insets: left, top (under the header), right, and above the menu
+POSTER_ASPECT = 0.7            # width / height of the poster frame (Kaleidescape's 0.7:1)
+POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 21, 81, 427, 610   # 21px insets: left, top (under the header), right, and above the menu
 
 
 def tr(string_id):
@@ -180,7 +181,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
 
     def _size_poster(self, room):
         h = min(POSTER_H, room)
-        w = min(POSTER_W, int(round(h * 2 / 3.0 / self.sx)))
+        w = min(POSTER_W, int(round(h * POSTER_ASPECT / self.sx)))
         x = POSTER_X + (POSTER_W - w) // 2
         for cid in (POSTER_CARD, POSTER_ART):
             c = self.getControl(cid)
@@ -260,8 +261,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
     def _layout(self):
         d = self.details
         values = {
-            'plot': ((f'[I]{d["tagline"]}[/I]\n' if d.get('tagline') else '')
-                     + (d.get('plot') or self.movie.plot)),
+            'plot': d.get('plot') or self.movie.plot,
             'genre': ', '.join(d.get('genre') or sorted(self.movie.genres)),
             'cast': ', '.join(info.cast_names(d) if d else self.movie.cast),
             'director': ', '.join(d.get('director') or sorted(self.movie.directors)),
@@ -284,16 +284,14 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         plot = values['plot']
         h_ctl, v_ctl = self.getControl(heading), self.getControl(value)
         if plot:
-            room = BOTTOM - y - HEADING_H - SECTION_GAP - rows_h
+            room = BOTTOM - y - SECTION_GAP - rows_h
             lines = max(2, min(info.estimate_lines(plot, TEXT_W, BODY_PX), room // LINE_H))
-            h_ctl.setLabel(tr(label))
-            h_ctl.setPosition(h_ctl.getX(), y)
-            v_ctl.setPosition(v_ctl.getX(), y + HEADING_H)
+            v_ctl.setPosition(v_ctl.getX(), y)            # no "Synopsis" heading, no tagline: the plot alone
             v_ctl.setHeight(lines * LINE_H)
             v_ctl.setText(plot)
-            y += HEADING_H + lines * LINE_H + SECTION_GAP
-        for c in (h_ctl, v_ctl):
-            c.setVisible(bool(plot))
+            y += lines * LINE_H + SECTION_GAP
+        h_ctl.setVisible(False)                           # the heading control (220) stays, never shown
+        v_ctl.setVisible(bool(plot))
 
         facts = self.getControl(FACTS)
         facts.setVisible(has_facts)
