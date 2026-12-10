@@ -29,6 +29,10 @@
 				<width>96</width>
 				<height>1880</height>
 				<texture colordiffuse="FF000000">kscape-hfade.png</texture>
+				<animation effect="slide" start="-96,0" end="0,0" time="300" tween="cubic" easing="out" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<animation effect="slide" start="0,0" end="-96,0" time="200" tween="cubic" easing="in" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
 			</control>
 			<control type="image">
 				<description>Right vignette, fading inward toward the dialog</description>
@@ -37,6 +41,10 @@
 				<width>96</width>
 				<height>1880</height>
 				<texture flipx="true" colordiffuse="FF000000">kscape-hfade.png</texture>
+				<animation effect="slide" start="96,0" end="0,0" time="300" tween="cubic" easing="out" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<animation effect="fade" start="0" end="100" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<animation effect="slide" start="0,0" end="96,0" time="200" tween="cubic" easing="in" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
+				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
 			</control>
 			<control type="group">
 				<description>Panel: flush to the bottom edge (bottom 0, no border or shadow), slides up as in the reference</description>
