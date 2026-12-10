@@ -143,6 +143,7 @@ def saved_sort(kind):
 
 PANEL_FACTS = False     # KScapeP: the focus panel shows title and synopsis only; the resolution badge and the
                         # TMDB / Tomatometer scores wait for the details view (details.py)
+PROP_FRAME = 'kscape.frame'            # wallxml.focus_frame: set once the frame is placed
 PROP_HANDOFF = 'kscape.handoff'        # wallxml.HANDOFF: the wall is only the way into the list view
 
 
@@ -568,7 +569,7 @@ class WallWindow(xbmcgui.WindowXML):
         self.frame_glide = Glide(self.frame, self.prop_motion, 0)
         self.cam_glide = Glide(self.camera, self.prop_motion, 1)
         self._place_view()
-        self.frame.setVisible(False)
+        self.setProperty(PROP_FRAME, '')
         self.frame_on = False
         self.setProperty('kscape.panel.open', '')
         self.reduced = menu.reduced_motion()
@@ -1132,7 +1133,7 @@ class WallWindow(xbmcgui.WindowXML):
             self.camera.setAnimations(cam)
         HOME.setProperty(self.prop_motion, f'{self.frame_glide.token}.{self.cam_glide.token}')
         if frame is not None and not self.frame_on:
-            self.frame.setVisible(True)
+            self.setProperty(PROP_FRAME, '1')
             self.frame_on = True
 
     def _settle(self, now):
@@ -1735,7 +1736,7 @@ class WallWindow(xbmcgui.WindowXML):
             self._set_frame()
             self._pan(camera_target(self.wall, self.focus, self.cam), animate=False)
         else:
-            self.frame.setVisible(False)
+            self.setProperty(PROP_FRAME, '')
             self.frame_on = False
             self.front.reset()
             self.back.reset()

@@ -34,7 +34,8 @@ Control ids (k = 0..POOL-1, POOL = the layout's pool_cols x pool_rows):
   1965         item counter bottom right (npchip.count_chip): Window.Property(kscape.count)
   1980         now-playing chip top right while something plays (npchip.py)
 
-No <visible> tags on Python-driven controls: a visibility condition overrides setVisible().
+No <visible> tags on Python-driven controls: a visibility condition overrides setVisible(). The focus frame (1001) is the
+exception: it is shown by the window property kscape.frame instead, so it is never drawn at its XML position (0, 0).
 """
 import hashlib
 import os
@@ -206,9 +207,10 @@ def focus_frame(L):
     w, h = L.cover_w + 2 * tx, L.cover_h + 2 * t
     bars = [(0, 0, w, t), (0, h - t, w, t), (0, t, tx, h - 2 * t), (w - tx, t, tx, h - 2 * t)]
     out = [f'''			<control type="group" id="1001">
-				<description>Focus frame</description>
+				<description>Focus frame: hidden until window.py sets Window.Property(kscape.frame), once it is placed</description>
 				<width>{w}</width>
-				<height>{h}</height>''']
+				<height>{h}</height>
+				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>''']
     for n, (x, y, bw, bh) in enumerate(bars):
         out.append(f'''				<control type="image" id="{1002 + n}">
 					<left>{x}</left>

@@ -10827,9 +10827,10 @@
 			</control>
 			</control>
 			<control type="group" id="1001">
-				<description>Focus frame</description>
+				<description>Focus frame: hidden until window.py sets Window.Property(kscape.frame), once it is placed</description>
 				<width>276</width>
 				<height>276</height>
+				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>
 				<control type="image" id="1002">
 					<left>0</left>
 					<top>0</top>
