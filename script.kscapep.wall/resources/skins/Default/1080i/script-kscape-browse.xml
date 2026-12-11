@@ -60,21 +60,21 @@
 				</control>
 				<control type="image">
 					<description>Left column</description>
-					<top>64</top>
+					<top>60</top>
 					<width>469</width>
-					<height>920</height>
+					<height>924</height>
 					<texture colordiffuse="kscape_blue_dark">kscape-white.png</texture>
 				</control>
 				<control type="image">
 					<description>Header strip</description>
 					<width>1728</width>
-					<height>64</height>
+					<height>60</height>
 					<texture colordiffuse="kscape_blue_head">kscape-white.png</texture>
 				</control>
 				<control type="label">
 					<left>30</left>
 					<width>1600</width>
-					<height>64</height>
+					<height>60</height>
 					<aligny>center</aligny>
 					<font>kscape_info_head</font>
 					<textcolor>FFFFFFFF</textcolor>
@@ -83,7 +83,7 @@
 				<control type="image">
 					<description>In Kodi's favourites</description>
 					<left>1666</left>
-					<top>17</top>
+					<top>14</top>
 					<width>32</width>
 					<height>32</height>
 					<texture colordiffuse="kscape_amber">kscape-heart.png</texture>
@@ -94,7 +94,7 @@
 				<control type="group">
 					<description>Album cover (square) or show / season poster, with a fallback card</description>
 					<left>21</left>
-					<top>85</top>
+					<top>81</top>
 					<control type="group">
 						<visible>String.IsEqual(Window.Property(shape),square)</visible>
 												<control type="image" id="160">
@@ -252,7 +252,7 @@
 				<control type="textbox" id="210">
 					<description>Facts: artist, year, genres, tracks / network, rating, episodes</description>
 					<left>549</left>
-					<top>88</top>
+					<top>84</top>
 					<width>1131</width>
 					<height>76</height>
 					<font>kscape_panel_body</font>
@@ -404,9 +404,9 @@
 				<control type="image">
 					<description>Sidebar drop shadow: ~45% black fading to clear over 20px, below the header, over the right pane</description>
 					<left>469</left>
-					<top>64</top>
+					<top>60</top>
 					<width>20</width>
-					<height>920</height>
+					<height>924</height>
 					<texture colordiffuse="73000000">kscape-hfade.png</texture>
 				</control>
 			</control>

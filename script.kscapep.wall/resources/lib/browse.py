@@ -38,7 +38,7 @@ PLAY = (xbmcgui.ACTION_PLAYER_PLAY,)
 
 MENU, ENTRIES = 100, 300
 SUMMARY, PLOT, HEADING = 210, 221, 230
-ART_TOP = 85                         # 21px under the header strip (64), like the left and right insets
+ART_TOP = 81                         # 21px under the header strip (60), like the left and right insets
 ART_W = 427                          # the sidebar is 469 wide: 21px each side of the artwork
 ART_H = {'square': 427, 'poster': 610}
 ART_ASPECT = 0.7                     # posters are 0.7:1, as on the movie info screen
@@ -48,7 +48,7 @@ MENU_ROW_H = 52                      # the menu's rows (script-kscape-browse.xml
 MENU_BOTTOM = 976                    # 8px above the panel's bottom edge, as on the movie info screen
 ART_IDS = {'square': (160, 161, 162, 163), 'poster': (170, 171, 172, 173)}   # shadow, card, fallback text, image
 # Right-hand column (panel pixels), see the XML.
-RIGHT_TOP, RIGHT_BOTTOM = 88, 954
+RIGHT_TOP, RIGHT_BOTTOM = 84, 954
 TEXT_W, BODY_PX, LINE_H = 1131, 29, 38
 GAP = 22
 HEADING_H = 48
