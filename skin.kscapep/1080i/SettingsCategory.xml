@@ -44,7 +44,7 @@
 				</control>
 				<control type="button" id="10">
 					<description>Default category button</description>
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="560"/>
 						<param name="height" value="72"/>
 					</include>
@@ -54,7 +54,7 @@
 					<top>892</top>
 					<font>kscape_small</font>
 					<textcolor>kscape_text_dim</textcolor>
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="560"/>
 						<param name="height" value="72"/>
 					</include>
@@ -117,6 +117,11 @@
 					<textcolor>kscape_text_dim</textcolor>
 					<autoscroll time="3000" delay="5000" repeat="5000">true</autoscroll>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="560"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 
 			<!-- Templates: Kodi hides these and clones them into grouplist 5 at its width. -->

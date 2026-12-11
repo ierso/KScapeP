@@ -63,19 +63,19 @@
 					<onleft>5</onleft>
 					<onright>5</onright>
 					<control type="button" id="28">
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="480"/>
 						<param name="height" value="64"/>
 					</include>
 					</control>
 					<control type="button" id="29">
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="480"/>
 						<param name="height" value="64"/>
 					</include>
 					</control>
 					<control type="button" id="30">
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="480"/>
 						<param name="height" value="64"/>
 					</include>
@@ -84,7 +84,7 @@
 				<control type="radiobutton" id="20">
 					<description>Settings level (Kodi sets the label)</description>
 					<top>900</top>
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="480"/>
 						<param name="height" value="64"/>
 					</include>
@@ -189,7 +189,7 @@
 				</control>
 				<control type="button" id="10">
 					<description>Default category button</description>
-					<include content="SystemButton">
+					<include content="SystemSideButton">
 						<param name="width" value="480"/>
 						<param name="height" value="64"/>
 					</include>
@@ -243,6 +243,11 @@
 					<texturecolormask>white.png</texturecolormask>
 					<texturecolordisabledmask colordiffuse="kscape_text_off">white.png</texturecolordisabledmask>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

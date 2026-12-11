@@ -52,7 +52,7 @@
 							<description>Stays half-lit while the right side has focus, marking the open category</description>
 							<width>480</width>
 							<height>80</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
+							<texture colordiffuse="kscape_blue_focus">hfade.png</texture>
 							<animation effect="fade" start="100" end="40" time="0" condition="!Control.HasFocus(9000)">Conditional</animation>
 						</control>
 						<control type="label">
@@ -235,6 +235,11 @@
 						</control>
 					</control>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

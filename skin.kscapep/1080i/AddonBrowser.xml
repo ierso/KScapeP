@@ -109,7 +109,7 @@
 					<onright>50</onright>
 					<control type="radiobutton" id="7">
 						<description>Hide foreign</description>
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -126,7 +126,7 @@
 					</control>
 					<control type="radiobutton" id="8">
 						<description>Hide incompatible</description>
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -143,7 +143,7 @@
 					</control>
 					<control type="button" id="9">
 						<description>Check for repository updates</description>
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -151,7 +151,7 @@
 					</control>
 					<control type="button" id="5">
 						<description>Add-on settings</description>
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -238,6 +238,11 @@
 						</control>
 					</focusedlayout>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

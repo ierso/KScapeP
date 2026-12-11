@@ -37,6 +37,7 @@
 					<include content="SystemListRow">
 						<param name="id" value="9000"/>
 						<param name="width" value="560"/>
+						<param name="focus" value="hfade.png"/>
 						<param name="height" value="72"/>
 					</include>
 					<content>
@@ -120,6 +121,11 @@
 						</item>
 					</content>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="560"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

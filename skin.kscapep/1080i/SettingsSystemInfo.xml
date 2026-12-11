@@ -37,42 +37,42 @@
 					<onright>60</onright>
 					<control type="button" id="95">
 						<description>Summary</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[20037]</label>
 					</control>
 					<control type="button" id="94">
 						<description>Storage</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[13277]</label>
 					</control>
 					<control type="button" id="96">
 						<description>Network</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[13279]</label>
 					</control>
 					<control type="button" id="97">
 						<description>Video</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[13280]</label>
 					</control>
 					<control type="button" id="98">
 						<description>Hardware</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[13281]</label>
 					</control>
 					<control type="button" id="99">
 						<description>PVR service</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[19191]</label>
 					</control>
 					<control type="button" id="100">
 						<description>Privacy policy</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[12389]</label>
 					</control>
 					<control type="button" id="101">
 						<description>Thank you!</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[12396]</label>
 					</control>
 				</control>
@@ -324,6 +324,11 @@
 						</control>
 					</control>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

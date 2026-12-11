@@ -89,7 +89,7 @@
 					<onleft>50</onleft>
 					<onright>50</onright>
 					<control type="button" id="12">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -97,7 +97,7 @@
 						<visible>Control.IsEnabled(12)</visible>
 					</control>
 					<control type="button" id="9">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -105,7 +105,7 @@
 						<visible>Control.IsEnabled(9)</visible>
 					</control>
 					<control type="radiobutton" id="13">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -123,20 +123,20 @@
 						<visible>Control.IsEnabled(13)</visible>
 					</control>
 					<control type="button" id="10">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
 						<label>$LOCALIZE[39024]</label>
 					</control>
 					<control type="button" id="7">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
 					</control>
 					<control type="button" id="8">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -144,7 +144,7 @@
 						<visible>Control.IsEnabled(8)</visible>
 					</control>
 					<control type="button" id="14">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -152,7 +152,7 @@
 						<visible>Control.IsEnabled(14)</visible>
 					</control>
 					<control type="button" id="6">
-						<include content="SystemButton">
+						<include content="SystemSideButton">
 							<param name="width" value="480"/>
 							<param name="height" value="60"/>
 						</include>
@@ -322,6 +322,11 @@
 							</control>
 						</focusedlayout>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

@@ -60,7 +60,7 @@
 						<description>The category whose settings show, while they have focus</description>
 						<width>400</width>
 						<height>72</height>
-						<texture colordiffuse="kscape_blue_mid">white.png</texture>
+						<texture colordiffuse="kscape_blue_mid">hfade.png</texture>
 						<visible>!Control.HasFocus(9100) + ListItem.IsSelected</visible>
 					</control>
 					<control type="label">
@@ -77,13 +77,13 @@
 					<control type="image">
 						<width>400</width>
 						<height>72</height>
-						<texture colordiffuse="kscape_blue_light">white.png</texture>
+						<texture colordiffuse="kscape_blue_light">hfade.png</texture>
 						<visible>Control.HasFocus(9100)</visible>
 					</control>
 					<control type="image">
 						<width>400</width>
 						<height>72</height>
-						<texture colordiffuse="kscape_blue_mid">white.png</texture>
+						<texture colordiffuse="kscape_blue_mid">hfade.png</texture>
 						<visible>!Control.HasFocus(9100)</visible>
 					</control>
 					<control type="label">
@@ -583,6 +583,11 @@
 					<onclick>Skin.ToggleSetting(QuitTriggersScreensaver)</onclick>
 				</control>
 			</control>
+			<include content="SystemSideShadow">
+				<param name="left" value="400"/>
+				<param name="top" value="64"/>
+				<param name="height" value="756"/>
+			</include>
 		</control>
 		</control>
 	</controls>

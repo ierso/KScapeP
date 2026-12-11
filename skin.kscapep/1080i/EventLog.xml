@@ -38,7 +38,7 @@
 					<onright>50</onright>
 					<control type="togglebutton" id="4">
 						<description>Sort direction</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<alttexturefocus colordiffuse="kscape_blue_focus">white.png</alttexturefocus>
 						<alttexturenofocus/>
 						<label>$LOCALIZE[580]: $LOCALIZE[584]</label>
@@ -46,11 +46,11 @@
 					</control>
 					<control type="button" id="21">
 						<description>Minimum level (label set by Kodi)</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 					</control>
 					<control type="radiobutton" id="22">
 						<description>Show higher levels too (label set by Kodi)</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<radioposx>414</radioposx>
 						<radiowidth>36</radiowidth>
 						<radioheight>36</radioheight>
@@ -63,12 +63,12 @@
 					</control>
 					<control type="button" id="20">
 						<description>Clear</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[192]</label>
 					</control>
 					<control type="button" id="501">
 						<description>Logging settings</description>
-						<include content="SystemButton"><param name="width" value="480"/><param name="height" value="80"/></include>
+						<include content="SystemSideButton"><param name="width" value="480"/><param name="height" value="80"/></include>
 						<label>$LOCALIZE[5]</label>
 						<onclick>ActivateWindow(systemsettings,logging)</onclick>
 					</control>
@@ -190,6 +190,11 @@
 					<textureslidernibfocus/>
 					<visible>Control.IsVisible(50)</visible>
 				</control>
+				<include content="SystemSideShadow">
+					<param name="left" value="480"/>
+					<param name="top" value="64"/>
+					<param name="height" value="920"/>
+				</include>
 			</control>
 	
 		</control>

@@ -87,11 +87,48 @@
 		</definition>
 	</include>
 
+	<!-- Sidebar button: the focus band fades out to the right, as the movie info menu's does. -->
+	<include name="SystemSideButton">
+		<param name="width" default="480"/>
+		<param name="height" default="60"/>
+		<definition>
+			<width>$PARAM[width]</width>
+			<height>$PARAM[height]</height>
+			<font>kscape_menu</font>
+			<textoffsetx>30</textoffsetx>
+			<aligny>center</aligny>
+			<textcolor>kscape_text</textcolor>
+			<focusedcolor>white</focusedcolor>
+			<disabledcolor>kscape_text_off</disabledcolor>
+			<texturefocus colordiffuse="kscape_blue_focus">hfade.png</texturefocus>
+			<texturenofocus/>
+		</definition>
+	</include>
+
+	<!-- Drop shadow along a sidebar's right edge, over the pane beside it (as on the movie info screen):
+	     ~45% black fading to clear over 20px. Last in the panel, so it is drawn over the pane. -->
+	<include name="SystemSideShadow">
+		<param name="left"/>
+		<param name="top" default="64"/>
+		<param name="height" default="920"/>
+		<definition>
+			<control type="image">
+				<description>Sidebar drop shadow</description>
+				<left>$PARAM[left]</left>
+				<top>$PARAM[top]</top>
+				<width>20</width>
+				<height>$PARAM[height]</height>
+				<texture colordiffuse="73000000">hfade.png</texture>
+			</control>
+		</definition>
+	</include>
+
 	<!-- Row layouts for lists on a blue panel (Label left, Label2 right). -->
 	<include name="SystemListRow">
 		<param name="id"/>
 		<param name="width" default="1100"/>
 		<param name="height" default="60"/>
+		<param name="focus" default="white.png"/>
 		<definition>
 			<itemlayout width="$PARAM[width]" height="$PARAM[height]">
 				<control type="image">
@@ -127,7 +164,7 @@
 				<control type="image">
 					<width>$PARAM[width]</width>
 					<height>$PARAM[height]</height>
-					<texture colordiffuse="kscape_blue_focus">white.png</texture>
+					<texture colordiffuse="kscape_blue_focus">$PARAM[focus]</texture>
 					<visible>Control.HasFocus($PARAM[id])</visible>
 				</control>
 				<control type="image">
