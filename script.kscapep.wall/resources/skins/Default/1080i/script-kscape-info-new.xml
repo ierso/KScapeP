@@ -234,83 +234,98 @@
 				<visible>String.IsEmpty(Window.Property(page))</visible>
 				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
 				<control type="label" id="220">
-					<left>549</left>
-					<width>1131</width>
+					<left>519</left>
+					<width>1159</width>
 					<height>44</height>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="textbox" id="221">
 					<description>Synopsis</description>
-					<left>549</left>
-					<width>1131</width>
+					<left>519</left>
+					<width>1159</width>
 					<height>228</height>
-					<font>kscape_panel_body</font>
+					<font>kscape_menu</font>
 					<textcolor>kscape_text</textcolor>
+					<autoscroll delay="6000" time="3000" repeat="8000">true</autoscroll>
 				</control>
 				<control type="label" id="230">
-					<left>549</left>
+					<left>519</left>
 					<width>220</width>
 					<height>38</height>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="textbox" id="231">
-					<left>789</left>
-					<width>891</width>
+					<left>759</left>
+					<width>919</width>
 					<height>38</height>
-					<font>kscape_panel_body</font>
+					<font>kscape_menu</font>
 					<textcolor>kscape_text</textcolor>
 				</control>
 				<control type="label" id="240">
-					<left>549</left>
+					<left>519</left>
 					<width>220</width>
 					<height>38</height>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="textbox" id="241">
-					<left>789</left>
-					<width>891</width>
+					<left>759</left>
+					<width>919</width>
 					<height>76</height>
-					<font>kscape_panel_body</font>
+					<font>kscape_menu</font>
 					<textcolor>kscape_text</textcolor>
 				</control>
 				<control type="label" id="250">
-					<left>549</left>
+					<left>519</left>
 					<width>220</width>
 					<height>38</height>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="textbox" id="251">
-					<left>789</left>
-					<width>891</width>
+					<left>759</left>
+					<width>919</width>
 					<height>38</height>
-					<font>kscape_panel_body</font>
+					<font>kscape_menu</font>
+					<textcolor>kscape_text</textcolor>
+				</control>
+				<control type="label" id="262">
+					<left>519</left>
+					<width>220</width>
+					<height>38</height>
+					<font>kscape_info_label_lg</font>
+					<textcolor>FFFFFFFF</textcolor>
+				</control>
+				<control type="textbox" id="263">
+					<left>759</left>
+					<width>919</width>
+					<height>38</height>
+					<font>kscape_menu</font>
 					<textcolor>kscape_text</textcolor>
 				</control>
 				<control type="label" id="260">
-					<left>549</left>
+					<left>519</left>
 					<width>220</width>
 					<height>38</height>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="textbox" id="261">
-					<left>789</left>
-					<width>891</width>
+					<left>759</left>
+					<width>919</width>
 					<height>38</height>
-					<font>kscape_panel_body</font>
+					<font>kscape_menu</font>
 					<textcolor>kscape_text</textcolor>
 				</control>
 				<control type="group" id="270">
 					<description>Runtime, aspect ratio, country, year; resolution, dynamic range, audio (a group: Python cannot hold a grouplist)</description>
-					<left>549</left>
-					<width>1131</width>
+					<left>519</left>
+					<width>1159</width>
 					<height>44</height>
 				<control type="grouplist">
-					<width>1131</width>
+					<width>1159</width>
 					<height>44</height>
 					<orientation>horizontal</orientation>
 					<itemgap>4</itemgap>
@@ -378,20 +393,20 @@
 				</control>
 				</control>
 				<control type="label" id="280">
-					<left>549</left>
+					<left>519</left>
 					<width>220</width>
 					<height>44</height>
 					<aligny>center</aligny>
-					<font>kscape_info_label</font>
+					<font>kscape_info_label_lg</font>
 					<textcolor>FFFFFFFF</textcolor>
 				</control>
 				<control type="group" id="285">
 					<description>Certificate, TMDB score, Rotten Tomatoes Tomatometer (a group: Python cannot hold a grouplist)</description>
-					<left>789</left>
-					<width>891</width>
+					<left>759</left>
+					<width>919</width>
 					<height>44</height>
 				<control type="grouplist">
-					<width>891</width>
+					<width>919</width>
 					<height>44</height>
 					<orientation>horizontal</orientation>
 					<itemgap>8</itemgap>
@@ -400,7 +415,7 @@
 						<width>auto</width>
 						<height>44</height>
 						<aligny>center</aligny>
-						<font>kscape_panel_body</font>
+						<font>kscape_menu</font>
 						<textcolor>kscape_text</textcolor>
 						<label>$INFO[Window.Property(r.mpaa)]</label>
 						<visible>!String.IsEmpty(Window.Property(r.mpaa))</visible>
@@ -422,7 +437,7 @@
 						<width>auto</width>
 						<height>44</height>
 						<aligny>center</aligny>
-						<font>kscape_panel_body</font>
+						<font>kscape_menu</font>
 						<textcolor>kscape_text</textcolor>
 						<label>$INFO[Window.Property(r.tmdb)]</label>
 						<visible>!String.IsEmpty(Window.Property(r.tmdb))</visible>
@@ -444,7 +459,7 @@
 						<width>auto</width>
 						<height>44</height>
 						<aligny>center</aligny>
-						<font>kscape_panel_body</font>
+						<font>kscape_menu</font>
 						<textcolor>kscape_text</textcolor>
 						<label>$INFO[Window.Property(r.rt)]</label>
 						<visible>!String.IsEmpty(Window.Property(r.rt))</visible>

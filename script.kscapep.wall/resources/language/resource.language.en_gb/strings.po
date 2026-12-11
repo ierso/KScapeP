@@ -160,6 +160,11 @@ msgctxt "#32071"
 msgid "List view"
 msgstr ""
 
+#. Info screen: the movie's studio, below the director
+msgctxt "#32072"
+msgid "Studio"
+msgstr ""
+
 #. Wall status: no albums in the music library
 msgctxt "#32003"
 msgid "Your music library is empty"

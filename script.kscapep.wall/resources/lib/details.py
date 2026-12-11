@@ -65,6 +65,7 @@ SECTIONS = [  # (heading control, value control, string id, key)
     (230, 231, 32062, 'genre'),
     (240, 241, 32063, 'cast'),
     (250, 251, 32064, 'director'),
+    (262, 263, 32072, 'studio'),
     (260, 261, 32065, 'set'),
 ]
 S_RATINGS = 32339
@@ -72,13 +73,16 @@ DIM = 'FF9AB4E6'
 
 # Layout, in panel pixels (see script-kscape-info.xml).
 TOP, BOTTOM = 88, 954
-BODY_PX, LINE_H = 29, 38
-TEXT_W = 1131                  # synopsis width
-VALUE_W = 891                  # values beside a heading
+BODY_PX, LINE_H = 31, 38
+PLOT_LINES = 3                 # the synopsis shows at most this many lines and scrolls through the rest
+SCROLL_SLACK = 4               # DESCENT while the synopsis scrolls
+DESCENT = 10                   # spare height under a text box so the tails of g, j, p, q, y are not clipped
+TEXT_W = 1159                  # synopsis width
+VALUE_W = 919                  # values beside a heading
 HEADING_H = 44
 FACT_H = 44                    # the facts / badges line and the ratings line
-SECTION_GAP = 26
-ROW_GAP = 18
+SECTION_GAP = 40
+ROW_GAP = 40
 MENU_ROW = 52
 POSTER_ASPECT = 0.7            # width / height of the poster frame (Kaleidescape's 0.7:1)
 POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 21, 81, 427, 610   # 21px insets: left, top (under the header), right, and above the menu
@@ -265,6 +269,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
             'genre': ', '.join(d.get('genre') or sorted(self.movie.genres)),
             'cast': ', '.join(info.cast_names(d) if d else self.movie.cast),
             'director': ', '.join(d.get('director') or sorted(self.movie.directors)),
+            'studio': ', '.join(d.get('studio') or []),
             'set': d.get('set') or '',
         }
         has_facts = self._set_badges()
@@ -285,9 +290,12 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         h_ctl, v_ctl = self.getControl(heading), self.getControl(value)
         if plot:
             room = BOTTOM - y - SECTION_GAP - rows_h
-            lines = max(2, min(info.estimate_lines(plot, TEXT_W, BODY_PX), room // LINE_H))
+            need = info.estimate_lines(plot, TEXT_W, BODY_PX)
+            lines = max(2, min(need, PLOT_LINES, room // LINE_H))
             v_ctl.setPosition(v_ctl.getX(), y)            # no "Synopsis" heading, no tagline: the plot alone
-            v_ctl.setHeight(lines * LINE_H)
+            # A longer plot scrolls (XML autoscroll) through the box; keep the slack small then, so the
+            # top of the next line does not show under the last one.
+            v_ctl.setHeight(lines * LINE_H + (SCROLL_SLACK if need > lines else DESCENT))
             v_ctl.setText(plot)
             y += lines * LINE_H + SECTION_GAP
         h_ctl.setVisible(False)                           # the heading control (220) stays, never shown
@@ -317,7 +325,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
             h_ctl.setLabel(tr(label))
             h_ctl.setPosition(h_ctl.getX(), y)
             v_ctl.setPosition(v_ctl.getX(), y)
-            v_ctl.setHeight(lines * LINE_H)
+            v_ctl.setHeight(lines * LINE_H + DESCENT)
             v_ctl.setText(text)
             y += lines * LINE_H + ROW_GAP
 

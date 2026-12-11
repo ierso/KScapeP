@@ -53,6 +53,12 @@
 			<style>bold</style>
 		</font>
 		<font>
+			<name>kscape_info_label_lg</name>
+			<filename>arial.ttf</filename>
+			<size>31</size>
+			<style>bold</style>
+		</font>
+		<font>
 			<name>kscape_menu</name>
 			<filename>arial.ttf</filename>
 			<size>31</size>
@@ -220,6 +226,11 @@
 			<name>kscape_info_label</name>
 			<filename>kaleidescape_regular_bold.ttf</filename>
 			<size>29</size>
+		</font>
+		<font>
+			<name>kscape_info_label_lg</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>31</size>
 		</font>
 		<font>
 			<name>kscape_menu</name>
