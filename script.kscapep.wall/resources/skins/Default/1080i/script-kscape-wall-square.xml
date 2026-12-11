@@ -10888,6 +10888,21 @@
 					<height>276</height>
 					<texture colordiffuse="kscape_blue">kscape-white.png</texture>
 				</control>
+				<control type="image">
+					<description>Seam shadow: panel left of the cover, along its right edge</description>
+					<left>699</left>
+					<width>39</width>
+					<height>276</height>
+					<texture flipx="true" colordiffuse="66000000">kscape-hfade.png</texture>
+					<visible>String.IsEqual(Window.Property(kscape.panel.side),left)</visible>
+				</control>
+				<control type="image">
+					<description>Seam shadow: panel right of the cover, along its left edge</description>
+					<width>39</width>
+					<height>276</height>
+					<texture colordiffuse="66000000">kscape-hfade.png</texture>
+					<visible>!String.IsEqual(Window.Property(kscape.panel.side),left)</visible>
+				</control>
 				<control type="textbox" id="1901">
 					<left>34</left>
 					<top>50</top>

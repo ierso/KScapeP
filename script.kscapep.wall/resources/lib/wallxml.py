@@ -369,6 +369,34 @@ def panel_animations(ind='\t\t\t\t\t\t'):
             f'{ind}<animation effect="fade" start="100" end="0" time="{PANEL_FADE_OUT_MS}" condition="{reduced}">Hidden</animation>')
 
 
+SEAM_W, SEAM_COLOR = 39, '66000000'      # the cover's shadow on the panel: black ~40%, clear 39px in
+
+
+def panel_seam(L, panel_w):
+    """Seam shadow where the focused cover meets the panel, as the info screen's sidebar shadow: black
+    ~40% at the cover's edge, fading to clear over 39px (kscape-hfade.png, opaque at its left edge). In the
+    panel body, over its blue and under its text, so it slides in with it; the cover and its amber frame are
+    drawn before the panel but never overlap it, so the cover keeps its edge. Window.Property(kscape.panel.side)
+    ('left' / 'right') says which side of the cover the panel is on, hence which of its edges is the seam."""
+    w = x(SEAM_W)
+    left = 'String.IsEqual(Window.Property(kscape.panel.side),left)'
+    return f'''				<control type="image">
+					<description>Seam shadow: panel left of the cover, along its right edge</description>
+					<left>{panel_w - w}</left>
+					<width>{w}</width>
+					<height>{G.panel_h(L)}</height>
+					<texture flipx="true" colordiffuse="{SEAM_COLOR}">kscape-hfade.png</texture>
+					<visible>{left}</visible>
+				</control>
+				<control type="image">
+					<description>Seam shadow: panel right of the cover, along its left edge</description>
+					<width>{w}</width>
+					<height>{G.panel_h(L)}</height>
+					<texture colordiffuse="{SEAM_COLOR}">kscape-hfade.png</texture>
+					<visible>!{left}</visible>
+				</control>'''
+
+
 def panel(L):
     """Info panel beside the focused cover. 1900 is placed by Python beside the focus frame; the
     panel body 1905 shows while Window.Property(kscape.panel.open) is set, and slides (window.
@@ -401,6 +429,7 @@ def panel(L):
 					<height>{panel_h}</height>
 					<texture colordiffuse="{PANEL_BLUE}">kscape-white.png</texture>
 				</control>
+{panel_seam(L, panel_w)}
 {panel_text(L, panel_w)}
 					</control>
 				</control>
