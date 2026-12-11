@@ -186,6 +186,15 @@
 							<textcolor>kscape_text_dim</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
 						</control>
+						<control type="image">
+							<description>Opens a page (an image, as not every font has the arrow glyph)</description>
+							<right>21</right>
+							<top>14</top>
+							<width>24</width>
+							<height>24</height>
+							<texture colordiffuse="kscape_text_dim">kscape-arrow-right.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(arrow))</visible>
+						</control>
 					</itemlayout>
 					<focusedlayout width="469" height="52">
 						<control type="image">
@@ -212,6 +221,15 @@
 							<font>kscape_small</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$INFO[ListItem.Label2]</label>
+						</control>
+						<control type="image">
+							<description>Opens a page (an image, as not every font has the arrow glyph)</description>
+							<right>21</right>
+							<top>14</top>
+							<width>24</width>
+							<height>24</height>
+							<texture colordiffuse="FFFFFFFF">kscape-arrow-right.png</texture>
+							<visible>!String.IsEmpty(ListItem.Property(arrow))</visible>
 						</control>
 					</focusedlayout>
 				</control>

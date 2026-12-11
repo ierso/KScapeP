@@ -68,6 +68,7 @@ SECTIONS = [  # (heading control, value control, string id, key)
     (262, 263, 32072, 'studio'),
     (260, 261, 32065, 'set'),
 ]
+ARROW = '▶'                    # marks a sidebar entry that opens a page (see _fill_menu)
 S_RATINGS = 32339
 DIM = 'FF9AB4E6'
 
@@ -164,19 +165,22 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         if d.get('trailer'):
             items.append(('trailer', tr(32069), ''))
         if m.file:
-            items.append(('scenes', tr(32301), '▶'))
+            items.append(('scenes', tr(32301), ARROW))
         items += [('extra', tr(ST.PLAY_EXTRA), ''), ('art', tr(ST.CHOOSE_ART), ''), ('refresh', tr(ST.REFRESH), '')]
-        items.append(('collections', tr(collectionui.S_COLLECTIONS), '▶'))
-        items.append(('cast', tr(ST.CAST), '▶'))
-        items.append(('details', tr(ST.DETAILS), '▶'))
-        items.append(('explore', tr(32300), '▶'))
+        items.append(('collections', tr(collectionui.S_COLLECTIONS), ARROW))
+        items.append(('cast', tr(ST.CAST), ARROW))
+        items.append(('details', tr(ST.DETAILS), ARROW))
+        items.append(('explore', tr(32300), ARROW))
         menu_ctl = self.getControl(MENU)
         self._size_poster(POSTER_H)               # the menu's own size is fixed in the XML (5 rows)
         menu_ctl.reset()
         listitems = []
         for key, label, label2 in items:
-            li = xbmcgui.ListItem(label, label2)
+            arrow = label2 == ARROW                      # drawn as an image (kscape-arrow-right.png), not a glyph:
+            li = xbmcgui.ListItem(label, '' if arrow else label2)   # not every font has the character
             li.setProperty('action', key)
+            if arrow:
+                li.setProperty('arrow', '1')
             listitems.append(li)
         menu_ctl.addItems(listitems)
         keys = [k for k, _, _ in items]
