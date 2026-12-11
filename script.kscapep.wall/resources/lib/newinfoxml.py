@@ -62,6 +62,16 @@ def transform(xml):
 				</control>
 
 ''', '')
+    out = _swap(out, '''				<control type="image">
+					<description>Scroll fade, top: sidebar blue, solid at the top edge of the menu to clear below it; only while entries are scrolled off above</description>
+					<top>712</top>
+					<width>469</width>
+					<height>60</height>
+					<texture colordiffuse="kscape_blue_dark">kscape-fade.png</texture>
+					<visible>Container(100).HasPrevious</visible>
+				</control>
+
+''', '')
     out = _swap(out, '''							<description>Focus: white at ~28% on the left, fading to nothing before the right edge</description>
 							<width>469</width>
 							<height>52</height>

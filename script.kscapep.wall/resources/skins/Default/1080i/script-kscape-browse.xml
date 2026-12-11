@@ -249,6 +249,15 @@
 					<visible>Container(100).HasNext</visible>
 				</control>
 
+				<control type="image" id="902">
+					<description>Scroll fade, top: sidebar blue, solid at the top edge of the menu to clear below it; only while entries are scrolled off above</description>
+					<top>712</top>
+					<width>469</width>
+					<height>60</height>
+					<texture colordiffuse="kscape_blue_dark">kscape-fade.png</texture>
+					<visible>Container(100).HasPrevious</visible>
+				</control>
+
 				<control type="textbox" id="210">
 					<description>Facts: artist, year, genres, tracks / network, rating, episodes</description>
 					<left>549</left>

@@ -37,6 +37,7 @@ CONTEXT = (xbmcgui.ACTION_CONTEXT_MENU,)
 PLAY = (xbmcgui.ACTION_PLAYER_PLAY,)
 
 MENU, ENTRIES = 100, 300
+MENU_FADE = 902                      # the menu's top scroll fade (XML), moved to the menu's top
 SUMMARY, PLOT, HEADING = 210, 221, 230
 ART_TOP = 81                         # 21px under the header strip (60), like the left and right insets
 ART_W = 427                          # the sidebar is 469 wide: 21px each side of the artwork
@@ -95,6 +96,7 @@ class BrowseDialog(xbmcgui.WindowXMLDialog):
         self._size_art(shape, art_h)
         top = ART_TOP + art_h + MENU_GAP
         self.menu.setPosition(self.menu.getX(), top)
+        self.getControl(MENU_FADE).setPosition(0, top)      # the scroll fade over the menu's first row
         self.menu.setHeight(MENU_BOTTOM - top)
         y = RIGHT_TOP
         box = self.getControl(SUMMARY)
