@@ -1,5 +1,6 @@
-"""Service: plays scenes and Demo Scripts (resources/lib/demoservice.py), and keeps the display &
-aspect ratio properties the skin reads current (resources/lib/displayui.py). Starts with Kodi."""
+"""Service: plays scenes and Demo Scripts (resources/lib/demoservice.py), keeps the display &
+aspect ratio properties the skin reads current (resources/lib/displayui.py), and opens Movies >
+Covers when the screensaver ends (resources/lib/wakeup.py). Starts with Kodi."""
 import os
 import shutil
 import threading
@@ -7,6 +8,7 @@ import threading
 import xbmc
 import xbmcvfs
 
+from resources.lib import wakeup
 from resources.lib.demoservice import run
 
 DISPLAY_CHECK_S = 3.0
@@ -100,4 +102,5 @@ if __name__ == '__main__':
     perf_off_once()
     threading.Thread(target=follow_display, daemon=True).start()
     threading.Thread(target=sample_performance, daemon=True).start()
+    threading.Thread(target=wakeup.follow, daemon=True).start()
     run()
