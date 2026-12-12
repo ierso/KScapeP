@@ -157,6 +157,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),general)</visible>
 				<control type="radiobutton" id="101">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -196,6 +197,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),colours)</visible>
 				<control type="button" id="121">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -206,6 +208,7 @@
 				</control>
 				<control type="button" id="122">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -238,6 +241,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),home)</visible>
 				<control type="radiobutton" id="102">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -255,6 +259,7 @@
 				</control>
 				<control type="radiobutton" id="104">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -273,6 +278,7 @@
 				<control type="radiobutton" id="105">
 					<description>KScapeP: the view cards (List, Covers, Collections) above Movies and TV Shows; off by default</description>
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -312,6 +318,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),versions)</visible>
 				<control type="radiobutton" id="131">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -329,6 +336,7 @@
 				</control>
 				<control type="button" id="132">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -339,6 +347,7 @@
 				</control>
 				<control type="radiobutton" id="133">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -378,6 +387,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),display)</visible>
 				<control type="button" id="141">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -388,6 +398,7 @@
 				</control>
 				<control type="button" id="142">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -398,6 +409,7 @@
 				</control>
 				<control type="button" id="143">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -408,6 +420,7 @@
 				</control>
 				<control type="button" id="144">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -418,6 +431,7 @@
 				</control>
 				<control type="button" id="145">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -428,6 +442,7 @@
 				</control>
 				<control type="button" id="146">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -459,6 +474,7 @@
 				<visible>String.IsEqual(Container(9100).ListItem.Property(id),collections)</visible>
 				<control type="radiobutton" id="151">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -476,6 +492,7 @@
 				</control>
 				<control type="radiobutton" id="152">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -493,6 +510,7 @@
 				</control>
 				<control type="radiobutton" id="153">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -510,6 +528,7 @@
 				</control>
 				<control type="radiobutton" id="154">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -527,6 +546,7 @@
 				</control>
 				<control type="radiobutton" id="155">
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>
@@ -567,6 +587,7 @@
 				<control type="radiobutton" id="161">
 					<description>KScapeP: Quit starts the screensaver instead of quitting Kodi; off by default</description>
 					<include content="SystemButton">
+						<param name="focus" value="hfade.png"/>
 						<param name="width" value="1040"/>
 						<param name="height" value="72"/>
 					</include>

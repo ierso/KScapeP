@@ -73,6 +73,7 @@
 	<include name="SystemButton">
 		<param name="width" default="480"/>
 		<param name="height" default="60"/>
+		<param name="focus" default="white.png"/>
 		<definition>
 			<width>$PARAM[width]</width>
 			<height>$PARAM[height]</height>
@@ -82,7 +83,7 @@
 			<textcolor>kscape_text</textcolor>
 			<focusedcolor>white</focusedcolor>
 			<disabledcolor>kscape_text_off</disabledcolor>
-			<texturefocus colordiffuse="kscape_blue_focus">white.png</texturefocus>
+			<texturefocus colordiffuse="kscape_blue_focus">$PARAM[focus]</texturefocus>
 			<texturenofocus/>
 		</definition>
 	</include>
@@ -102,6 +103,9 @@
 			<disabledcolor>kscape_text_off</disabledcolor>
 			<texturefocus colordiffuse="kscape_blue_focus">hfade.png</texturefocus>
 			<texturenofocus/>
+			<!-- Selected (a settings page's current category) while focus is elsewhere: dimmer fade, as in Skin Settings -->
+			<alttexturefocus colordiffuse="kscape_blue_focus">hfade.png</alttexturefocus>
+			<alttexturenofocus colordiffuse="kscape_blue_mid">hfade.png</alttexturenofocus>
 		</definition>
 	</include>
 

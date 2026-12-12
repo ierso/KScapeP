@@ -128,6 +128,7 @@
 			<control type="button" id="7">
 				<description>Default button</description>
 				<include content="SystemButton">
+					<param name="focus" value="hfade.png"/>
 					<param name="width" value="1090"/>
 					<param name="height" value="70"/>
 				</include>
@@ -137,6 +138,7 @@
 			<control type="radiobutton" id="8">
 				<description>Default radiobutton (on = amber)</description>
 				<include content="SystemButton">
+					<param name="focus" value="hfade.png"/>
 					<param name="width" value="1090"/>
 					<param name="height" value="70"/>
 				</include>
@@ -152,6 +154,7 @@
 			<control type="spincontrolex" id="9">
 				<description>Default spincontrolex (value shown right, left/right changes it)</description>
 				<include content="SystemButton">
+					<param name="focus" value="hfade.png"/>
 					<param name="width" value="1090"/>
 					<param name="height" value="70"/>
 				</include>
@@ -173,6 +176,7 @@
 			<control type="sliderex" id="13">
 				<description>Default sliderex</description>
 				<include content="SystemButton">
+					<param name="focus" value="hfade.png"/>
 					<param name="width" value="1090"/>
 					<param name="height" value="70"/>
 				</include>
@@ -196,6 +200,7 @@
 			<control type="colorbutton" id="15">
 				<description>Default colorbutton</description>
 				<include content="SystemButton">
+					<param name="focus" value="hfade.png"/>
 					<param name="width" value="1090"/>
 					<param name="height" value="70"/>
 				</include>

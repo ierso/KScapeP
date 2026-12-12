@@ -100,6 +100,7 @@
 					<include content="SystemListRow">
 						<param name="id" value="9001"/>
 						<param name="width" value="720"/>
+						<param name="focus" value="hfade.png"/>
 						<param name="height" value="72"/>
 					</include>
 					<content>

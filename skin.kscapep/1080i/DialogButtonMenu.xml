@@ -78,7 +78,7 @@
 							<control type="image">
 								<width>720</width>
 								<height>64</height>
-								<texture colordiffuse="kscape_blue_focus">white.png</texture>
+								<texture colordiffuse="kscape_blue_focus">hfade.png</texture>
 								<visible>Control.HasFocus(90000)</visible>
 							</control>
 							<control type="label">

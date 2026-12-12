@@ -214,7 +214,7 @@
 						<visible>Container(9000).HasFocus(1)</visible>
 						<control type="radiobutton" id="4">
 							<description>Show login screen on startup</description>
-							<include content="SystemButton"><param name="width" value="1180"/><param name="height" value="80"/></include>
+							<include content="SystemButton"><param name="focus" value="hfade.png"/><param name="width" value="1180"/><param name="height" value="80"/></include>
 							<label>$LOCALIZE[20096]</label>
 							<radioposx>1110</radioposx>
 							<radiowidth>36</radiowidth>
@@ -228,7 +228,7 @@
 						</control>
 						<control type="button" id="5">
 							<description>Automatic login on startup</description>
-							<include content="SystemButton"><param name="width" value="1180"/><param name="height" value="80"/></include>
+							<include content="SystemButton"><param name="focus" value="hfade.png"/><param name="width" value="1180"/><param name="height" value="80"/></include>
 							<label>$LOCALIZE[33084]</label>
 							<label2>[B]$INFO[System.ProfileAutoLogin][/B]</label2>
 							<enable>!Window.IsVisible(ProfileSettings) + !System.HasLoginScreen</enable>

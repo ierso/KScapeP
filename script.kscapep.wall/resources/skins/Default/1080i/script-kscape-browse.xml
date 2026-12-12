@@ -353,13 +353,13 @@
 						<control type="image">
 							<width>1171</width>
 							<height>84</height>
-							<texture colordiffuse="kscape_blue_light">kscape-white.png</texture>
+							<texture colordiffuse="kscape_blue_light">kscape-hfade.png</texture>
 							<visible>Control.HasFocus(300)</visible>
 						</control>
 						<control type="image">
 							<width>1171</width>
 							<height>84</height>
-							<texture colordiffuse="kscape_blue_mid">kscape-white.png</texture>
+							<texture colordiffuse="kscape_blue_mid">kscape-hfade.png</texture>
 							<visible>!Control.HasFocus(300)</visible>
 						</control>
 						<control type="image">
