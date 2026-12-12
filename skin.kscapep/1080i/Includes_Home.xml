@@ -49,7 +49,7 @@
 				<content sortby="dateadded" sortorder="descending" limit="30">videodb://recentlyaddedmovies/</content>
 			</control>
 			<control type="group">
-				<left>455</left>
+				<left>800</left>
 				<top>365</top>
 				<control type="image">
 					<left>0</left>
@@ -1133,7 +1133,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>455</left>
+				<left>800</left>
 				<top>581</top>
 				<control type="image">
 					<left>0</left>
@@ -2299,7 +2299,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>455</left>
+				<left>800</left>
 				<top>797</top>
 				<control type="image">
 					<left>0</left>
@@ -2585,15 +2585,13 @@
 				</control>
 			</control>
 			<control type="list" id="9021">
-				<left>441</left>
+				<left>786</left>
 				<top>351</top>
 				<width>914</width>
 				<height>676</height>
 				<orientation>vertical</orientation>
 				<onup>9029</onup>
 				<ondown>9029</ondown>
-				<onleft>Control.Move(9000,-1)</onleft>
-				<onleft>SetFocus(9000)</onleft>
 				<onright>Control.Move(9000,1)</onright>
 				<onright>SetFocus(9023,1,absolute)</onright>
 				<onback>9000</onback>
@@ -2695,7 +2693,7 @@
 			</control>
 			<control type="group">
 				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
-				<left>441</left>
+				<left>786</left>
 				<top>351</top>
 				<visible>Control.HasFocus(9021) | Control.HasFocus(9000)</visible>
 				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
@@ -2765,7 +2763,7 @@
 				<content sortby="dateadded" sortorder="descending" limit="30">videodb://tvshows/titles/</content>
 			</control>
 			<control type="group">
-				<left>685</left>
+				<left>800</left>
 				<top>365</top>
 				<control type="image">
 					<left>0</left>
@@ -4074,7 +4072,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>685</left>
+				<left>800</left>
 				<top>581</top>
 				<control type="image">
 					<left>0</left>
@@ -5240,7 +5238,7 @@
 				</control>
 			</control>
 			<control type="group">
-				<left>685</left>
+				<left>800</left>
 				<top>797</top>
 				<control type="image">
 					<left>0</left>
@@ -5526,7 +5524,7 @@
 				</control>
 			</control>
 			<control type="list" id="9023">
-				<left>671</left>
+				<left>786</left>
 				<top>351</top>
 				<width>914</width>
 				<height>676</height>
@@ -5636,7 +5634,7 @@
 			</control>
 			<control type="group">
 				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
-				<left>671</left>
+				<left>786</left>
 				<top>351</top>
 				<visible>Control.HasFocus(9023) | Control.HasFocus(9000)</visible>
 				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>

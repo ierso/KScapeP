@@ -109,57 +109,88 @@
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_bar">white.png</texture>
 			</control>
-			<control type="list" id="9000">
-				<description>Main menu, centred on the bar. Left/Right wrap around, as in SiLVO.</description>
-				<left>500</left>
+			<control type="image">
+				<description>The active tile: fixed in the centre slot (845..1075, centred on 960). The labels slide past it; it never moves.</description>
+				<left>845</left>
 				<top>1003</top>
-				<width>920</width>
+				<width>230</width>
+				<height>77</height>
+				<texture colordiffuse="kscape_blue_focus">white.png</texture>
+				<visible>Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)</visible>
+			</control>
+			<control type="image">
+				<description>While the cards have focus a quieter tile keeps the parent visible</description>
+				<left>845</left>
+				<top>1003</top>
+				<width>230</width>
+				<height>77</height>
+				<texture colordiffuse="kscape_blue_head">white.png</texture>
+				<visible>![Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)]</visible>
+			</control>
+			<control type="group">
+				<description>The labels: a flat row Movies / TV Shows / System / Power, the first in the centre slot. Each step right slides the row 230 left (the technique of the amber frame on Home's cards); the ends stop.</description>
+				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
+				<control type="label">
+					<left>845</left>
+					<top>1003</top>
+					<width>230</width>
+					<height>77</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>kscape_bar</font>
+					<textcolor>white</textcolor>
+					<label>[UPPERCASE]$LOCALIZE[342][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<left>1075</left>
+					<top>1003</top>
+					<width>230</width>
+					<height>77</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>kscape_bar</font>
+					<textcolor>white</textcolor>
+					<label>[UPPERCASE]$LOCALIZE[20343][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<left>1305</left>
+					<top>1003</top>
+					<width>230</width>
+					<height>77</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>kscape_bar</font>
+					<textcolor>white</textcolor>
+					<label>[UPPERCASE]$LOCALIZE[13000][/UPPERCASE]</label>
+				</control>
+				<control type="label">
+					<left>1535</left>
+					<top>1003</top>
+					<width>230</width>
+					<height>77</height>
+					<align>center</align>
+					<aligny>center</aligny>
+					<font>kscape_bar</font>
+					<textcolor>white</textcolor>
+					<label>[UPPERCASE]$LOCALIZE[33060][/UPPERCASE]</label>
+				</control>
+			</control>
+			<control type="list" id="9000">
+				<description>Main menu: holds focus and the selection and draws nothing (the group above does). Left/Right stop at the ends (onleft/onright point at itself).</description>
+				<left>845</left>
+				<top>1003</top>
+				<width>230</width>
 				<height>77</height>
 				<orientation>horizontal</orientation>
-				<!-- Left/Right: the list moves itself; onleft/onright only run at the ends, where pointing at the list wraps. Landing on Movies or TV Shows with the view cards on, the wall service (resources/lib/barfocus.py) moves focus to that category's Covers. -->
 				<onleft>9000</onleft>
 				<onright>9000</onright>
-				<!-- KScapeP: Up enters the view cards (List, Covers, Collections) on Covers (the middle card); only while Skin Settings > Home Screen > view cards is on -->
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,1,absolute)</onup>
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,1,absolute)</onup>
-				<scrolltime tween="cubic" easing="out">240</scrolltime>
-				<itemlayout width="230" height="77">
-					<control type="label">
-						<width>230</width>
-						<height>77</height>
-						<align>center</align>
-						<aligny>center</aligny>
-						<font>kscape_bar</font>
-						<textcolor>kscape_text_dim</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
-					</control>
-				</itemlayout>
-				<focusedlayout width="230" height="77">
-					<control type="image">
-						<description>Lighter tile on the selected item (tab look)</description>
-						<width>230</width>
-						<height>77</height>
-						<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						<visible>Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)</visible>
-						<animation effect="fade" start="0" end="100" time="140">Visible</animation>
-					</control>
-					<control type="image">
-						<description>While the submenu has focus, a quieter tile keeps the parent visible</description>
-						<width>230</width>
-						<height>77</height>
-						<texture colordiffuse="kscape_blue_head">white.png</texture>
-						<visible>![Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)]</visible>
-					</control>
-					<control type="label">
-						<width>230</width>
-						<height>77</height>
-						<align>center</align>
-						<aligny>center</aligny>
-						<font>kscape_bar</font>
-						<textcolor>white</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
-					</control>
-				</focusedlayout>
+				<scrolltime>0</scrolltime>
+				<itemlayout width="230" height="77"/>
+				<focusedlayout width="230" height="77"/>
 				<content>
 					<item>
 						<label>$LOCALIZE[342]</label>

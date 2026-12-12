@@ -63,10 +63,11 @@ CARD_BG = 'FF1A1A1F'
 WALL_BG = 'FF060607'
 
 # Home's bar (Home.xml). Each column of cards is centred over its tab. KScapeP's tabs start at the
-# bar list's left (500: Movies, TV Shows, System, Power, 230 wide each, centred on the screen).
+# bar is a carousel: the active tab always sits in the centre slot (230 wide, centred on the
+# 1920 screen) and the others slide past it, so every column of cards is centred on the screen.
 TAB_W = 230
-TAB_LEFT, TAB_NAMES = 500, ('movies', 'tv')
-TAB_X = {name: round(TAB_LEFT + i * TAB_W + (TAB_W - CARD_W) / 2) for i, name in enumerate(TAB_NAMES)}
+TAB_NAMES = ('movies', 'tv')
+TAB_X = {name: round((1920 - CARD_W) / 2) for name in TAB_NAMES}
 # KScapeP: the skin setting that shows the cards at all (Skin Settings > Home Screen).
 GATE = 'Skin.HasSetting(HomeViewCards)'
 ADDON_ON = f'System.AddonIsEnabled({WALL}) + {GATE}'
@@ -444,7 +445,9 @@ def card_list(k, top, count):
     i = BAR.index(k['name'])
     sides = ''
     for tag, step in (('onleft', -1), ('onright', 1)):
-        nb = BAR[(i + step) % len(BAR)]
+        if not 0 <= i + step < len(BAR):          # the bar is a flat row: the ends do nothing
+            continue
+        nb = BAR[i + step]
         target = f'SetFocus({LIST_IDS[nb]},{FOCUS_ROW[nb]},absolute)' if nb in CARD_KINDS else 'SetFocus(9000)'
         sides += f'\t\t\t\t<{tag}>Control.Move(9000,{step})</{tag}>\n\t\t\t\t<{tag}>{target}</{tag}>\n'
     return f'''			<control type="list" id="{lid}">

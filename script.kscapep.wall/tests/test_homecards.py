@@ -89,11 +89,12 @@ class GeneratedCardsTest(unittest.TestCase):
     def test_columns_hand_left_right_straight_to_the_neighbour(self):
         """No off-screen router: Left/Right move the bar and focus the neighbour's Covers (or the bar)."""
         self.assertNotIn('9030', self.shipped)
-        want = {('9021', 'onleft'): 'SetFocus(9000)', ('9021', 'onright'): 'SetFocus(9023,1,absolute)',
-                ('9023', 'onleft'): 'SetFocus(9021,1,absolute)', ('9023', 'onright'): 'SetFocus(9000)'}
+        want = {('9021', 'onleft'): None, ('9021', 'onright'): 'SetFocus(9023,1,absolute)',
+                ('9023', 'onleft'): 'SetFocus(9021,1,absolute)', ('9023', 'onright'): 'SetFocus(9000)'}  # None: the bar's ends do nothing
         for (lid, tag), target in want.items():
             lst = next(c for c in self.tree.iter('control') if c.get('id') == lid)
             self.assertEqual([o.text for o in lst.findall(tag)],
+                             [] if target is None else
                              [f'Control.Move(9000,{-1 if tag == "onleft" else 1})', target], (lid, tag))
 
 
