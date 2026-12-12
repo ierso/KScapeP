@@ -2632,7 +2632,7 @@
 						<height>192</height>
 						<font>kscape_card_title</font>
 						<textcolor>kscape_text</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
+						<label>$INFO[ListItem.Label]</label>
 						<aligny>center</aligny>
 					</control>
 				</itemlayout>
@@ -2672,7 +2672,7 @@
 						<height>192</height>
 						<font>kscape_card_title</font>
 						<textcolor>white</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
+						<label>$INFO[ListItem.Label]</label>
 						<aligny>center</aligny>
 					</control>
 				</focusedlayout>
@@ -5573,7 +5573,7 @@
 						<height>192</height>
 						<font>kscape_card_title</font>
 						<textcolor>kscape_text</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
+						<label>$INFO[ListItem.Label]</label>
 						<aligny>center</aligny>
 					</control>
 				</itemlayout>
@@ -5613,7 +5613,7 @@
 						<height>192</height>
 						<font>kscape_card_title</font>
 						<textcolor>white</textcolor>
-						<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
+						<label>$INFO[ListItem.Label]</label>
 						<aligny>center</aligny>
 					</control>
 				</focusedlayout>

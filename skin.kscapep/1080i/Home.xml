@@ -62,8 +62,7 @@
 			<!-- ===== View cards above Movies / Music / TV Shows (generated: tools/gen_home_xml.py) ===== -->
 			<include>KScapeHomeCards</include>
 			<control type="group">
-				<description>Which movie the background shows: its logo, title and running time, and its
-				tagline. On the right, above the bar.</description>
+				<description>Which movie the background shows: its clear logo. On the right, above the bar.</description>
 				<right>80</right>
 				<top>680</top>
 				<width>640</width>
@@ -79,26 +78,6 @@
 					<fadetime>400</fadetime>
 					<texture background="true">$INFO[Container(9100).ListItem.Art(clearlogo)]</texture>
 				</control>
-				<control type="label">
-					<top>136</top>
-					<width>640</width>
-					<height>44</height>
-					<align>right</align>
-					<aligny>center</aligny>
-					<font>kscape_sub</font>
-					<textcolor>white</textcolor>
-					<label>$INFO[Container(9100).ListItem.Label]$INFO[Container(9100).ListItem.Year, (,)][COLOR kscape_text_dim]$VAR[KScapeHomeDuration][/COLOR]</label>
-				</control>
-				<control type="label">
-					<top>184</top>
-					<width>640</width>
-					<height>34</height>
-					<align>right</align>
-					<aligny>center</aligny>
-					<font>kscape_small</font>
-					<textcolor>kscape_text</textcolor>
-					<label>[I]$INFO[Container(9100).ListItem.Tagline][/I]</label>
-				</control>
 			</control>
 			<include>KScapeHomeNowPlaying</include>
 
@@ -110,28 +89,41 @@
 				<texture colordiffuse="kscape_blue_bar">white.png</texture>
 			</control>
 			<control type="image">
-				<description>The active tile: fixed in the centre slot (845..1075, centred on 960). The labels slide past it; it never moves.</description>
-				<left>845</left>
+				<description>The active tile: fixed in the centre slot (800..1120: the width of the cards above, centred on 960). The labels slide past it; it never moves.</description>
+				<left>800</left>
 				<top>1003</top>
-				<width>230</width>
+				<width>320</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_focus">white.png</texture>
 				<visible>Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)</visible>
 			</control>
 			<control type="image">
 				<description>While the cards have focus a quieter tile keeps the parent visible</description>
-				<left>845</left>
+				<left>800</left>
 				<top>1003</top>
-				<width>230</width>
+				<width>320</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_head">white.png</texture>
 				<visible>![Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)]</visible>
 			</control>
+			<control type="image">
+				<description>Drop shadow on the right side of the active tile, as on the info sidebar (SystemSideShadow: ~45% black fading to clear over 20px)</description>
+				<left>1120</left>
+				<top>1003</top>
+				<width>20</width>
+				<height>77</height>
+				<texture colordiffuse="73000000">hfade.png</texture>
+			</control>
+			<control type="image">
+				<description>Drop shadow on the left side of the active tile, as on the info sidebar (SystemSideShadow: ~45% black fading to clear over 20px)</description>
+				<left>780</left>
+				<top>1003</top>
+				<width>20</width>
+				<height>77</height>
+				<texture colordiffuse="73000000" flipx="true">hfade.png</texture>
+			</control>
 			<control type="group">
-				<description>The labels: a flat row Movies / TV Shows / System / Power, the first in the centre slot. Each step right slides the row 230 left (the technique of the amber frame on Home's cards); the ends stop.</description>
-				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
-				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
-				<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
+				<description>The labels: a flat row Movies / TV Shows / System / Power. Every item is 230 wide except the active one, whose slot is the 320-wide tile (800..1120), so a neighbour sits flush against it: label centres 960 (active), 1235, 1465, 1695 on the right and 685, 455, 225 on the left. Each step right slides the item becoming active and the one leaving it 275, the others 230 (conditional slides, as the amber frame on Home's cards); the ends stop.</description>
 				<control type="label">
 					<left>845</left>
 					<top>1003</top>
@@ -141,10 +133,13 @@
 					<aligny>center</aligny>
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
-					<label>[UPPERCASE]$LOCALIZE[342][/UPPERCASE]</label>
+					<label>$LOCALIZE[342]</label>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1075</left>
+					<left>1120</left>
 					<top>1003</top>
 					<width>230</width>
 					<height>77</height>
@@ -152,10 +147,13 @@
 					<aligny>center</aligny>
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
-					<label>[UPPERCASE]$LOCALIZE[20343][/UPPERCASE]</label>
+					<label>TV Shows</label>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1305</left>
+					<left>1350</left>
 					<top>1003</top>
 					<width>230</width>
 					<height>77</height>
@@ -163,10 +161,13 @@
 					<aligny>center</aligny>
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
-					<label>[UPPERCASE]$LOCALIZE[13000][/UPPERCASE]</label>
+					<label>$LOCALIZE[13000]</label>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1535</left>
+					<left>1580</left>
 					<top>1003</top>
 					<width>230</width>
 					<height>77</height>
@@ -174,14 +175,17 @@
 					<aligny>center</aligny>
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
-					<label>[UPPERCASE]$LOCALIZE[33060][/UPPERCASE]</label>
+					<label>$LOCALIZE[33060]</label>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 			</control>
 			<control type="list" id="9000">
 				<description>Main menu: holds focus and the selection and draws nothing (the group above does). Left/Right stop at the ends (onleft/onright point at itself).</description>
-				<left>845</left>
+				<left>800</left>
 				<top>1003</top>
-				<width>230</width>
+				<width>320</width>
 				<height>77</height>
 				<orientation>horizontal</orientation>
 				<onleft>9000</onleft>
@@ -189,8 +193,8 @@
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,1,absolute)</onup>
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,1,absolute)</onup>
 				<scrolltime>0</scrolltime>
-				<itemlayout width="230" height="77"/>
-				<focusedlayout width="230" height="77"/>
+				<itemlayout width="320" height="77"/>
+				<focusedlayout width="320" height="77"/>
 				<content>
 					<item>
 						<label>$LOCALIZE[342]</label>
