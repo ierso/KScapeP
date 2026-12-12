@@ -349,4 +349,4 @@ msgstr "Garde le réveil HDMI-CEC fonctionnel en lançant l'économiseur d'écra
 #. KScapeP: Skin settings > Power menu: skin setting QuitTriggersScreensaver
 msgctxt "#31103"
 msgid "Quit starts the screensaver"
-msgstr "Quitter lance l'économiseur d'écran"
+msgstr "Sortir lance l'économiseur d'écran"

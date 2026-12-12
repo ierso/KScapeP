@@ -3,9 +3,7 @@
      bottom (Movies / TV Shows / System / Power), centred. KScapeP: no wordmark, clock or weather
      on the bar, no Music, and no view cards unless Skin Settings > Home Screen > view cards is on:
      Movies and TV Shows open their last view (wall or list) directly; with it on, Up from either
-     enters its List, Covers and Collections cards (generated: tools/gen_home_xml.py). System and Power show, as in Aeon Nox: SiLVO, a submenu strip above the bar;
-     Up enters it, Down or Back return; Left/Right switch category with it still open (past the
-     ends of the strip). System's submenu starts with Videos (sources and files).
+     enters its List, Covers and Collections cards (generated: tools/gen_home_xml.py). System opens Settings and Power opens Kodi's power dialog; neither has a submenu.
      While something plays, Back or Escape return to it: Kodi itself sends Back to full-screen
      video (music goes through MusicVisualisation.xml to KScape's Now Playing), and Escape goes
      to <previouswindow>, a dialog that sends it on (Custom_1190_KScapeBack.xml). -->
@@ -61,158 +59,11 @@
 			</control>
 
 
-			<!-- ===== Submenu strip (above the bar) ===== -->
-			<control type="group">
-				<top>915</top>
-				<visible>String.IsEqual(Container(9000).ListItem.Property(hassub),true)</visible>
-				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-				<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
-				<control type="image">
-					<width>1920</width>
-					<height>88</height>
-					<texture colordiffuse="kscape_strip">white.png</texture>
-				</control>
-				<control type="list" id="9010">
-					<left>120</left>
-					<width>1680</width>
-					<height>88</height>
-					<orientation>horizontal</orientation>
-					<ondown>9000</ondown>
-					<onback>9000</onback>
-					<onleft>Control.Move(9000,-1)</onleft>
-					<onleft>SetFocus(9030)</onleft>
-					<onright>Control.Move(9000,1)</onright>
-					<onright>SetFocus(9030)</onright>
-					<scrolltime tween="cubic" easing="out">240</scrolltime>
-					<itemlayout width="340" height="88">
-						<control type="label">
-							<left>16</left>
-							<width>308</width>
-							<height>88</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>kscape_sub</font>
-							<textcolor>kscape_text_dim</textcolor>
-							<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
-						</control>
-					</itemlayout>
-					<focusedlayout width="340" height="88">
-						<control type="image">
-							<width>340</width>
-							<height>88</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-							<visible>Control.HasFocus(9010)</visible>
-							<animation effect="fade" start="0" end="100" time="140">Visible</animation>
-						</control>
-						<control type="label">
-							<left>16</left>
-							<width>308</width>
-							<height>88</height>
-							<align>center</align>
-							<aligny>center</aligny>
-							<font>kscape_sub</font>
-							<textcolor>white</textcolor>
-							<label>[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]</label>
-						</control>
-					</focusedlayout>
-					<content>
-						<!-- System: KScapeP's Videos (sources and files), then SiLVO's settings submenu -->
-						<item>
-							<label>$LOCALIZE[3]</label>
-							<onclick>ActivateWindow(Videos,sources://video/,return)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<description>KScapeP: CoreELEC's settings (service.coreelec.settings)</description>
-							<label>CoreELEC</label>
-							<onclick>RunAddon(service.coreelec.settings)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system) + System.AddonIsEnabled(service.coreelec.settings)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[130]</label>
-							<onclick>ActivateWindow(SystemInfo)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[33060]</label>
-							<onclick>ActivateWindow(shutdownmenu)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[20077]</label>
-							<onclick>ActivateWindow(SkinSettings)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<description>KScapeP: Kodi's Interface settings (Skin > Fonts, language, regional)</description>
-							<label>$LOCALIZE[14206]</label>
-							<onclick>ActivateWindow(InterfaceSettings)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[7]</label>
-							<onclick>ActivateWindow(FileManager)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[13200]</label>
-							<onclick>ActivateWindow(Profiles)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system)</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[31040]</label>
-							<onclick>ActivateWindow(Eventlog)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system) + System.GetBool(eventlog.enabled)</visible>
-						</item>
-						<item>
-							<description>KScape addition: switch to another installed skin</description>
-							<label>$LOCALIZE[31016]</label>
-							<onclick>RunScript(script.kscapep.wall,switchskin)</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),system) + System.AddonIsEnabled(script.kscapep.wall)</visible>
-						</item>
-						<!-- Power: SiLVO's power submenu -->
-						<item>
-							<label>$LOCALIZE[13016]</label>
-							<onclick>Powerdown()</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + System.CanPowerDown</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[13013]</label>
-							<onclick>Reset()</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + System.CanReboot</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[13011]</label>
-							<onclick>Suspend()</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + System.CanSuspend</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[13010]</label>
-							<onclick>Hibernate()</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + System.CanHibernate</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[20126]</label>
-							<onclick>System.LogOff</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + [System.HasLoginScreen | Integer.IsGreater(System.ProfileCount,1)] + System.Loggedon</visible>
-						</item>
-						<item>
-							<label>$LOCALIZE[13009]</label>
-							<description>KScapeP: Skin Settings > Power menu > Quit starts the screensaver: close every dialog, then the screensaver, instead of Quit()</description>
-							<onclick condition="!Skin.HasSetting(QuitTriggersScreensaver)">Quit()</onclick>
-							<onclick condition="Skin.HasSetting(QuitTriggersScreensaver)">Dialog.Close(all,true)</onclick>
-							<onclick condition="Skin.HasSetting(QuitTriggersScreensaver)">ActivateScreensaver</onclick>
-							<visible>String.IsEqual(Container(9000).ListItem.Property(id),power) + [System.ShowExitButton | Skin.HasSetting(QuitTriggersScreensaver)]</visible>
-						</item>
-					</content>
-				</control>
-			</control>
-
 			<!-- ===== View cards above Movies / Music / TV Shows (generated: tools/gen_home_xml.py) ===== -->
 			<include>KScapeHomeCards</include>
 			<control type="group">
 				<description>Which movie the background shows: its logo, title and running time, and its
-				tagline. On the right, above the submenu strip.</description>
+				tagline. On the right, above the bar.</description>
 				<right>80</right>
 				<top>680</top>
 				<width>640</width>
@@ -267,7 +118,6 @@
 				<orientation>horizontal</orientation>
 				<onleft>9000</onleft>
 				<onright>9000</onright>
-				<onup condition="String.IsEqual(Container(9000).ListItem.Property(hassub),true)">9010</onup>
 				<!-- KScapeP: Up enters the view cards (List, Covers, Collections) on their bottom card, nearest the bar; only while Skin Settings > Home Screen > view cards is on -->
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,2,absolute)</onup>
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,2,absolute)</onup>
@@ -327,13 +177,11 @@
 					<item>
 						<label>$LOCALIZE[13000]</label>
 						<property name="id">system</property>
-						<property name="hassub">true</property>
 						<onclick>ActivateWindow(Settings)</onclick>
 					</item>
 					<item>
 						<label>$LOCALIZE[33060]</label>
 						<property name="id">power</property>
-						<property name="hassub">true</property>
 						<onclick>ActivateWindow(shutdownmenu)</onclick>
 					</item>
 				</content>

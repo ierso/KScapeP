@@ -5692,10 +5692,9 @@
 			<height>1</height>
 			<texturefocus/>
 			<texturenofocus/>
-			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(hassub),true)">SetFocus(9010)</onfocus>
 			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,2,absolute)</onfocus>
 			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,2,absolute)</onfocus>
-			<onfocus condition="!String.IsEqual(Container(9000).ListItem.Property(hassub),true) + ![System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards) + [String.IsEqual(Container(9000).ListItem.Property(id),movies) | String.IsEqual(Container(9000).ListItem.Property(id),tv)]]">SetFocus(9000)</onfocus>
+			<onfocus condition="![System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards) + [String.IsEqual(Container(9000).ListItem.Property(id),movies) | String.IsEqual(Container(9000).ListItem.Property(id),tv)]]">SetFocus(9000)</onfocus>
 		</control>
 		</definition>
 	</include>
