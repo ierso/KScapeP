@@ -116,11 +116,12 @@
 				<width>920</width>
 				<height>77</height>
 				<orientation>horizontal</orientation>
+				<!-- Left/Right: the list moves itself; onleft/onright only run at the ends, where pointing at the list wraps. Landing on Movies or TV Shows with the view cards on, the wall service (resources/lib/barfocus.py) moves focus to that category's Covers. -->
 				<onleft>9000</onleft>
 				<onright>9000</onright>
-				<!-- KScapeP: Up enters the view cards (List, Covers, Collections) on their bottom card, nearest the bar; only while Skin Settings > Home Screen > view cards is on -->
-				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,2,absolute)</onup>
-				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,2,absolute)</onup>
+				<!-- KScapeP: Up enters the view cards (List, Covers, Collections) on Covers (the middle card); only while Skin Settings > Home Screen > view cards is on -->
+				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,1,absolute)</onup>
+				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,1,absolute)</onup>
 				<scrolltime tween="cubic" easing="out">240</scrolltime>
 				<itemlayout width="230" height="77">
 					<control type="label">
@@ -139,7 +140,7 @@
 						<width>230</width>
 						<height>77</height>
 						<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						<visible>Control.HasFocus(9000)</visible>
+						<visible>Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)</visible>
 						<animation effect="fade" start="0" end="100" time="140">Visible</animation>
 					</control>
 					<control type="image">
@@ -147,7 +148,7 @@
 						<width>230</width>
 						<height>77</height>
 						<texture colordiffuse="kscape_blue_head">white.png</texture>
-						<visible>!Control.HasFocus(9000)</visible>
+						<visible>![Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)]</visible>
 					</control>
 					<control type="label">
 						<width>230</width>

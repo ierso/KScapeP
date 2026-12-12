@@ -84,15 +84,17 @@ class GeneratedCardsTest(unittest.TestCase):
             if re.search(r'Property\(hasstack\)|Property\(id\),(movies|tv)\)', text) and 'SetFocus(9000)' not in (el.text or ''):
                 self.assertIn(GATE, text, text)
                 gated += 1
-        self.assertEqual(gated, 5)         # the darkening, two columns, two routes to them
+        self.assertEqual(gated, 3)         # the darkening and the two columns
 
-    def test_without_the_setting_the_router_falls_through_to_the_bar(self):
-        router = next(c for c in self.tree.iter('control') if c.get('id') == '9030')
-        to_bar = [o for o in router.iter('onfocus') if (o.text or '').strip() == 'SetFocus(9000)']
-        self.assertEqual(len(to_bar), 1)
-        cond = to_bar[0].get('condition')
-        self.assertTrue(cond.startswith('!String.IsEqual(Container(9000).ListItem.Property(hassub),true)'))
-        self.assertIn(f'![System.AddonIsEnabled(script.kscapep.wall) + {GATE} + [', cond)
+    def test_columns_hand_left_right_straight_to_the_neighbour(self):
+        """No off-screen router: Left/Right move the bar and focus the neighbour's Covers (or the bar)."""
+        self.assertNotIn('9030', self.shipped)
+        want = {('9021', 'onleft'): 'SetFocus(9000)', ('9021', 'onright'): 'SetFocus(9023,1,absolute)',
+                ('9023', 'onleft'): 'SetFocus(9021,1,absolute)', ('9023', 'onright'): 'SetFocus(9000)'}
+        for (lid, tag), target in want.items():
+            lst = next(c for c in self.tree.iter('control') if c.get('id') == lid)
+            self.assertEqual([o.text for o in lst.findall(tag)],
+                             [f'Control.Move(9000,{-1 if tag == "onleft" else 1})', target], (lid, tag))
 
 
 class HomeAndSettingsTest(unittest.TestCase):
@@ -100,10 +102,10 @@ class HomeAndSettingsTest(unittest.TestCase):
         bar = next(c for c in ET.fromstring(read(SKIN, '1080i', 'Home.xml')).iter('control') if c.get('id') == '9000')
         ups = {o.text.strip(): o.get('condition', '') for o in bar.findall('onup')}
         for kind, lid in CARD_LISTS.items():
-            cond = ups[f'SetFocus({lid},2,absolute)']                  # the bottom card, nearest the bar
+            cond = ups[f'SetFocus({lid},1,absolute)']                  # Covers, the middle card
             self.assertIn(GATE, cond)
             self.assertIn(f'Property(id),{kind})', cond)
-        self.assertNotIn(GATE, ups['9010'])                            # System and Power keep their submenus
+        self.assertEqual(len(ups), 2)                                  # only Movies and TV Shows go up
 
     def test_only_movies_and_tv_shows_have_cards(self):
         bar = next(c for c in ET.fromstring(read(SKIN, '1080i', 'Home.xml')).iter('control') if c.get('id') == '9000')

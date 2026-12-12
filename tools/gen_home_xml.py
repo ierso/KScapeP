@@ -15,9 +15,7 @@ library:
   Now Playing (music) the playing album, title and progress
 
 Left/Right on a card switch to the next Home category with its cards (or submenu) still open:
-the bar moves (Control.Move) and focus goes through an off-screen router button (9030) whose
-onfocus picks the new category's cards or submenu. A column is always entered on its bottom card,
-the one nearest the bar (Home.xml's Up does the same).
+the bar moves (Control.Move) and focus goes straight to the new category's cards (or stays on the bar). A column is always entered on Covers (Home.xml's Up does the same).
 
 Kodi clips a container's items to the container, so covers could only bleed off the right and
 bottom edges of a panel container. Instead each cover is its own image control whose artwork
@@ -89,8 +87,9 @@ KINDS = [
 IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and 905x (covers);
 # 906x: the library's most recently added titles, for the Collections card
 LIST_IDS = {'movies': 9021, 'music': 9022, 'tv': 9023}
-FOCUS_ROW = {'movies': 2, 'music': 3, 'tv': 2}  # the bottom card, nearest the bar
+FOCUS_ROW = {'movies': 1, 'music': 3, 'tv': 1}  # the card a column opens on: Covers (Now Playing for music)
 CARD_KINDS = ('movies', 'tv')
+BAR = ('movies', 'tv', 'system', 'power')       # Home's bar, left to right (Home.xml)
 
 
 def n(v):
@@ -414,10 +413,40 @@ def card_list(k, top, count):
     # round the selected card then lies wholly inside the list and is drawn on every side.
     o = AMBER_OUT
     thin = bars(o, o, CARD_W, CARD_H, HAIRLINE, 'kscape_blue_focus', ind='\t\t\t\t\t')
-    thin_unfocused = bars(o, o, CARD_W, CARD_H, HAIRLINE, 'kscape_blue_focus', ind='\t\t\t\t\t\t')
-    amber = bars(0, 0, CARD_W + 2 * o, CARD_H + 2 * o, AMBER_T, 'kscape_amber', ind='\t\t\t\t\t\t')
+    amber = bars(0, 0, CARD_W + 2 * o, CARD_H + 2 * o, AMBER_T, 'kscape_amber', ind='\t\t\t\t')
     lab = lambda color, ind: label(o + 352, o, 540, CARD_H, '[UPPERCASE]$INFO[ListItem.Label][/UPPERCASE]', 'kscape_card_title', color,
                                    extra=f'{ind}\t<aligny>center</aligny>\n', ind=ind)
+    # One amber frame outside the list, which glides from card to card: it sits on the first card
+    # and every card below adds a conditional slide of one pitch that plays forward when the
+    # selection reaches it and back when it leaves (a list item cannot move into the next one).
+    # While the bar (not the list) has focus on this category the frame rests on Covers, so
+    # focusing Movies or TV Shows already shows it there; the list is entered on Covers too.
+    on_bar = f'!Control.HasFocus({lid})'
+    slides = ''
+    for j in range(1, count):
+        cond = f'Integer.IsGreater(Container({lid}).CurrentItem,{j})'
+        if j == 1:
+            cond = f'{on_bar} | {cond}'
+        else:
+            cond = f'Control.HasFocus({lid}) + {cond}'
+        slides += f'''
+				<animation effect="slide" end="0,{CARD_PITCH}" time="220" tween="cubic" easing="inout" condition="{cond}">Conditional</animation>'''
+    frame = f'''			<control type="group">
+				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
+				<left>{k["x"] - o}</left>
+				<top>{top - o}</top>
+				<visible>Control.HasFocus({lid}) | Control.HasFocus(9000)</visible>
+				<animation effect="zoom" start="96" end="100" center="{160 + o},{96 + o}" time="200" tween="back" easing="out">Visible</animation>{slides}
+{amber}			</control>
+'''
+    # Left/Right move the bar and hand focus straight to the neighbour's cards (or the bar):
+    # no off-screen hop, which dropped keypresses.
+    i = BAR.index(k['name'])
+    sides = ''
+    for tag, step in (('onleft', -1), ('onright', 1)):
+        nb = BAR[(i + step) % len(BAR)]
+        target = f'SetFocus({LIST_IDS[nb]},{FOCUS_ROW[nb]},absolute)' if nb in CARD_KINDS else 'SetFocus(9000)'
+        sides += f'\t\t\t\t<{tag}>Control.Move(9000,{step})</{tag}>\n\t\t\t\t<{tag}>{target}</{tag}>\n'
     return f'''			<control type="list" id="{lid}">
 				<left>{k["x"] - o}</left>
 				<top>{top - o}</top>
@@ -425,29 +454,17 @@ def card_list(k, top, count):
 				<height>{count * CARD_PITCH + 2 * o}</height>
 				<orientation>vertical</orientation>
 				<onup>9029</onup>
-				<ondown>9000</ondown>
-				<onleft>Control.Move(9000,-1)</onleft>
-				<onleft>SetFocus(9030)</onleft>
-				<onright>Control.Move(9000,1)</onright>
-				<onright>SetFocus(9030)</onright>
-				<onback>9000</onback>
+				<ondown>9029</ondown>
+{sides}				<onback>9000</onback>
 				<scrolltime>0</scrolltime>
 				<itemlayout width="{900 + o}" height="{CARD_PITCH}">
 {thin}{lab('kscape_text', chr(9) * 5)}				</itemlayout>
 				<focusedlayout width="{900 + o}" height="{CARD_PITCH}">
-					<control type="group">
-						<visible>!Control.HasFocus({lid})</visible>
-{thin_unfocused}					</control>
-					<control type="group">
-						<description>The cover wall's amber frame round the selected card</description>
-						<visible>Control.HasFocus({lid})</visible>
-						<animation effect="zoom" start="96" end="100" center="{160 + o},{96 + o}" time="200" tween="back" easing="out">Visible</animation>
-{amber}					</control>
-{lab('white', chr(9) * 5)}				</focusedlayout>
+{thin}{lab('white', chr(9) * 5)}				</focusedlayout>
 				<content>{content}
 				</content>
 			</control>
-'''
+{frame}'''
 
 
 def stack(k):
@@ -592,7 +609,6 @@ def build():
     stacks = ''.join(stack(k) for k in kinds)
     addon = ADDON_ON
     dim = edge = ''
-    to_cards = ''
     if kinds:
         dim = f'''		<control type="image">
 			<description>Darken the artwork while cards show, so the miniatures read</description>
@@ -616,34 +632,15 @@ def build():
 			<visible>false</visible>
 		</control>
 '''
-        for k in kinds:
-            name = k['name']
-            to_cards += (f'''			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(id),{name}) + {addon}">'''
-                         f'''SetFocus({LIST_IDS[name]},{FOCUS_ROW[name]},absolute)</onfocus>\n''')
-    has_cards = ' | '.join(f'String.IsEqual(Container(9000).ListItem.Property(id),{k["name"]})' for k in kinds)
-    to_bar = f' condition="![{addon} + [{has_cards}]]"' if kinds else ''
     xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/gen_home_xml.py from the views' geometry. Do not edit by hand. -->
 <includes>
 	<!-- The view cards above the tabs named in CARD_KINDS (Movies and TV Shows, shown when Skin.HasSetting(HomeViewCards)): List, Covers,
 	     Collections (and Now Playing for music), each the real view at 1/6 scale. Up from the tab
-	     enters the cards; Down from the bottom card or Back returns to the bar. -->
+	     enters the cards on Covers; Back returns to the bar (Down stops at the bottom card). -->
 	<include name="KScapeHomeCards">
 		<definition>
-{dim}{stacks}{edge}		<control type="button" id="9030">
-			<pulseonselect>false</pulseonselect>
-			<description>Category router: Left/Right on a submenu (or a card) move the bar, then focus
-			lands here and goes on to the new category's submenu (or cards, or the bar). Off screen
-			but visible, so it can take focus.</description>
-			<left>-200</left>
-			<top>-200</top>
-			<width>1</width>
-			<height>1</height>
-			<texturefocus/>
-			<texturenofocus/>
-{to_cards}			<onfocus{to_bar}>SetFocus(9000)</onfocus>
-		</control>
-		</definition>
+{dim}{stacks}{edge}		</definition>
 	</include>
 
 {NOW_PLAYING}</includes>

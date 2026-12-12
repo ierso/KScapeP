@@ -3,7 +3,7 @@
 <includes>
 	<!-- The view cards above the tabs named in CARD_KINDS (Movies and TV Shows, shown when Skin.HasSetting(HomeViewCards)): List, Covers,
 	     Collections (and Now Playing for music), each the real view at 1/6 scale. Up from the tab
-	     enters the cards; Down from the bottom card or Back returns to the bar. -->
+	     enters the cards on Covers; Back returns to the bar (Down stops at the bottom card). -->
 	<include name="KScapeHomeCards">
 		<definition>
 		<control type="image">
@@ -2591,11 +2591,11 @@
 				<height>676</height>
 				<orientation>vertical</orientation>
 				<onup>9029</onup>
-				<ondown>9000</ondown>
+				<ondown>9029</ondown>
 				<onleft>Control.Move(9000,-1)</onleft>
-				<onleft>SetFocus(9030)</onleft>
+				<onleft>SetFocus(9000)</onleft>
 				<onright>Control.Move(9000,1)</onright>
-				<onright>SetFocus(9030)</onright>
+				<onright>SetFocus(9023,1,absolute)</onright>
 				<onback>9000</onback>
 				<scrolltime>0</scrolltime>
 				<itemlayout width="914" height="216">
@@ -2639,69 +2639,33 @@
 					</control>
 				</itemlayout>
 				<focusedlayout width="914" height="216">
-					<control type="group">
-						<visible>!Control.HasFocus(9021)</visible>
-						<control type="image">
-							<left>14</left>
-							<top>14</top>
-							<width>320</width>
-							<height>3</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>14</left>
-							<top>203</top>
-							<width>320</width>
-							<height>3</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>14</left>
-							<top>17</top>
-							<width>3</width>
-							<height>186</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>331</left>
-							<top>17</top>
-							<width>3</width>
-							<height>186</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>14</top>
+						<width>320</width>
+						<height>3</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
 					</control>
-					<control type="group">
-						<description>The cover wall's amber frame round the selected card</description>
-						<visible>Control.HasFocus(9021)</visible>
-						<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>348</width>
-							<height>16</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>204</top>
-							<width>348</width>
-							<height>16</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>16</top>
-							<width>16</width>
-							<height>188</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>332</left>
-							<top>16</top>
-							<width>16</width>
-							<height>188</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>203</top>
+						<width>320</width>
+						<height>3</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>17</top>
+						<width>3</width>
+						<height>186</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
+					</control>
+					<control type="image">
+						<left>331</left>
+						<top>17</top>
+						<width>3</width>
+						<height>186</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
 					</control>
 					<control type="label">
 						<left>366</left>
@@ -2728,6 +2692,43 @@
 						<onclick>RunScript(script.kscapep.wall,movies,collections)</onclick>
 					</item>
 				</content>
+			</control>
+			<control type="group">
+				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
+				<left>441</left>
+				<top>351</top>
+				<visible>Control.HasFocus(9021) | Control.HasFocus(9000)</visible>
+				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
+				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="!Control.HasFocus(9021) | Integer.IsGreater(Container(9021).CurrentItem,1)">Conditional</animation>
+				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="Control.HasFocus(9021) + Integer.IsGreater(Container(9021).CurrentItem,2)">Conditional</animation>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>348</width>
+					<height>16</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>204</top>
+					<width>348</width>
+					<height>16</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>16</top>
+					<width>16</width>
+					<height>188</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>332</left>
+					<top>16</top>
+					<width>16</width>
+					<height>188</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
 			</control>
 		</control>
 		<control type="group">
@@ -5531,11 +5532,11 @@
 				<height>676</height>
 				<orientation>vertical</orientation>
 				<onup>9029</onup>
-				<ondown>9000</ondown>
+				<ondown>9029</ondown>
 				<onleft>Control.Move(9000,-1)</onleft>
-				<onleft>SetFocus(9030)</onleft>
+				<onleft>SetFocus(9021,1,absolute)</onleft>
 				<onright>Control.Move(9000,1)</onright>
-				<onright>SetFocus(9030)</onright>
+				<onright>SetFocus(9000)</onright>
 				<onback>9000</onback>
 				<scrolltime>0</scrolltime>
 				<itemlayout width="914" height="216">
@@ -5579,69 +5580,33 @@
 					</control>
 				</itemlayout>
 				<focusedlayout width="914" height="216">
-					<control type="group">
-						<visible>!Control.HasFocus(9023)</visible>
-						<control type="image">
-							<left>14</left>
-							<top>14</top>
-							<width>320</width>
-							<height>3</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>14</left>
-							<top>203</top>
-							<width>320</width>
-							<height>3</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>14</left>
-							<top>17</top>
-							<width>3</width>
-							<height>186</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
-						<control type="image">
-							<left>331</left>
-							<top>17</top>
-							<width>3</width>
-							<height>186</height>
-							<texture colordiffuse="kscape_blue_focus">white.png</texture>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>14</top>
+						<width>320</width>
+						<height>3</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
 					</control>
-					<control type="group">
-						<description>The cover wall's amber frame round the selected card</description>
-						<visible>Control.HasFocus(9023)</visible>
-						<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
-						<control type="image">
-							<left>0</left>
-							<top>0</top>
-							<width>348</width>
-							<height>16</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>204</top>
-							<width>348</width>
-							<height>16</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>0</left>
-							<top>16</top>
-							<width>16</width>
-							<height>188</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
-						<control type="image">
-							<left>332</left>
-							<top>16</top>
-							<width>16</width>
-							<height>188</height>
-							<texture colordiffuse="kscape_amber">white.png</texture>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>203</top>
+						<width>320</width>
+						<height>3</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>17</top>
+						<width>3</width>
+						<height>186</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
+					</control>
+					<control type="image">
+						<left>331</left>
+						<top>17</top>
+						<width>3</width>
+						<height>186</height>
+						<texture colordiffuse="kscape_blue_focus">white.png</texture>
 					</control>
 					<control type="label">
 						<left>366</left>
@@ -5669,6 +5634,43 @@
 					</item>
 				</content>
 			</control>
+			<control type="group">
+				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
+				<left>671</left>
+				<top>351</top>
+				<visible>Control.HasFocus(9023) | Control.HasFocus(9000)</visible>
+				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
+				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="!Control.HasFocus(9023) | Integer.IsGreater(Container(9023).CurrentItem,1)">Conditional</animation>
+				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="Control.HasFocus(9023) + Integer.IsGreater(Container(9023).CurrentItem,2)">Conditional</animation>
+				<control type="image">
+					<left>0</left>
+					<top>0</top>
+					<width>348</width>
+					<height>16</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>204</top>
+					<width>348</width>
+					<height>16</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>0</left>
+					<top>16</top>
+					<width>16</width>
+					<height>188</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+				<control type="image">
+					<left>332</left>
+					<top>16</top>
+					<width>16</width>
+					<height>188</height>
+					<texture colordiffuse="kscape_amber">white.png</texture>
+				</control>
+			</control>
 		</control>
 		<control type="button" id="9029">
 			<pulseonselect>false</pulseonselect>
@@ -5680,21 +5682,6 @@
 			<texturefocus/>
 			<texturenofocus/>
 			<visible>false</visible>
-		</control>
-		<control type="button" id="9030">
-			<pulseonselect>false</pulseonselect>
-			<description>Category router: Left/Right on a submenu (or a card) move the bar, then focus
-			lands here and goes on to the new category's submenu (or cards, or the bar). Off screen
-			but visible, so it can take focus.</description>
-			<left>-200</left>
-			<top>-200</top>
-			<width>1</width>
-			<height>1</height>
-			<texturefocus/>
-			<texturenofocus/>
-			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,2,absolute)</onfocus>
-			<onfocus condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,2,absolute)</onfocus>
-			<onfocus condition="![System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards) + [String.IsEqual(Container(9000).ListItem.Property(id),movies) | String.IsEqual(Container(9000).ListItem.Property(id),tv)]]">SetFocus(9000)</onfocus>
 		</control>
 		</definition>
 	</include>
