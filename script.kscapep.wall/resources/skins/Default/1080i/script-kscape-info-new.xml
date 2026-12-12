@@ -53,7 +53,8 @@
 				<description>Panel: flush to the bottom edge (bottom 0, no border or shadow), slides up as in the reference</description>
 				<left>96</left>
 				<top>96</top>
-				<animation effect="fade" start="0" end="100" time="260" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowOpen</animation>
+				<visible>String.IsEqual(Window.Property(masked),1)</visible>
+				<animation effect="fade" start="0" end="100" time="260" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="200" condition="!String.IsEqual(Window(Home).Property(kscape.reduced),1)">WindowClose</animation>
 				<control type="image">
 					<description>Solid panel, no gradient and no transparency</description>
@@ -979,6 +980,30 @@
 				</control>
 			</control>
 	
+		</control>
+		<control type="image" id="1971">
+			<description>Mask above the band: black outside what KScape draws in, so the panel's slide cannot show there (details.py)</description>
+			<width>1</width>
+			<height>1</height>
+			<texture colordiffuse="FF000000">kscape-white.png</texture>
+		</control>
+		<control type="image" id="1972">
+			<description>Mask below the band: black outside what KScape draws in, so the panel's slide cannot show there (details.py)</description>
+			<width>1</width>
+			<height>1</height>
+			<texture colordiffuse="FF000000">kscape-white.png</texture>
+		</control>
+		<control type="image" id="1973">
+			<description>Mask left of the band: black outside what KScape draws in, so the panel's slide cannot show there (details.py)</description>
+			<width>1</width>
+			<height>1</height>
+			<texture colordiffuse="FF000000">kscape-white.png</texture>
+		</control>
+		<control type="image" id="1974">
+			<description>Mask right of the band: black outside what KScape draws in, so the panel's slide cannot show there (details.py)</description>
+			<width>1</width>
+			<height>1</height>
+			<texture colordiffuse="FF000000">kscape-white.png</texture>
 		</control>
 	</controls>
 </window>

@@ -121,7 +121,8 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         self.store = collectionui.store(type('Kind', (), {'name': 'movies'}))
         # On a screen of another shape, Kodi stretches boxes but not text or artwork: boxes that
         # must keep a shape (the poster, badges) have their widths divided by the stretch.
-        self.sx = displayui.current().sx
+        self.stage = displayui.current()
+        self.sx = self.stage.sx
         m = self.movie
         # Kodi's versions with their resume points as they are now, in the order Play tries them.
         self.versions = fresh_resume(m.versions, m.title) if m.versions else ()
@@ -137,6 +138,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
         self.setProperty('badge', m.badge)
         art = d.get('art') or {}                     # KScapeP: the new fiche's clear logo,
         self.setProperty('clearlogo', art.get('clearlogo') or '')   # inert in the classic one
+        displayui.place_masks(self, self.stage)
         self._layout()
         self._fill_menu()
         self._ask_provider()

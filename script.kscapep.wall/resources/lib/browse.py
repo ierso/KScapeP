@@ -14,7 +14,7 @@ import xbmcaddon
 import xbmcgui
 
 from . import actions as A
-from . import info, menu, modal, people, perf
+from . import displayui, info, menu, modal, people, perf
 from . import library as lib
 from . import s as S
 
@@ -76,6 +76,7 @@ class BrowseDialog(xbmcgui.WindowXMLDialog):
 
     def onInit(self):
         perf.init(self)
+        displayui.place_masks(self)
         self.menu = self.getControl(MENU)
         self.entries = self.getControl(ENTRIES)
         self._mark_favourite()

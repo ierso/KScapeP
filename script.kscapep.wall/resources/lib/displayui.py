@@ -16,6 +16,7 @@ import xbmcaddon
 import xbmcgui
 
 from . import display as D
+from . import geometry as G
 
 ADDON = xbmcaddon.Addon('script.kscapep.wall')
 HOME = xbmcgui.Window(10000)
@@ -66,6 +67,25 @@ def current(cover_pitch=303, values=None):
     v = values or settings()
     w, h = screen()
     return D.stage(w, h, v['aspect'], v['rows'], v['voffset'], v['hoffset'], v['safe'], cover_pitch)
+
+
+def place_masks(window, stage=None):
+    """Black outside the area KScape draws in (a CinemaScope band, the safe area), over a dialog's
+    panel (controls 1971-1974), so its slide up from below never shows past the amber frame; then
+    set the window property `masked`, which the panel waits for before it shows and slides in.
+    The same masks as the cover wall's (window.py _place_view)."""
+    vx, vy, vw, vh = (stage or current()).view
+    masks = ((0, 0, G.SCREEN_W, vy), (0, vy + vh, G.SCREEN_W, G.SCREEN_H - vy - vh),
+             (0, vy, vx, vh), (vx + vw, vy, G.SCREEN_W - vx - vw, vh))
+    for cid, (x, y, w, h) in zip((1971, 1972, 1973, 1974), masks):
+        m = window.getControl(cid)
+        on = w > 0 and h > 0
+        if on:
+            m.setPosition(x, y)
+            m.setWidth(w)
+            m.setHeight(h)
+        m.setVisible(on)
+    window.setProperty('masked', '1')
 
 
 def publish(values=None):

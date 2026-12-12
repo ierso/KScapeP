@@ -37,10 +37,10 @@ def transform(xml):
      the cinema fiche of New wall test. Do not edit by hand; edit the classic file or the transform.
      Movie info screen (resources/lib/details.py).''')
     # It opens and closes as a plain fade (no slide from the bottom, nothing growing).
-    out = _swap(out, f'''				<animation effect="slide" start="0,1032" end="0,0" time="420" tween="cubic" easing="out" condition="{REDUCED}">WindowOpen</animation>
-				<animation effect="fade" start="0" end="100" time="160" condition="{REDUCED}">WindowOpen</animation>
+    out = _swap(out, f'''				<animation effect="slide" start="0,1032" end="0,0" time="420" tween="cubic" easing="out" condition="{REDUCED}">Visible</animation>
+				<animation effect="fade" start="0" end="100" time="160" condition="{REDUCED}">Visible</animation>
 				<animation effect="slide" start="0,0" end="0,1032" time="300" tween="cubic" easing="in" condition="{REDUCED}">WindowClose</animation>''',
-                f'''				<animation effect="fade" start="0" end="100" time="260" condition="{REDUCED}">WindowOpen</animation>
+                f'''				<animation effect="fade" start="0" end="100" time="260" condition="{REDUCED}">Visible</animation>
 				<animation effect="fade" start="100" end="0" time="200" condition="{REDUCED}">WindowClose</animation>''')
     # Flat: drop the classic fiche's sidebar shadow, scroll fade and focus gradient.
     out = _swap(out, '''				<control type="image">
