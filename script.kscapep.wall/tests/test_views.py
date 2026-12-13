@@ -153,3 +153,29 @@ class MouseRows(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WideListTest(unittest.TestCase):
+    """The list view in a CinemaScope band (display.list_extra, listmodel wide scrolling)."""
+
+    def test_extra_width_fills_the_band(self):
+        from resources.lib import display as D
+        self.assertEqual(D.list_extra(D.stage(1920, 1080, '16:9')), 0)
+        self.assertEqual(D.list_extra(D.stage(1920, 1080, 'auto')), 0)
+        for aspect in ('2.35', '2.40'):
+            st = D.stage(1920, 1080, aspect)
+            e = D.list_extra(st)
+            self.assertGreater(e, 0)
+            self.assertAlmostEqual((1920 + 2 * e) * st.zoom / 100.0, st.view[2], delta=8)
+
+    def test_wide_scroll_stops_are_all_in_the_xml(self):
+        for spec in L.SPECS.values():
+            xml = set(L.xml_scroll_stops(spec))
+            for e in range(0, L.WIDE_EXTRA_MAX + 1):
+                for c in spec.all_columns:
+                    self.assertIn(L.scroll_for(c.key, spec, e), xml)
+
+    def test_wide_list_shows_more_columns(self):
+        self.assertEqual(L.scroll_for('title', extra=0), 0)
+        self.assertLess(L.scroll_for('quality', extra=300), L.scroll_for('quality'))
+        self.assertEqual(L.visible_w(0), L.SCROLL_W)

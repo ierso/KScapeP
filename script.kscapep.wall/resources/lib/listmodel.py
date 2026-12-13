@@ -16,6 +16,13 @@ from . import regional as R
 Column = namedtuple('Column', 'key label width')
 
 SCROLL_W = 1060                    # visible width right of the title column
+# CinemaScope band: the list is laid out wider (display.list_extra px more on each side), its band
+# reaches the screen's left edge and the poster sits 80% of its width in from it - WIDE_SHIFT px
+# further right than on 16:9 - so the columns lose that much room.
+POSTER_W = 138
+WIDE_SHIFT = int(round(0.8 * POSTER_W)) - 62
+WIDE_STEP = 20                     # wide scroll stops are multiples of this (the XML lists each)
+WIDE_EXTRA_MAX = 400               # display.LIST_EXTRA_MAX
 AMBER = 'kscape_amber'
 FULL_LINES = 4                     # values shown in the focused row's band
 
@@ -91,17 +98,35 @@ def mouse_rows(screen_h=1080):
     return out
 
 
-def scroll_for(key, spec=None):
-    """Horizontal scroll that puts the focused column first, without running past the end."""
+def visible_w(extra=0):
+    """Visible width of the scrolling columns when the list is `extra` px wider on each side."""
+    return SCROLL_W + 2 * extra - (WIDE_SHIFT if extra else 0)
+
+
+def scroll_for(key, spec=None, extra=0):
+    """Horizontal scroll that puts the focused column first, without running past the end. In a
+    CinemaScope band (extra > 0) the end stop is rounded up to WIDE_STEP, as the XML lists those."""
     spec = spec or MOVIES
     offsets = column_offsets(spec)
     total = sum(c.width for c in spec.columns)
-    return max(0, min(offsets.get(key, 0), total - SCROLL_W))
+    end = max(0, total - visible_w(extra))
+    if extra:
+        end = -(-end // WIDE_STEP) * WIDE_STEP
+    return max(0, min(offsets.get(key, 0), end))
 
 
 def scroll_stops(spec=None):
     spec = spec or MOVIES
     return sorted({scroll_for(c.key, spec) for c in spec.all_columns})
+
+
+def xml_scroll_stops(spec=None):
+    """Every scroll the XML needs an animation for: those of a 16:9 screen, plus the column
+    offsets and end stops of every list width up to WIDE_EXTRA_MAX (a CinemaScope band)."""
+    spec = spec or MOVIES
+    stops = set(scroll_stops(spec))
+    stops |= {scroll_for(c.key, spec, e) for c in spec.all_columns for e in range(WIDE_EXTRA_MAX + 1)}
+    return sorted(stops)
 
 
 def rating_short(mpaa):

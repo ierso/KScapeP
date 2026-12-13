@@ -23,8 +23,10 @@ import xbmc
 import xbmcaddon
 import xbmcgui
 
+from . import display as D
+from . import displayui
 from . import listmodel as L
-from . import collectionui, menu, modal, perf
+from . import collectionui, menu, modal, npchip, perf
 from . import exploreui as X
 from . import scenes as S
 from .search import search
@@ -32,6 +34,7 @@ from .search import search
 ADDON = xbmcaddon.Addon('script.kscapep.wall')
 HOME = xbmcgui.Window(10000)
 LIST = 9000
+STAGE, NO_MATCH, COUNTER, CHIP, RIGHT_MASK = 9100, 9101, 9102, 9103, 9104   # gen_list_xml.py ids
 SETTLE_S = 0.45                  # rest before the band shows the poster and full values
 
 STEPS = {xbmcgui.ACTION_MOVE_UP: -1, xbmcgui.ACTION_MOVE_DOWN: 1}
@@ -79,6 +82,7 @@ class ListWindow(xbmcgui.WindowXML):
         self.lock = threading.RLock()
         self.closing = False
         self.list = self.getControl(LIST)
+        self._place_stage()
         self.keys = self.spec.keys()
         self.col = 'title'
         self.sort = 'title'
@@ -104,9 +108,24 @@ class ListWindow(xbmcgui.WindowXML):
             self.prebuilder = threading.Thread(target=self._prebuild, args=(first_multi,), daemon=True)
             self.prebuilder.start()
 
+    def _place_stage(self):
+        """In a CinemaScope band lay the list out wider than 16:9, over the band's whole width
+        (display.list_extra): the stage group moves `extra` px left, so its origin is the band's
+        left edge, and what is anchored to the right edge goes `2 * extra` right of where the
+        16:9 layout has it. The XML (gen_list_xml.py) widens the rest."""
+        self.extra = D.list_extra(displayui.current())
+        e2 = 2 * self.extra
+        self.getControl(STAGE).setPosition(-self.extra, 0)
+        self.getControl(NO_MATCH).setPosition(260 + e2 // 2, 460)
+        self.getControl(COUNTER).setPosition(1920 - npchip.COUNT_RIGHT - npchip.COUNT_W + e2,
+                                             1080 - npchip.COUNT_BOTTOM - npchip.COUNT_H)
+        self.getControl(CHIP).setPosition(npchip.X + e2, npchip.Y)
+        self.getControl(RIGHT_MASK).setPosition(1920 + e2, -1000)
+        _set('wide', '1' if self.extra else '')
+
     def _apply_props(self):
         _set('col', getattr(self, 'col', 'title'))
-        _set('off', L.scroll_for(getattr(self, 'col', 'title'), self.spec))
+        _set('off', L.scroll_for(getattr(self, 'col', 'title'), self.spec, getattr(self, 'extra', 0)))
         _set('settled', '1' if getattr(self, 'settled', False) else '')
         if self.query is None and self.explore is not None and self.explore.active:
             _set('heading', self.explore.caption(len(self.movies)))
@@ -217,7 +236,7 @@ class ListWindow(xbmcgui.WindowXML):
                 i = max(0, min(len(self.keys) - 1, self.keys.index(self.col) + step))
                 self.col = self.keys[i]
                 _set('col', self.col)
-                _set('off', L.scroll_for(self.col, self.spec))
+                _set('off', L.scroll_for(self.col, self.spec, self.extra))
             elif aid in BACK:
                 origin = self.explore.back() if self.query is None and self.explore else False
                 if origin is False:

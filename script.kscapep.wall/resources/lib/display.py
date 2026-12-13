@@ -67,6 +67,19 @@ def stage(screen_w, screen_h, aspect='auto', rows='auto', voffset=0, hoffset=0, 
                  scale=wall_scale(vh, rows if banded else 'auto', cover_pitch))
 
 
+LIST_EXTRA_MAX = 400                       # px of extra width per side the list view lays out for
+
+
+def list_extra(st):
+    """px the list view extends beyond the 16:9 layout on each side: in a CinemaScope band the
+    skin's scale (st.zoom, which keeps the rows' height) would shrink it into a 16:9 box, so its
+    layout is made that much wider instead and fills the band's whole width. Zero outside a band."""
+    if not st.banded:
+        return 0
+    wide = st.view[2] / (st.zoom / 100.0)           # layout width that lands on the band's width
+    return max(0, min(LIST_EXTRA_MAX, int(round((wide - W) / 2.0))))
+
+
 def wall_scale(view_h, rows='auto', pitch=303):
     """Cover size for the wall's height: as designed when about 3.6 rows fit; in a CinemaScope
     band, two or three rows (with part of the next ones showing) as asked, or as many as fit

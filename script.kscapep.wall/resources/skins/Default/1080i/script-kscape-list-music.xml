@@ -6,6 +6,8 @@
 		<control type="group">
 			<description>Display &amp; aspect ratio root (Includes_Display.xml)</description>
 			<include>KScapeDisplay</include>
+			<control type="group" id="9100">
+				<description>Everything: moved left by listwindow.py in a CinemaScope band, so the layout's origin is the band's left edge</description>
 			<control type="image">
 				<description>Background: bleeds past the 16:9 skin area on every side, so a wider screen is covered edge to edge</description>
 				<left>-1000</left>
@@ -28,7 +30,7 @@
 			<control type="fixedlist" id="9000">
 				<left>0</left>
 				<top>8</top>
-				<width>1930</width>
+				<width>2720</width>
 				<height>1072</height>
 				<onup>901</onup>
 				<ondown>901</ondown>
@@ -37,18 +39,19 @@
 				<focusposition>5</focusposition>
 				<animation effect="fade" start="100" end="35" time="90" condition="String.IsEqual(Window(Home).Property(kscape.list.jump),1)">Conditional</animation>
 				<scrolltime tween="cubic" easing="out">200</scrolltime>
-				<itemlayout width="1930" height="58">
+				<itemlayout width="2720" height="58">
 					<control type="image">
 						<description>Row under the mouse pointer (listwindow.py sets the item's hover)</description>
 						<left>40</left>
-						<width>1880</width>
+						<width>2680</width>
 						<height>58</height>
 						<texture colordiffuse="1FFFFFFF">kscape-white.png</texture>
 						<visible>String.IsEqual(ListItem.Property(hover),1)</visible>
 					</control>
 					<control type="group">
 						<left>860</left>
-
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-20,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),20)">Conditional</animation>
 						<control type="label">
 							<left>20</left>
 							<width>528</width>
@@ -78,9 +81,18 @@
 						</control>
 					</control>
 					<control type="image">
+						<left>0</left>
 						<width>860</width>
 						<height>58</height>
 						<texture colordiffuse="kscape_bg">kscape-white.png</texture>
+						<visible>!String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<width>908</width>
+						<height>58</height>
+						<texture colordiffuse="kscape_bg">kscape-white.png</texture>
+						<visible>String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
 					<control type="image">
 						<description>The hover highlight again over the title column (its background hides the first)</description>
@@ -88,17 +100,26 @@
 						<width>820</width>
 						<height>58</height>
 						<texture colordiffuse="1FFFFFFF">kscape-white.png</texture>
-						<visible>String.IsEqual(ListItem.Property(hover),1)</visible>
+						<visible>String.IsEqual(ListItem.Property(hover),1) + !String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
-					<control type="label">
-						<left>244</left>
-						<width>586</width>
+					<control type="image">
+						<left>40</left>
+						<width>868</width>
 						<height>58</height>
-						<aligny>center</aligny>
-						<font>kscape_list_row</font>
-						<textcolor>FFFFFFFF</textcolor>
-						<label>$INFO[ListItem.Label]</label>
+						<texture colordiffuse="1FFFFFFF">kscape-white.png</texture>
+						<visible>String.IsEqual(ListItem.Property(hover),1) + String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
+					<control type="group">
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
+						<control type="label">
+							<left>244</left>
+							<width>586</width>
+							<height>58</height>
+							<aligny>center</aligny>
+							<font>kscape_list_row</font>
+							<textcolor>FFFFFFFF</textcolor>
+							<label>$INFO[ListItem.Label]</label>
+						</control>
 					<control type="image">
 						<left>210</left>
 						<top>18</top>
@@ -107,17 +128,25 @@
 						<texture colordiffuse="kscape_amber">kscape-heart.png</texture>
 						<visible>String.IsEqual(ListItem.Property(fav),1)</visible>
 					</control>
+					</control>
 				</itemlayout>
-				<focusedlayout width="1930" height="236">
+				<focusedlayout width="2720" height="236">
 					<control type="image">
 						<left>40</left>
-						<width>1890</width>
+						<width>2680</width>
 						<height>236</height>
 						<texture colordiffuse="kscape_blue">kscape-white.png</texture>
 					</control>
+					<control type="image">
+						<width>40</width>
+						<height>236</height>
+						<texture colordiffuse="kscape_blue">kscape-white.png</texture>
+						<visible>String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
+					</control>
 					<control type="group">
 						<left>860</left>
-
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-20,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),20)">Conditional</animation>
 						<control type="image">
 							<left>0</left>
 							<width>560</width>
@@ -248,23 +277,42 @@
 						</control>
 					</control>
 					<control type="image">
+						<description>Left of the band: background on 16:9; in a CinemaScope band the band reaches the screen's edge</description>
 						<width>40</width>
 						<height>236</height>
 						<texture colordiffuse="kscape_bg">kscape-white.png</texture>
+						<visible>!String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
 					<control type="image">
 						<left>40</left>
 						<width>820</width>
 						<height>236</height>
 						<texture colordiffuse="kscape_blue">kscape-white.png</texture>
+						<visible>!String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<width>908</width>
+						<height>236</height>
+						<texture colordiffuse="kscape_blue">kscape-white.png</texture>
+						<visible>String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
 					<control type="image">
 						<left>40</left>
 						<width>820</width>
 						<height>236</height>
 						<texture colordiffuse="kscape_blue_focus">kscape-white.png</texture>
-						<visible>String.IsEqual(Window(Home).Property(kscape.list.col),title)</visible>
+						<visible>String.IsEqual(Window(Home).Property(kscape.list.col),title) + !String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
 					</control>
+					<control type="image">
+						<left>0</left>
+						<width>908</width>
+						<height>236</height>
+						<texture colordiffuse="kscape_blue_focus">kscape-white.png</texture>
+						<visible>String.IsEqual(Window(Home).Property(kscape.list.col),title) + String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
+					</control>
+					<control type="group">
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
 					<control type="group">
 						<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1)</visible>
 						<animation effect="fade" start="0" end="100" time="220">Visible</animation>
@@ -311,6 +359,7 @@
 						<texture colordiffuse="kscape_amber">kscape-heart.png</texture>
 						<visible>String.IsEqual(ListItem.Property(fav),1)</visible>
 					</control>
+					</control>
 				</focusedlayout>
 			</control>
 			<control type="image">
@@ -321,7 +370,7 @@
 				<height>3080</height>
 				<texture colordiffuse="kscape_bg">kscape-white.png</texture>
 			</control>
-			<control type="image">
+			<control type="image" id="9104">
 				<description>The same right of the skin area: the rows are laid out wider than the screen, so their far columns would show there</description>
 				<left>1920</left>
 				<top>-1000</top>
@@ -334,7 +383,7 @@
 				<description>Mouse target: the row -5 from the band</description>
 				<left>0</left>
 				<top>8</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -348,7 +397,7 @@
 				<description>Mouse target: the row -4 from the band</description>
 				<left>0</left>
 				<top>66</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -362,7 +411,7 @@
 				<description>Mouse target: the row -3 from the band</description>
 				<left>0</left>
 				<top>124</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -376,7 +425,7 @@
 				<description>Mouse target: the row -2 from the band</description>
 				<left>0</left>
 				<top>182</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -390,7 +439,7 @@
 				<description>Mouse target: the row -1 from the band</description>
 				<left>0</left>
 				<top>240</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -404,7 +453,7 @@
 				<description>Mouse target: the row +0 from the band</description>
 				<left>0</left>
 				<top>298</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>236</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -418,7 +467,7 @@
 				<description>Mouse target: the row +1 from the band</description>
 				<left>0</left>
 				<top>534</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -432,7 +481,7 @@
 				<description>Mouse target: the row +2 from the band</description>
 				<left>0</left>
 				<top>592</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -446,7 +495,7 @@
 				<description>Mouse target: the row +3 from the band</description>
 				<left>0</left>
 				<top>650</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -460,7 +509,7 @@
 				<description>Mouse target: the row +4 from the band</description>
 				<left>0</left>
 				<top>708</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -474,7 +523,7 @@
 				<description>Mouse target: the row +5 from the band</description>
 				<left>0</left>
 				<top>766</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -488,7 +537,7 @@
 				<description>Mouse target: the row +6 from the band</description>
 				<left>0</left>
 				<top>824</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -502,7 +551,7 @@
 				<description>Mouse target: the row +7 from the band</description>
 				<left>0</left>
 				<top>882</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -516,7 +565,7 @@
 				<description>Mouse target: the row +8 from the band</description>
 				<left>0</left>
 				<top>940</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -530,7 +579,7 @@
 				<description>Mouse target: the row +9 from the band</description>
 				<left>0</left>
 				<top>998</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>58</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -544,7 +593,7 @@
 				<description>Mouse target: the row +10 from the band</description>
 				<left>0</left>
 				<top>1056</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>24</height>
 				<texturefocus/>
 				<texturenofocus/>
@@ -555,13 +604,13 @@
 			</control>
 			<control type="image">
 				<description>Fade the rows into the background at the top and bottom</description>
-				<width>1920</width>
+				<width>2720</width>
 				<height>150</height>
 				<texture colordiffuse="kscape_bg">kscape-fade.png</texture>
 			</control>
 			<control type="image">
 				<top>890</top>
-				<width>1920</width>
+				<width>2720</width>
 				<height>190</height>
 				<texture colordiffuse="kscape_bg" flipy="true">kscape-fade.png</texture>
 			</control>
@@ -569,7 +618,7 @@
 				<description>Search results: what was searched, and the count</description>
 				<visible>!String.IsEmpty(Window(Home).Property(kscape.list.heading))</visible>
 				<control type="image">
-					<width>1920</width>
+					<width>2720</width>
 					<height>96</height>
 					<texture colordiffuse="kscape_bg">kscape-white.png</texture>
 				</control>
@@ -584,8 +633,8 @@
 					<label>$INFO[Window(Home).Property(kscape.list.heading)]</label>
 				</control>
 			</control>
-			<control type="label">
-				<description>Search results: nothing matched</description>
+			<control type="label" id="9101">
+				<description>Search results: nothing matched (listwindow.py centres it)</description>
 				<left>260</left>
 				<top>460</top>
 				<width>1400</width>
@@ -598,7 +647,7 @@
 				<label>$INFO[Window(Home).Property(kscape.list.empty)]</label>
 				<visible>!String.IsEmpty(Window(Home).Property(kscape.list.empty))</visible>
 			</control>
-			<control type="group">
+			<control type="group" id="9102">
 				<description>Item counter (npchip.count_chip)</description>
 				<left>1292</left>
 				<top>1027</top>
@@ -626,7 +675,7 @@
 					</control>
 				</control>
 			</control>
-			<control type="group">
+			<control type="group" id="9103">
 				<description>Now playing chip (tools/np_chip.py)</description>
 				<left>1272</left>
 				<top>26</top>
@@ -728,6 +777,7 @@
 					<midtexture colordiffuse="kscape_amber">kscape-white.png</midtexture>
 					<info>Player.Progress</info>
 				</control>
+			</control>
 			</control>
 	
 		</control>

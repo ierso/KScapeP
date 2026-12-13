@@ -68,15 +68,22 @@ def is_(name, value):
 
 
 SETTLED = is_('settled', 1)
+WIDE = is_('wide', 1)          # CinemaScope band: the list is laid out wider (listwindow._place_stage)
+SHIFT = L.WIDE_SHIFT           # px the poster, title and columns sit further right there
+WIDE_W = W + 2 * L.WIDE_EXTRA_MAX    # the widest the list is laid out
+SHIFT_ANIM = (f'<animation effect="slide" start="{SHIFT},0" end="{SHIFT},0" time="0" '
+              f'condition="{WIDE}">Conditional</animation>')
+# listwindow.py positions these (right-anchored or centred things move with the layout's width)
+STAGE_ID, NO_MATCH_ID, COUNTER_ID, CHIP_ID, RIGHT_MASK_ID = 9100, 9101, 9102, 9103, 9104
 
 
 def row_w(spec):
-    return max(W, TITLE_W + sum(c.width for c in spec.columns) + 40)
+    return max(WIDE_W, TITLE_W + SHIFT + sum(c.width for c in spec.columns) + 40)
 
 
 def scroll_anims(indent, spec):
     out = []
-    for stop in L.scroll_stops(spec):
+    for stop in L.xml_scroll_stops(spec):
         if stop:
             out.append(f'{indent}<animation effect="slide" start="0,0" end="-{stop},0" time="{SLIDE_MS}" '
                        f'tween="cubic" easing="out" condition="{is_("off", stop)}">Conditional</animation>')
@@ -177,6 +184,32 @@ def heart(top):
 				</control>'''
 
 
+def _image(left, width, height, color, visible):
+    return f"""				<control type="image">
+					<left>{left}</left>
+					<width>{width}</width>
+					<height>{height}</height>
+					<texture colordiffuse="{color}">kscape-white.png</texture>
+					<visible>{visible}</visible>
+				</control>"""
+
+
+def row_cover():
+    """Plain rows: the background over the title column, hiding the columns scrolled left under it."""
+    return '\n'.join((_image(0, TITLE_W, ROW_H, BG, f'!{WIDE}'),
+                      _image(0, TITLE_W + SHIFT, ROW_H, BG, WIDE)))
+
+
+def band_cover():
+    """The band over the title column (and its focused cell). In a CinemaScope band it starts at
+    the screen's left edge and is SHIFT wider."""
+    title = is_('col', 'title')
+    return '\n'.join((_image(BAND_X, TITLE_W - BAND_X, BAND_H, BAND, f'!{WIDE}'),
+                      _image(0, TITLE_W + SHIFT, BAND_H, BAND, WIDE),
+                      _image(BAND_X, TITLE_W - BAND_X, BAND_H, CELL, f'{title} + !{WIDE}'),
+                      _image(0, TITLE_W + SHIFT, BAND_H, CELL, f'{title} + {WIDE}')))
+
+
 def mouse_targets():
     """Invisible buttons over the list's row slots (listmodel.mouse_rows), for the mouse: one takes
     the pointer instead of the fixedlist, which would otherwise scroll toward a pointer resting
@@ -190,7 +223,7 @@ def mouse_targets():
 			<description>Mouse target: the row {off:+d} from the band</description>
 			<left>0</left>
 			<top>{top}</top>
-			<width>{W}</width>
+			<width>{WIDE_W}</width>
 			<height>{h}</height>
 			<texturefocus/>
 			<texturenofocus/>
@@ -211,6 +244,8 @@ def build(spec):
 <window>
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<controls>
+		<control type="group" id="{STAGE_ID}">
+			<description>Everything: moved left by listwindow.py in a CinemaScope band, so the layout's origin is the band's left edge</description>
 		<control type="image">
 			<description>Background: bleeds past the 16:9 skin area on every side, so a wider screen is covered edge to edge</description>
 			<left>-{BLEED}</left>
@@ -246,39 +281,46 @@ def build(spec):
 				<control type="image">
 					<description>Row under the mouse pointer (listwindow.py sets the item's hover)</description>
 					<left>{BAND_X}</left>
-					<width>{W - BAND_X}</width>
+					<width>{WIDE_W - BAND_X}</width>
 					<height>{ROW_H}</height>
 					<texture colordiffuse="{HOVER}">kscape-white.png</texture>
 					<visible>String.IsEqual(ListItem.Property(hover),1)</visible>
 				</control>
 				<control type="group">
 					<left>{TITLE_W}</left>
+					{SHIFT_ANIM}
 {scroll_anims('					', spec)}
 {columns_row(spec)}
 				</control>
-				<control type="image">
-					<width>{TITLE_W}</width>
-					<height>{ROW_H}</height>
-					<texture colordiffuse="{BG}">kscape-white.png</texture>
-				</control>
+{row_cover()}
 				<control type="image">
 					<description>The hover highlight again over the title column (its background hides the first)</description>
 					<left>{BAND_X}</left>
 					<width>{TITLE_W - BAND_X}</width>
 					<height>{ROW_H}</height>
 					<texture colordiffuse="{HOVER}">kscape-white.png</texture>
-					<visible>String.IsEqual(ListItem.Property(hover),1)</visible>
+					<visible>String.IsEqual(ListItem.Property(hover),1) + !{WIDE}</visible>
 				</control>
-				<control type="label">
-					<left>{TEXT_X}</left>
-					<width>{TITLE_W - TEXT_X - 30}</width>
+				<control type="image">
+					<left>{BAND_X}</left>
+					<width>{TITLE_W + SHIFT - BAND_X}</width>
 					<height>{ROW_H}</height>
-					<aligny>center</aligny>
-					<font>kscape_list_row</font>
-					<textcolor>{TITLE_COLOR}</textcolor>
-					<label>$INFO[ListItem.Label]</label>
+					<texture colordiffuse="{HOVER}">kscape-white.png</texture>
+					<visible>String.IsEqual(ListItem.Property(hover),1) + {WIDE}</visible>
 				</control>
+				<control type="group">
+					{SHIFT_ANIM}
+					<control type="label">
+						<left>{TEXT_X}</left>
+						<width>{TITLE_W - TEXT_X - 30}</width>
+						<height>{ROW_H}</height>
+						<aligny>center</aligny>
+						<font>kscape_list_row</font>
+						<textcolor>{TITLE_COLOR}</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+					</control>
 {heart((ROW_H - HEART) // 2)}
+				</control>
 			</itemlayout>
 			<focusedlayout width="{ROW_W}" height="{BAND_H}">
 				<control type="image">
@@ -287,29 +329,28 @@ def build(spec):
 					<height>{BAND_H}</height>
 					<texture colordiffuse="{BAND}">kscape-white.png</texture>
 				</control>
+				<control type="image">
+					<width>{BAND_X}</width>
+					<height>{BAND_H}</height>
+					<texture colordiffuse="{BAND}">kscape-white.png</texture>
+					<visible>{WIDE}</visible>
+				</control>
 				<control type="group">
 					<left>{TITLE_W}</left>
+					{SHIFT_ANIM}
 {scroll_anims('					', spec)}
 {columns_band(spec)}
 				</control>
 				<control type="image">
+					<description>Left of the band: background on 16:9; in a CinemaScope band the band reaches the screen's edge</description>
 					<width>{BAND_X}</width>
 					<height>{BAND_H}</height>
 					<texture colordiffuse="{BG}">kscape-white.png</texture>
+					<visible>!{WIDE}</visible>
 				</control>
-				<control type="image">
-					<left>{BAND_X}</left>
-					<width>{TITLE_W - BAND_X}</width>
-					<height>{BAND_H}</height>
-					<texture colordiffuse="{BAND}">kscape-white.png</texture>
-				</control>
-				<control type="image">
-					<left>{BAND_X}</left>
-					<width>{TITLE_W - BAND_X}</width>
-					<height>{BAND_H}</height>
-					<texture colordiffuse="{CELL}">kscape-white.png</texture>
-					<visible>{is_("col", "title")}</visible>
-				</control>
+{band_cover()}
+				<control type="group">
+					{SHIFT_ANIM}
 				<control type="group">
 					<visible>{SETTLED}</visible>
 					<animation effect="fade" start="0" end="100" time="220">Visible</animation>
@@ -349,6 +390,7 @@ def build(spec):
 					<label>$INFO[ListItem.Label]</label>
 				</control>
 {heart(60)}
+				</control>
 			</focusedlayout>
 		</control>
 		<control type="image">
@@ -359,7 +401,7 @@ def build(spec):
 			<height>{H + 2 * BLEED}</height>
 			<texture colordiffuse="{BG}">kscape-white.png</texture>
 		</control>
-		<control type="image">
+		<control type="image" id="{RIGHT_MASK_ID}">
 			<description>The same right of the skin area: the rows are laid out wider than the screen, so their far columns would show there</description>
 			<left>{W}</left>
 			<top>-{BLEED}</top>
@@ -369,13 +411,13 @@ def build(spec):
 		</control>
 {mouse_targets()}		<control type="image">
 			<description>Fade the rows into the background at the top and bottom</description>
-			<width>{W}</width>
+			<width>{WIDE_W}</width>
 			<height>150</height>
 			<texture colordiffuse="{BG}">kscape-fade.png</texture>
 		</control>
 		<control type="image">
 			<top>{H - 190}</top>
-			<width>{W}</width>
+			<width>{WIDE_W}</width>
 			<height>190</height>
 			<texture colordiffuse="{BG}" flipy="true">kscape-fade.png</texture>
 		</control>
@@ -383,7 +425,7 @@ def build(spec):
 			<description>Search results: what was searched, and the count</description>
 			<visible>!String.IsEmpty({prop('heading')})</visible>
 			<control type="image">
-				<width>{W}</width>
+				<width>{WIDE_W}</width>
 				<height>96</height>
 				<texture colordiffuse="{BG}">kscape-white.png</texture>
 			</control>
@@ -398,8 +440,8 @@ def build(spec):
 				<label>$INFO[{prop('heading')}]</label>
 			</control>
 		</control>
-		<control type="label">
-			<description>Search results: nothing matched</description>
+		<control type="label" id="{NO_MATCH_ID}">
+			<description>Search results: nothing matched (listwindow.py centres it)</description>
 			<left>260</left>
 			<top>460</top>
 			<width>1400</width>
@@ -412,7 +454,8 @@ def build(spec):
 			<label>$INFO[{prop('empty')}]</label>
 			<visible>!String.IsEmpty({prop('empty')})</visible>
 		</control>
-{np_chip.count_chip(f'$INFO[{prop("count")}]')}{np_chip.chip()}	</controls>
+{np_chip.count_chip(f'$INFO[{prop("count")}]', cid=COUNTER_ID)}{np_chip.chip(cid=CHIP_ID)}		</control>
+	</controls>
 </window>
 '''
     return xml
