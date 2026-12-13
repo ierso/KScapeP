@@ -53,7 +53,7 @@ HOVER = '1FFFFFFF'                      # the row under the mouse pointer
 SLIDE_MS = 360
 # Band value lines (kscape_list_value, measured in Kodi 21.3 from screenshots of all four lines:
 # centre of the first line's capitals, and the line pitch), for the ▶ marker beside the value the
-# list is sorted by. The marker is centred in the 20 px gutter left of the values.
+# list is sorted by. The marker sits flush against the column's left edge, as dark as the side shadow's darkest part (MARKER_COLOR).
 LINE0_CY, LINE_PITCH = 72.0, 31.4
 MARKER_W, MARKER_H = 12, 15
 VALUE_X = 20                   # values start this far into their column
@@ -74,7 +74,7 @@ WIDE_W = W + 2 * L.WIDE_EXTRA_MAX    # the widest the list is laid out
 SHIFT_ANIM = (f'<animation effect="slide" start="{SHIFT},0" end="{SHIFT},0" time="0" '
               f'condition="{WIDE}">Conditional</animation>')
 # listwindow.py positions these (right-anchored or centred things move with the layout's width)
-STAGE_ID, NO_MATCH_ID, COUNTER_ID, CHIP_ID, RIGHT_MASK_ID = 9100, 9101, 9102, 9103, 9104
+STAGE_ID, NO_MATCH_ID, COUNTER_ID, CHIP_ID, RIGHT_MASK_ID, VIGNETTE_ID = 9100, 9101, 9102, 9103, 9104, 9105
 
 
 def row_w(spec):
@@ -112,11 +112,11 @@ def markers(key, x):
         top = int(round(LINE0_CY + i * LINE_PITCH - MARKER_H / 2))
         out.append(f'''
 					<control type="image">
-						<left>{x + (VALUE_X - MARKER_W) // 2}</left>
+						<left>{x}</left>
 						<top>{top}</top>
 						<width>{MARKER_W}</width>
 						<height>{MARKER_H}</height>
-						<texture colordiffuse="{L.AMBER}">kscape-marker.png</texture>
+						<texture colordiffuse="{MARKER_COLOR}">kscape-marker.png</texture>
 						<visible>{SETTLED} + String.IsEqual(ListItem.Property({key}_mark),{i})</visible>
 						<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 					</control>''')
@@ -208,6 +208,59 @@ def band_cover():
                       _image(0, TITLE_W + SHIFT, BAND_H, BAND, WIDE),
                       _image(BAND_X, TITLE_W - BAND_X, BAND_H, CELL, f'{title} + !{WIDE}'),
                       _image(0, TITLE_W + SHIFT, BAND_H, CELL, f'{title} + {WIDE}')))
+
+
+SHADOW = '73000000'            # ~45% black fading to clear over SHADOW_W px: the info sidebar's shadow
+SHADOW_W = 20
+# The sort arrow: opaque, as dark as the shadow's darkest part (45% black over the band's blue).
+MARKER_COLOR = 'FF113274'
+
+
+def _shadow(left, width, flip, visible):
+    return f"""					<control type="image">
+						<left>{left}</left>
+						<width>{width}</width>
+						<height>{BAND_H}</height>
+						<texture colordiffuse="{SHADOW}" flipx="{flip}">kscape-hfade.png</texture>
+						<visible>{visible}</visible>
+					</control>"""
+
+
+def scrolled_shadows(spec):
+    """Shadow beside every scrolling column's cell when it is the active one, both sides, spilling
+    onto its neighbours. It scrolls with the columns and is drawn before the title cover, so
+    sliding columns - and their shadows - pass behind the lead column, never in front of it."""
+    offsets = L.column_offsets(spec)
+    out = []
+    for col in spec.columns:
+        x, vis = offsets[col.key], is_('col', col.key)
+        out.append(_shadow(x - SHADOW_W, SHADOW_W, 'true', vis))
+        out.append(_shadow(x + col.width, SHADOW_W, 'false', vis))
+    return f"""				<control type="group">
+					<left>{TITLE_W}</left>
+					{SHIFT_ANIM}
+{scroll_anims('					', spec)}
+{chr(10).join(out)}
+				</control>"""
+
+
+def title_shadow():
+    """The title column's shadow on the first scrolling column: it does not scroll, and is drawn
+    over the columns. Also the active column's left shadow onto the title column when it rests
+    against it (listwindow sets `lead`): '1' fades in at once, '2' once the columns have slid
+    into place."""
+    def lead(mode, delay):
+        return _shadow(-SHADOW_W, SHADOW_W, 'true', is_('lead', mode)).replace(
+            '</control>',
+            f'\t<animation effect="fade" start="0" end="100" delay="{delay}" time="120">Visible</animation>\n'
+            '\t\t\t\t\t</control>')
+    return f"""				<control type="group">
+					<left>{TITLE_W}</left>
+					{SHIFT_ANIM}
+{_shadow(0, SHADOW_W, 'false', is_('col', 'title'))}
+{lead(1, 0)}
+{lead(2, SLIDE_MS - 60)}
+				</control>"""
 
 
 def mouse_targets():
@@ -341,6 +394,7 @@ def build(spec):
 {scroll_anims('					', spec)}
 {columns_band(spec)}
 				</control>
+{scrolled_shadows(spec)}
 				<control type="image">
 					<description>Left of the band: background on 16:9; in a CinemaScope band the band reaches the screen's edge</description>
 					<width>{BAND_X}</width>
@@ -349,6 +403,7 @@ def build(spec):
 					<visible>!{WIDE}</visible>
 				</control>
 {band_cover()}
+{title_shadow()}
 				<control type="group">
 					{SHIFT_ANIM}
 				<control type="group">
@@ -409,7 +464,17 @@ def build(spec):
 			<height>{H + 2 * BLEED}</height>
 			<texture colordiffuse="{BG}">kscape-white.png</texture>
 		</control>
-{mouse_targets()}		<control type="image">
+{mouse_targets()}		<control type="image" id="{VIGNETTE_ID}">
+			<description>Vignette at the right edge while columns remain to scroll to (listwindow.py places it)</description>
+			<left>{W - L.VIGNETTE_W}</left>
+			<width>{L.VIGNETTE_W}</width>
+			<height>{H}</height>
+			<texture colordiffuse="{BG}" flipx="true">kscape-hfade.png</texture>
+			<visible>{is_("more", 1)}</visible>
+			<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+		</control>
+		<control type="image">
 			<description>Fade the rows into the background at the top and bottom</description>
 			<width>{WIDE_W}</width>
 			<height>150</height>

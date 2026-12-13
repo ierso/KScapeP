@@ -23,6 +23,7 @@ POSTER_W = 138
 WIDE_SHIFT = int(round(0.8 * POSTER_W)) - 62
 WIDE_STEP = 20                     # wide scroll stops are multiples of this (the XML lists each)
 WIDE_EXTRA_MAX = 400               # display.LIST_EXTRA_MAX
+VIGNETTE_W = 260                   # fade at the right edge while columns remain to scroll to
 AMBER = 'kscape_amber'
 FULL_LINES = 4                     # values shown in the focused row's band
 
@@ -113,6 +114,18 @@ def scroll_for(key, spec=None, extra=0):
     if extra:
         end = -(-end // WIDE_STEP) * WIDE_STEP
     return max(0, min(offsets.get(key, 0), end))
+
+
+def at_lead(col, off, spec=None):
+    """True when `col`, a scrolling column, rests against the title column (its left shadow then
+    falls on the title column: a fixed shadow, as the sliding ones pass behind the title)."""
+    return col != 'title' and column_offsets(spec or MOVIES).get(col) == off
+
+
+def more_right(off, spec=None, extra=0):
+    """True while columns are still hidden right of the visible ones (the right-edge vignette)."""
+    spec = spec or MOVIES
+    return off < scroll_for(spec.columns[-1].key, spec, extra)
 
 
 def scroll_stops(spec=None):

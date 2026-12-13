@@ -300,38 +300,38 @@
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>4</left>
+							<left>0</left>
 							<top>64</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(genre_mark),0)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>4</left>
+							<left>0</left>
 							<top>96</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(genre_mark),1)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>4</left>
+							<left>0</left>
 							<top>127</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(genre_mark),2)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>4</left>
+							<left>0</left>
 							<top>159</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(genre_mark),3)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
@@ -376,38 +376,38 @@
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>284</left>
+							<left>280</left>
 							<top>64</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(cast_mark),0)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>284</left>
+							<left>280</left>
 							<top>96</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(cast_mark),1)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>284</left>
+							<left>280</left>
 							<top>127</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(cast_mark),2)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>284</left>
+							<left>280</left>
 							<top>159</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(cast_mark),3)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
@@ -452,38 +452,38 @@
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>684</left>
+							<left>680</left>
 							<top>64</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(director_mark),0)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>684</left>
+							<left>680</left>
 							<top>96</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(director_mark),1)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>684</left>
+							<left>680</left>
 							<top>127</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(director_mark),2)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
 						<control type="image">
-							<left>684</left>
+							<left>680</left>
 							<top>159</top>
 							<width>12</width>
 							<height>15</height>
-							<texture colordiffuse="kscape_amber">kscape-marker.png</texture>
+							<texture colordiffuse="FF113274">kscape-marker.png</texture>
 							<visible>String.IsEqual(Window(Home).Property(kscape.list.settled),1) + String.IsEqual(ListItem.Property(director_mark),3)</visible>
 							<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 						</control>
@@ -592,6 +592,147 @@
 							<label>$INFO[ListItem.Property(quality)]</label>
 						</control>
 					</control>
+					<control type="group">
+						<left>860</left>
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-20,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),20)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-40,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),40)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-60,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),60)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-80,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),80)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-100,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),100)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-120,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),120)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-140,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),140)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-160,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),160)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-180,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),180)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-200,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),200)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-220,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),220)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-240,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),240)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-260,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),260)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-280,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),280)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-300,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),300)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-320,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),320)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-340,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),340)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-360,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),360)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-380,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),380)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-400,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),400)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-420,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),420)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-440,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),440)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-460,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),460)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-480,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),480)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-500,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),500)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-520,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),520)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-540,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),540)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-560,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),560)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-580,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),580)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-600,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),600)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-620,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),620)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-640,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),640)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-660,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),660)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-680,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),680)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-700,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),700)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-720,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),720)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-740,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),740)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-760,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),760)">Conditional</animation>
+						<animation effect="slide" start="0,0" end="-780,0" time="360" tween="cubic" easing="out" condition="String.IsEqual(Window(Home).Property(kscape.list.off),780)">Conditional</animation>
+						<control type="image">
+							<left>-20</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),genre)</visible>
+						</control>
+						<control type="image">
+							<left>280</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),genre)</visible>
+						</control>
+						<control type="image">
+							<left>260</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),cast)</visible>
+						</control>
+						<control type="image">
+							<left>680</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),cast)</visible>
+						</control>
+						<control type="image">
+							<left>660</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),director)</visible>
+						</control>
+						<control type="image">
+							<left>1060</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),director)</visible>
+						</control>
+						<control type="image">
+							<left>1040</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),year)</visible>
+						</control>
+						<control type="image">
+							<left>1210</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),year)</visible>
+						</control>
+						<control type="image">
+							<left>1190</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),time)</visible>
+						</control>
+						<control type="image">
+							<left>1360</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),time)</visible>
+						</control>
+						<control type="image">
+							<left>1340</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),rating)</visible>
+						</control>
+						<control type="image">
+							<left>1530</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),rating)</visible>
+						</control>
+						<control type="image">
+							<left>1510</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),quality)</visible>
+						</control>
+						<control type="image">
+							<left>1780</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),quality)</visible>
+						</control>
+					</control>
 					<control type="image">
 						<description>Left of the band: background on 16:9; in a CinemaScope band the band reaches the screen's edge</description>
 						<width>40</width>
@@ -626,6 +767,33 @@
 						<height>236</height>
 						<texture colordiffuse="kscape_blue_focus">kscape-white.png</texture>
 						<visible>String.IsEqual(Window(Home).Property(kscape.list.col),title) + String.IsEqual(Window(Home).Property(kscape.list.wide),1)</visible>
+					</control>
+					<control type="group">
+						<left>860</left>
+						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
+						<control type="image">
+							<left>0</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="false">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.col),title)</visible>
+						</control>
+						<control type="image">
+							<left>-20</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.lead),1)</visible>
+							<animation effect="fade" start="0" end="100" delay="0" time="120">Visible</animation>
+						</control>
+						<control type="image">
+							<left>-20</left>
+							<width>20</width>
+							<height>236</height>
+							<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+							<visible>String.IsEqual(Window(Home).Property(kscape.list.lead),2)</visible>
+							<animation effect="fade" start="0" end="100" delay="300" time="120">Visible</animation>
+						</control>
 					</control>
 					<control type="group">
 						<animation effect="slide" start="48,0" end="48,0" time="0" condition="String.IsEqual(Window(Home).Property(kscape.list.wide),1)">Conditional</animation>
@@ -917,6 +1085,16 @@
 				<ondown>9000</ondown>
 				<onleft>9000</onleft>
 				<onright>9000</onright>
+			</control>
+			<control type="image" id="9105">
+				<description>Vignette at the right edge while columns remain to scroll to (listwindow.py places it)</description>
+				<left>1660</left>
+				<width>260</width>
+				<height>1080</height>
+				<texture colordiffuse="kscape_bg" flipx="true">kscape-hfade.png</texture>
+				<visible>String.IsEqual(Window(Home).Property(kscape.list.more),1)</visible>
+				<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+				<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
 			</control>
 			<control type="image">
 				<description>Fade the rows into the background at the top and bottom</description>

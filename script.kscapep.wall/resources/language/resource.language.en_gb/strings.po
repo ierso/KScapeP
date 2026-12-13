@@ -1200,7 +1200,7 @@ msgid "The trailer did not start. If it is a YouTube trailer, check the YouTube 
 msgstr ""
 
 msgctxt "#32366"
-msgid "Formats"
+msgid "Quality"
 msgstr ""
 
 msgctxt "#32367"

@@ -1200,8 +1200,8 @@ msgid "The trailer did not start. If it is a YouTube trailer, check the YouTube 
 msgstr "La bande-annonce n'a pas démarré. Si c'est une bande-annonce YouTube, vérifiez l'add-on YouTube (Paramètres → Add-ons) et votre réseau."
 
 msgctxt "#32366"
-msgid "Formats"
-msgstr "Formats"
+msgid "Quality"
+msgstr "Qualité"
 
 msgctxt "#32367"
 msgid "Play Version"

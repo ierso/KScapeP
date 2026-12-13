@@ -34,7 +34,7 @@ from .search import search
 ADDON = xbmcaddon.Addon('script.kscapep.wall')
 HOME = xbmcgui.Window(10000)
 LIST = 9000
-STAGE, NO_MATCH, COUNTER, CHIP, RIGHT_MASK = 9100, 9101, 9102, 9103, 9104   # gen_list_xml.py ids
+STAGE, NO_MATCH, COUNTER, CHIP, RIGHT_MASK, VIGNETTE = 9100, 9101, 9102, 9103, 9104, 9105   # gen_list_xml.py ids
 SETTLE_S = 0.45                  # rest before the band shows the poster and full values
 
 STEPS = {xbmcgui.ACTION_MOVE_UP: -1, xbmcgui.ACTION_MOVE_DOWN: 1}
@@ -121,11 +121,26 @@ class ListWindow(xbmcgui.WindowXML):
                                              1080 - npchip.COUNT_BOTTOM - npchip.COUNT_H)
         self.getControl(CHIP).setPosition(npchip.X + e2, npchip.Y)
         self.getControl(RIGHT_MASK).setPosition(1920 + e2, -1000)
+        self.getControl(VIGNETTE).setPosition(1920 + e2 - L.VIGNETTE_W, 0)
         _set('wide', '1' if self.extra else '')
+
+    def _scroll(self, col):
+        """Scroll the columns to `col`; the right-edge vignette stays until the last one is in view."""
+        off = L.scroll_for(col, self.spec, self.extra)
+        was_off, was_lead = HOME.getProperty('kscape.list.off'), HOME.getProperty('kscape.list.lead')
+        _set('off', off)
+        # The fixed shadow against the title column: '1' shows at once (nothing slid), '2' waits
+        # for the columns to slide into place. Once shown it keeps its mode while the lead column
+        # changes, so it does not blink.
+        lead = was_lead if was_lead and L.at_lead(col, off, self.spec) else \
+            ('' if not L.at_lead(col, off, self.spec) else ('1' if was_off == str(off) else '2'))
+        _set('lead', lead)
+        _set('more', '1' if L.more_right(off, self.spec, self.extra) else '')
 
     def _apply_props(self):
         _set('col', getattr(self, 'col', 'title'))
-        _set('off', L.scroll_for(getattr(self, 'col', 'title'), self.spec, getattr(self, 'extra', 0)))
+        self.extra = getattr(self, 'extra', 0)
+        self._scroll(getattr(self, 'col', 'title'))
         _set('settled', '1' if getattr(self, 'settled', False) else '')
         if self.query is None and self.explore is not None and self.explore.active:
             _set('heading', self.explore.caption(len(self.movies)))
@@ -236,7 +251,7 @@ class ListWindow(xbmcgui.WindowXML):
                 i = max(0, min(len(self.keys) - 1, self.keys.index(self.col) + step))
                 self.col = self.keys[i]
                 _set('col', self.col)
-                _set('off', L.scroll_for(self.col, self.spec, self.extra))
+                self._scroll(self.col)
             elif aid in BACK:
                 origin = self.explore.back() if self.query is None and self.explore else False
                 if origin is False:

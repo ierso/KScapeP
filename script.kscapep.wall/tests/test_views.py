@@ -179,3 +179,16 @@ class WideListTest(unittest.TestCase):
         self.assertEqual(L.scroll_for('title', extra=0), 0)
         self.assertLess(L.scroll_for('quality', extra=300), L.scroll_for('quality'))
         self.assertEqual(L.visible_w(0), L.SCROLL_W)
+
+    def test_vignette_until_the_last_column_is_in_view(self):
+        last = L.MOVIES.columns[-1].key
+        self.assertTrue(L.more_right(L.scroll_for('title'), L.MOVIES))
+        self.assertFalse(L.more_right(L.scroll_for(last), L.MOVIES))
+        self.assertFalse(L.more_right(0, L.MUSIC, 400))        # everything fits: no vignette
+
+    def test_lead_shadow_when_a_column_rests_against_the_title(self):
+        self.assertFalse(L.at_lead('title', 0, L.MOVIES))
+        self.assertTrue(L.at_lead('genre', 0, L.MOVIES))
+        self.assertTrue(L.at_lead('cast', 280, L.MOVIES))
+        self.assertFalse(L.at_lead('cast', 0, L.MOVIES))
+        self.assertFalse(L.at_lead('rating', L.scroll_for('rating'), L.MOVIES))   # clamped: not at the lead
