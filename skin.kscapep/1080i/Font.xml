@@ -75,6 +75,13 @@
 			<style>bold</style>
 		</font>
 		<font>
+			<description>List band column heads (Title, Genre, Cast...): sized so "Genre" is as wide as the value "Action" in kscape_list_value</description>
+			<name>kscape_list_colhead</name>
+			<filename>arial.ttf</filename>
+			<size>26</size>
+			<style>bold</style>
+		</font>
+		<font>
 			<name>kscape_list_value</name>
 			<filename>arial.ttf</filename>
 			<size>27</size>
@@ -246,6 +253,12 @@
 			<name>kscape_list_head</name>
 			<filename>kaleidescape_regular_bold.ttf</filename>
 			<size>23</size>
+		</font>
+		<font>
+			<description>List band column heads (Title, Genre, Cast...): sized so "Genre" is as wide as the value "Action" in kscape_list_value</description>
+			<name>kscape_list_colhead</name>
+			<filename>kaleidescape_regular_bold.ttf</filename>
+			<size>27</size>
 		</font>
 		<font>
 			<name>kscape_list_value</name>

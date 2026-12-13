@@ -7,8 +7,11 @@
 			<description>Display &amp; aspect ratio root (Includes_Display.xml)</description>
 			<include>KScapeDisplay</include>
 			<control type="image">
-				<width>1920</width>
-				<height>1080</height>
+				<description>Background: bleeds past the 16:9 skin area on every side, so a wider screen is covered edge to edge</description>
+				<left>-1000</left>
+				<top>-1000</top>
+				<width>3920</width>
+				<height>3080</height>
 				<texture colordiffuse="kscape_bg">kscape-white.png</texture>
 			</control>
 			<control type="button" id="901">
@@ -165,7 +168,7 @@
 							<top>14</top>
 							<width>248</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32051]</label>
 						</control>
@@ -241,7 +244,7 @@
 							<top>14</top>
 							<width>368</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32052]</label>
 						</control>
@@ -317,7 +320,7 @@
 							<top>14</top>
 							<width>268</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32082]</label>
 						</control>
@@ -343,7 +346,7 @@
 							<top>14</top>
 							<width>118</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32054]</label>
 						</control>
@@ -369,7 +372,7 @@
 							<top>14</top>
 							<width>138</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32083]</label>
 						</control>
@@ -395,7 +398,7 @@
 							<top>14</top>
 							<width>148</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32084]</label>
 						</control>
@@ -421,7 +424,7 @@
 							<top>14</top>
 							<width>138</width>
 							<height>32</height>
-							<font>kscape_list_head</font>
+							<font>kscape_list_colhead</font>
 							<textcolor>FFFFFFFF</textcolor>
 							<label>$ADDON[script.kscapep.wall 32056]</label>
 						</control>
@@ -478,7 +481,7 @@
 						<top>14</top>
 						<width>300</width>
 						<height>32</height>
-						<font>kscape_list_head</font>
+						<font>kscape_list_colhead</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<label>$ADDON[script.kscapep.wall 32050]</label>
 					</control>
@@ -501,6 +504,22 @@
 						<visible>String.IsEqual(ListItem.Property(fav),1)</visible>
 					</control>
 				</focusedlayout>
+			</control>
+			<control type="image">
+				<description>Mask left of the skin area: columns scrolled out to the left slide past x=0 into the extra area of a wide screen (the list does not clip there), so this hides them</description>
+				<left>-1000</left>
+				<top>-1000</top>
+				<width>1000</width>
+				<height>3080</height>
+				<texture colordiffuse="kscape_bg">kscape-white.png</texture>
+			</control>
+			<control type="image">
+				<description>The same right of the skin area: the rows are laid out wider than the screen, so their far columns would show there</description>
+				<left>1920</left>
+				<top>-1000</top>
+				<width>1000</width>
+				<height>3080</height>
+				<texture colordiffuse="kscape_bg">kscape-white.png</texture>
 			</control>
 			<control type="button" id="915">
 				<pulseonselect>false</pulseonselect>

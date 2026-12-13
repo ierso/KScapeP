@@ -31,6 +31,7 @@ import np_chip
 import wrap_display  # noqa: E402
 
 W, H = 1920, 1080
+BLEED = 1000                   # the background reaches this far past the skin area on every side
 # Rows are laid out wider than the screen: Kodi skips layout controls that start outside the
 # item's width, so columns scrolled in from the right would never appear otherwise.
 ROW_H, BAND_H, FOCUS_POS, LIST_TOP = L.ROW_H, L.BAND_H, L.FOCUS_POS, L.LIST_TOP
@@ -148,7 +149,7 @@ def columns_band(spec):
 						<top>14</top>
 						<width>{col.width - 32}</width>
 						<height>32</height>
-						<font>kscape_list_head</font>
+						<font>kscape_list_colhead</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<label>$ADDON[script.kscapep.wall {col.label}]</label>
 					</control>
@@ -211,8 +212,11 @@ def build(spec):
 	<defaultcontrol always="true">9000</defaultcontrol>
 	<controls>
 		<control type="image">
-			<width>{W}</width>
-			<height>{H}</height>
+			<description>Background: bleeds past the 16:9 skin area on every side, so a wider screen is covered edge to edge</description>
+			<left>-{BLEED}</left>
+			<top>-{BLEED}</top>
+			<width>{W + 2 * BLEED}</width>
+			<height>{H + 2 * BLEED}</height>
 			<texture colordiffuse="{BG}">kscape-white.png</texture>
 		</control>
 		<control type="button" id="901">
@@ -330,7 +334,7 @@ def build(spec):
 					<top>14</top>
 					<width>300</width>
 					<height>32</height>
-					<font>kscape_list_head</font>
+					<font>kscape_list_colhead</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall {spec.title.label}]</label>
 				</control>
@@ -346,6 +350,22 @@ def build(spec):
 				</control>
 {heart(60)}
 			</focusedlayout>
+		</control>
+		<control type="image">
+			<description>Mask left of the skin area: columns scrolled out to the left slide past x=0 into the extra area of a wide screen (the list does not clip there), so this hides them</description>
+			<left>-{BLEED}</left>
+			<top>-{BLEED}</top>
+			<width>{BLEED}</width>
+			<height>{H + 2 * BLEED}</height>
+			<texture colordiffuse="{BG}">kscape-white.png</texture>
+		</control>
+		<control type="image">
+			<description>The same right of the skin area: the rows are laid out wider than the screen, so their far columns would show there</description>
+			<left>{W}</left>
+			<top>-{BLEED}</top>
+			<width>{BLEED}</width>
+			<height>{H + 2 * BLEED}</height>
+			<texture colordiffuse="{BG}">kscape-white.png</texture>
 		</control>
 {mouse_targets()}		<control type="image">
 			<description>Fade the rows into the background at the top and bottom</description>
