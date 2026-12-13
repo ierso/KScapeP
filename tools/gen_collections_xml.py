@@ -42,7 +42,9 @@ ROW_COLOR = 'kscape_tint_row'
 SUB_COLOR = 'kscape_tint_sub'
 CARD = 'FF1A1A1F'
 
-TAB_TOP, TAB_H, TAB_W, TAB_LEFT = 984, 96, 300, 60
+TAB_TOP, TAB_H, TAB_W, TAB_LEFT = 1003, 77, 300, 60   # the bar matches Home's (1003, 77)
+TAB_TEXT_UP = 10                  # label sits 10 px above centre, as on Home's bar
+TAB_SHADOW = 20                   # side shadow of the active tile, as on Home's bar
 LIST_TOP, LIST_W, LIST_H = 176, 1240, 808
 ROW_H, BAND_H, FOCUS_POS = 54, 168, 3
 TEXT_X, SUB_X = 150, 190
@@ -61,8 +63,8 @@ LIST_FOCUS = 'Control.HasFocus(9200)'
 MOVING = 'String.IsEqual(Window.Property(moving),1)'
 
 
-def img(x, y, w, h, color, tex='kscape-white.png', extra='', ind='\t\t', flip=False):
-    f = ' flipy="true"' if flip else ''
+def img(x, y, w, h, color, tex='kscape-white.png', extra='', ind='\t\t', flip=False, flipx=False):
+    f = (' flipy="true"' if flip else '') + (' flipx="true"' if flipx else '')
     return (f'{ind}<control type="image">\n{ind}\t<left>{x}</left>\n{ind}\t<top>{y}</top>\n'
             f'{ind}\t<width>{w}</width>\n{ind}\t<height>{h}</height>\n'
             f'{ind}\t<texture colordiffuse="{color}"{f}>{tex}</texture>\n{extra}{ind}</control>\n')
@@ -162,10 +164,10 @@ def right_side(square):
 def tabs():
     i4 = '\t\t\t\t'
     center = f'{i4}\t<align>center</align>\n{i4}\t<aligny>center</aligny>\n'
-    builtin_mark = img((TAB_W - 44) // 2, TAB_H - 16, 44, 4, AMBER,
-                       extra=vis('String.IsEqual(ListItem.Property(builtin),1)', i4), ind=i4)
-    divider = img(TAB_W - 2, 20, 2, TAB_H - 40, 'kscape_text_faint',
-                  extra=vis('String.IsEqual(ListItem.Property(divider),1)', i4), ind=i4)
+    P = TAB_SHADOW   # room left of each tab for the active tile's shadow (the list starts P further left)
+    shadow = (img(0, 0, P, TAB_H, '73000000', 'kscape-hfade.png', ind=i4, flipx=True)
+              + img(P + TAB_W, 0, P, TAB_H, '73000000', 'kscape-hfade.png', ind=i4))
+    text = lambda color: lab(P, -TAB_TEXT_UP, TAB_W, TAB_H, '$INFO[ListItem.Label]', 'kscape_bar', color, center, i4)
     return f'''		<control type="image">
 			<top>{TAB_TOP}</top>
 			<width>{W}</width>
@@ -173,10 +175,10 @@ def tabs():
 			<texture colordiffuse="{BAR}">kscape-white.png</texture>
 		</control>
 		<control type="list" id="9100">
-			<description>Collections: New, Paused, Played (built in, amber mark), then yours</description>
-			<left>{TAB_LEFT}</left>
+			<description>Collections: New, Paused, Played (built in), then yours</description>
+			<left>{TAB_LEFT - P}</left>
 			<top>{TAB_TOP}</top>
-			<width>{W - 2 * TAB_LEFT}</width>
+			<width>{W - 2 * TAB_LEFT + 2 * P}</width>
 			<height>{TAB_H}</height>
 			<orientation>horizontal</orientation>
 			<onup condition="Integer.IsGreater(Container(9200).NumItems,0)">9200</onup>
@@ -186,9 +188,9 @@ def tabs():
 			<onright>901</onright>
 			<scrolltime tween="cubic" easing="out">240</scrolltime>
 			<itemlayout width="{TAB_W}" height="{TAB_H}">
-{lab(0, 0, TAB_W, TAB_H, '$INFO[ListItem.Label]', 'kscape_bar', TEXT_DIM, center, i4)}{builtin_mark}{divider}			</itemlayout>
+{text('FFFFFFFF')}			</itemlayout>
 			<focusedlayout width="{TAB_W}" height="{TAB_H}">
-{img(0, 0, TAB_W, TAB_H, TAB_FOCUS, extra=vis('Control.HasFocus(9100)', i4) + f'{i4}{chr(9)}<animation effect="fade" start="0" end="100" time="140">Visible</animation>{chr(10)}', ind=i4)}{img(0, 0, TAB_W, TAB_H, TAB_HEAD, extra=vis('!Control.HasFocus(9100)', i4), ind=i4)}{lab(0, 0, TAB_W, TAB_H, '$INFO[ListItem.Label]', 'kscape_bar', 'FFFFFFFF', center, i4)}{builtin_mark}{divider}			</focusedlayout>
+{img(P, 0, TAB_W, TAB_H, TAB_FOCUS, extra=vis('Control.HasFocus(9100)', i4) + f'{i4}{chr(9)}<animation effect="fade" start="0" end="100" time="140">Visible</animation>{chr(10)}', ind=i4)}{img(P, 0, TAB_W, TAB_H, TAB_HEAD, extra=vis('!Control.HasFocus(9100)', i4), ind=i4)}{shadow}{text('FFFFFFFF')}			</focusedlayout>
 		</control>
 '''
 

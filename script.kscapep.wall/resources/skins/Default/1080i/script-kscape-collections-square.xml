@@ -169,7 +169,7 @@
 			</control>
 			<control type="image">
 				<left>0</left>
-				<top>874</top>
+				<top>893</top>
 				<width>1240</width>
 				<height>110</height>
 				<texture colordiffuse="kscape_bg" flipy="true">kscape-fade.png</texture>
@@ -354,17 +354,17 @@
 				</control>
 			</control>
 			<control type="image">
-				<top>984</top>
+				<top>1003</top>
 				<width>1920</width>
-				<height>96</height>
+				<height>77</height>
 				<texture colordiffuse="kscape_blue_bar">kscape-white.png</texture>
 			</control>
 			<control type="list" id="9100">
-				<description>Collections: New, Paused, Played (built in, amber mark), then yours</description>
-				<left>60</left>
-				<top>984</top>
-				<width>1800</width>
-				<height>96</height>
+				<description>Collections: New, Paused, Played (built in), then yours</description>
+				<left>40</left>
+				<top>1003</top>
+				<width>1840</width>
+				<height>77</height>
 				<orientation>horizontal</orientation>
 				<onup condition="Integer.IsGreater(Container(9200).NumItems,0)">9200</onup>
 				<onup condition="!Integer.IsGreater(Container(9200).NumItems,0)">901</onup>
@@ -372,79 +372,61 @@
 				<onleft>901</onleft>
 				<onright>901</onright>
 				<scrolltime tween="cubic" easing="out">240</scrolltime>
-				<itemlayout width="300" height="96">
+				<itemlayout width="300" height="77">
 					<control type="label">
-						<left>0</left>
-						<top>0</top>
+						<left>20</left>
+						<top>-10</top>
 						<width>300</width>
-						<height>96</height>
-						<font>kscape_bar</font>
-						<textcolor>kscape_text_dim</textcolor>
-						<label>$INFO[ListItem.Label]</label>
-						<align>center</align>
-						<aligny>center</aligny>
-					</control>
-					<control type="image">
-						<left>128</left>
-						<top>80</top>
-						<width>44</width>
-						<height>4</height>
-						<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-						<visible>String.IsEqual(ListItem.Property(builtin),1)</visible>
-					</control>
-					<control type="image">
-						<left>298</left>
-						<top>20</top>
-						<width>2</width>
-						<height>56</height>
-						<texture colordiffuse="kscape_text_faint">kscape-white.png</texture>
-						<visible>String.IsEqual(ListItem.Property(divider),1)</visible>
-					</control>
-				</itemlayout>
-				<focusedlayout width="300" height="96">
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>300</width>
-						<height>96</height>
-						<texture colordiffuse="kscape_blue_focus">kscape-white.png</texture>
-						<visible>Control.HasFocus(9100)</visible>
-						<animation effect="fade" start="0" end="100" time="140">Visible</animation>
-					</control>
-					<control type="image">
-						<left>0</left>
-						<top>0</top>
-						<width>300</width>
-						<height>96</height>
-						<texture colordiffuse="kscape_blue_head">kscape-white.png</texture>
-						<visible>!Control.HasFocus(9100)</visible>
-					</control>
-					<control type="label">
-						<left>0</left>
-						<top>0</top>
-						<width>300</width>
-						<height>96</height>
+						<height>77</height>
 						<font>kscape_bar</font>
 						<textcolor>FFFFFFFF</textcolor>
 						<label>$INFO[ListItem.Label]</label>
 						<align>center</align>
 						<aligny>center</aligny>
 					</control>
+				</itemlayout>
+				<focusedlayout width="300" height="77">
 					<control type="image">
-						<left>128</left>
-						<top>80</top>
-						<width>44</width>
-						<height>4</height>
-						<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-						<visible>String.IsEqual(ListItem.Property(builtin),1)</visible>
+						<left>20</left>
+						<top>0</top>
+						<width>300</width>
+						<height>77</height>
+						<texture colordiffuse="kscape_blue_focus">kscape-white.png</texture>
+						<visible>Control.HasFocus(9100)</visible>
+						<animation effect="fade" start="0" end="100" time="140">Visible</animation>
 					</control>
 					<control type="image">
-						<left>298</left>
-						<top>20</top>
-						<width>2</width>
-						<height>56</height>
-						<texture colordiffuse="kscape_text_faint">kscape-white.png</texture>
-						<visible>String.IsEqual(ListItem.Property(divider),1)</visible>
+						<left>20</left>
+						<top>0</top>
+						<width>300</width>
+						<height>77</height>
+						<texture colordiffuse="kscape_blue_head">kscape-white.png</texture>
+						<visible>!Control.HasFocus(9100)</visible>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>20</width>
+						<height>77</height>
+						<texture colordiffuse="73000000" flipx="true">kscape-hfade.png</texture>
+					</control>
+					<control type="image">
+						<left>320</left>
+						<top>0</top>
+						<width>20</width>
+						<height>77</height>
+						<texture colordiffuse="73000000">kscape-hfade.png</texture>
+					</control>
+					<control type="label">
+						<left>20</left>
+						<top>-10</top>
+						<width>300</width>
+						<height>77</height>
+						<font>kscape_bar</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[ListItem.Label]</label>
+						<align>center</align>
+						<aligny>center</aligny>
 					</control>
 				</focusedlayout>
 			</control>

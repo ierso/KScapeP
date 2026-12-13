@@ -126,7 +126,7 @@
 				<description>The labels: a flat row Movies / TV Shows / System / Power. Every item is 230 wide except the active one, whose slot is the 320-wide tile (800..1120), so a neighbour sits flush against it: label centres 960 (active), 1235, 1465, 1695 on the right and 685, 455, 225 on the left. Each step right slides the item becoming active and the one leaving it 275, the others 230 (conditional slides, as the amber frame on Home's cards); the ends stop.</description>
 				<control type="label">
 					<left>845</left>
-					<top>1003</top>
+					<top>993</top>
 					<width>230</width>
 					<height>77</height>
 					<align>center</align>
@@ -140,7 +140,7 @@
 				</control>
 				<control type="label">
 					<left>1120</left>
-					<top>1003</top>
+					<top>993</top>
 					<width>230</width>
 					<height>77</height>
 					<align>center</align>
@@ -154,7 +154,7 @@
 				</control>
 				<control type="label">
 					<left>1350</left>
-					<top>1003</top>
+					<top>993</top>
 					<width>230</width>
 					<height>77</height>
 					<align>center</align>
@@ -168,7 +168,7 @@
 				</control>
 				<control type="label">
 					<left>1580</left>
-					<top>1003</top>
+					<top>993</top>
 					<width>230</width>
 					<height>77</height>
 					<align>center</align>

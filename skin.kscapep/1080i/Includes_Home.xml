@@ -2538,23 +2538,23 @@
 				</control>
 				<control type="image">
 					<left>0</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>320</width>
-					<height>22</height>
+					<height>18.8</height>
 					<texture colordiffuse="kscape_blue_bar">white.png</texture>
 				</control>
 				<control type="image">
 					<left>10</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<texture colordiffuse="kscape_blue_focus">white.png</texture>
 				</control>
 				<control type="label">
 					<left>10</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32151]</label>
@@ -2563,9 +2563,9 @@
 				</control>
 				<control type="label">
 					<left>60</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32152]</label>
@@ -2574,9 +2574,9 @@
 				</control>
 				<control type="label">
 					<left>110</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32153]</label>
@@ -5477,23 +5477,23 @@
 				</control>
 				<control type="image">
 					<left>0</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>320</width>
-					<height>22</height>
+					<height>18.8</height>
 					<texture colordiffuse="kscape_blue_bar">white.png</texture>
 				</control>
 				<control type="image">
 					<left>10</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<texture colordiffuse="kscape_blue_focus">white.png</texture>
 				</control>
 				<control type="label">
 					<left>10</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32151]</label>
@@ -5502,9 +5502,9 @@
 				</control>
 				<control type="label">
 					<left>60</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32152]</label>
@@ -5513,9 +5513,9 @@
 				</control>
 				<control type="label">
 					<left>110</left>
-					<top>170</top>
+					<top>173.2</top>
 					<width>50</width>
-					<height>16</height>
+					<height>12.8</height>
 					<font>kscape_micro_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32153]</label>
