@@ -42,9 +42,17 @@ class StepTest(unittest.TestCase):
         self.assertEqual(K.step((0, 0), 'right', [1]), (0, 0))
         self.assertEqual(K.step((0, 0), 'left', [1]), (0, 0))
 
-    def test_down_and_up_always_land_on_the_first_cover(self):
+    def test_down_lands_on_the_first_cover_of_a_lane_not_yet_browsed(self):
         self.assertEqual(K.step((4, 0), 'down', self.COUNTS), (0, 1))
         self.assertEqual(K.step((2, 2), 'up', self.COUNTS), (0, 1))
+
+    def test_up_and_down_return_to_the_cover_a_lane_was_left_on(self):
+        memory = {0: 2, 1: 0}                     # lane 0 left on its third cover
+        self.assertEqual(K.step((0, 1), 'up', self.COUNTS, memory), (2, 0))
+        self.assertEqual(K.step((1, 2), 'up', self.COUNTS, {1: 2}), (2, 1))
+
+    def test_a_remembered_cover_is_kept_in_range(self):
+        self.assertEqual(K.step((0, 0), 'down', self.COUNTS, {1: 9}), (2, 1))
 
     def test_vertical_stops_at_the_first_and_last_lane(self):
         self.assertEqual(K.step((3, 0), 'up', self.COUNTS), (3, 0))
@@ -69,32 +77,32 @@ class WrapTest(unittest.TestCase):
 
 class CameraTest(unittest.TestCase):
     def test_first_cover_sits_at_the_side_margin(self):
-        cx, cy = K.camera(LAY, 1.0, [30, 30], (0, 0))
-        self.assertEqual(cx, -K.side(LAY))
-        self.assertEqual(cy, -K.TOP_PAD)
+        self.assertEqual(K.camera_x(LAY, 1.0, 30, 0), -K.side(LAY))
+        self.assertEqual(K.camera_y(LAY, 2, 0), -K.TOP_PAD)
 
     def test_a_cover_mid_lane_is_centred(self):
-        cx, _ = K.camera(LAY, 1.0, [40], (20, 0))
+        cx = K.camera_x(LAY, 1.0, 40, 20)
         x = K.cell_xy(LAY, 20, 0)[0] + LAY.cover_w / 2
         self.assertAlmostEqual(x - cx, LAY.view[2] / 2, delta=1)
 
     def test_the_last_cover_clears_the_right_edge(self):
-        cx, _ = K.camera(LAY, 1.0, [40], (39, 0))
+        cx = K.camera_x(LAY, 1.0, 40, 39)
         right = K.cell_xy(LAY, 39, 0)[0] + LAY.cover_w - cx
         self.assertLessEqual(right, LAY.view[2])
         self.assertGreater(right, LAY.view[2] - 2 * K.side(LAY))
 
     def test_a_short_lane_stays_at_the_start(self):
         for col in range(3):
-            self.assertEqual(K.camera(LAY, 1.0, [3], (col, 0))[0], -K.side(LAY))
+            self.assertEqual(K.camera_x(LAY, 1.0, 3, col), -K.side(LAY))
+
+    def test_a_lane_camera_depends_on_its_own_cover_only(self):
+        self.assertNotEqual(K.camera_x(LAY, 1.0, 30, 12), K.camera_x(LAY, 1.0, 30, 0))
+        self.assertEqual(K.camera_x(LAY, 1.0, 30, 12), K.camera_x(LAY, 1.0, 30, 12))
 
     def test_the_lane_comes_to_the_top_and_the_last_ones_leave_no_gap(self):
-        counts = [10] * 6
         self.assertEqual(K.camera_y(LAY, 6, 1), K.lane_h(LAY) - K.TOP_PAD)
         last = K.camera_y(LAY, 6, 5)
-        bottom = 6 * K.lane_h(LAY) - K.LANE_GAP - last
-        self.assertEqual(bottom, LAY.view[3])
-        self.assertEqual(len(counts), 6)
+        self.assertEqual(6 * K.lane_h(LAY) - K.LANE_GAP - last, LAY.view[3])
 
     def test_few_lanes_do_not_scroll(self):
         self.assertEqual(K.camera_y(LAY, 2, 1), -K.TOP_PAD)             # both lanes fit the view
@@ -102,35 +110,40 @@ class CameraTest(unittest.TestCase):
         self.assertGreater(K.camera_y(LAY, 3, 1), -K.TOP_PAD)           # three do not: it scrolls
 
     def test_reveal_leaves_a_visible_cover_alone(self):
-        cam = K.camera(LAY, 1.0, [30, 30], (0, 0))
-        self.assertEqual(K.reveal(LAY, 1.0, [30, 30], (3, 0), cam), cam)
+        x, y = K.camera_x(LAY, 1.0, 30, 0), K.camera_y(LAY, 2, 0)
+        self.assertEqual(K.reveal(LAY, 1.0, [30, 30], (3, 0), x, y), (x, y))
 
     def test_reveal_shows_a_cut_off_cover_whole(self):
-        counts = [30, 30]
-        cam = K.camera(LAY, 1.0, counts, (0, 0))
-        cx, _ = K.reveal(LAY, 1.0, counts, (9, 0), cam)
-        x = K.cell_xy(LAY, 9, 0)[0]
-        self.assertLessEqual(x + LAY.cover_w + G.fx(LAY) - cx, LAY.view[2])
+        x, y = K.camera_x(LAY, 1.0, 30, 0), K.camera_y(LAY, 2, 0)
+        cx, _ = K.reveal(LAY, 1.0, [30, 30], (9, 0), x, y)
+        self.assertLessEqual(K.cell_xy(LAY, 9, 0)[0] + LAY.cover_w + G.fx(LAY) - cx, LAY.view[2])
 
 
 class CellAtTest(unittest.TestCase):
     COUNTS = [12, 4]
+    XS = [0, 0]
 
     def test_finds_the_cover_under_a_point(self):
-        cam = (0, 0)
         x, y = K.cell_xy(LAY, 3, 1)
-        self.assertEqual(K.cell_at(LAY, cam, x + 5, y + 5, self.COUNTS), (3, 1))
+        self.assertEqual(K.cell_at(LAY, self.XS, 0, x + 5, y + 5, self.COUNTS), (3, 1))
 
     def test_gutters_names_and_past_the_end_are_nothing(self):
         x, y = K.cell_xy(LAY, 3, 0)
-        self.assertIsNone(K.cell_at(LAY, (0, 0), x + LAY.cover_w + 5, y + 5, self.COUNTS))   # gutter
-        self.assertIsNone(K.cell_at(LAY, (0, 0), x + 5, 10, self.COUNTS))                    # the name
+        self.assertIsNone(K.cell_at(LAY, self.XS, 0, x + LAY.cover_w + 5, y + 5, self.COUNTS))   # gutter
+        self.assertIsNone(K.cell_at(LAY, self.XS, 0, x + 5, 10, self.COUNTS))                    # the name
         x, y = K.cell_xy(LAY, 6, 1)
-        self.assertIsNone(K.cell_at(LAY, (0, 0), x + 5, y + 5, self.COUNTS))                 # lane 1 has 4
+        self.assertIsNone(K.cell_at(LAY, self.XS, 0, x + 5, y + 5, self.COUNTS))                 # lane 1 has 4
 
-    def test_follows_the_camera(self):
-        x, y = K.cell_xy(LAY, 8, 0)
-        self.assertEqual(K.cell_at(LAY, (x - 100, 0), 105, y + 5, self.COUNTS), (8, 0))
+    def test_each_lane_has_its_own_camera(self):
+        x0, y0 = K.cell_xy(LAY, 8, 0)
+        x1, y1 = K.cell_xy(LAY, 2, 1)
+        xs = [x0 - 100, 0]                              # lane 0 scrolled, lane 1 not
+        self.assertEqual(K.cell_at(LAY, xs, 0, 105, y0 + 5, self.COUNTS), (8, 0))
+        self.assertEqual(K.cell_at(LAY, xs, 0, x1 + 5, y1 + 5, self.COUNTS), (2, 1))
+
+    def test_follows_the_stack_camera(self):
+        x, y = K.cell_xy(LAY, 1, 1)
+        self.assertEqual(K.cell_at(LAY, self.XS, 300, x + 5, y - 300 + 5, self.COUNTS), (1, 1))
 
 
 class ItemAtTest(unittest.TestCase):
@@ -164,13 +177,14 @@ class LayoutTest(unittest.TestCase):
 
 
 class LaneGlideTest(unittest.TestCase):
-    def test_three_parts_share_one_property(self):
+    def test_glides_are_told_apart_by_name_in_one_property(self):
         with mock.patch.dict(sys.modules, {n: mock.MagicMock() for n in ('xbmc', 'xbmcaddon', 'xbmcgui', 'xbmcvfs')}):
             from resources.lib.lanewindow import LaneGlide
-        conds = [LaneGlide(mock.MagicMock(), 'p', part).cond(7) for part in range(3)]
-        self.assertIn('StartsWith', conds[0])
-        self.assertIn('Contains(Window(Home).Property(p),.7.)', conds[1])
-        self.assertIn('EndsWith', conds[2])
+        c0, c1, v = (LaneGlide(mock.MagicMock(), 'p', n).cond(7) for n in ('c0', 'c1', 'v'))
+        self.assertEqual(c0, 'String.Contains(Window(Home).Property(p),.c0-7.)')
+        self.assertNotEqual(c0, c1)
+        self.assertIn('.v-7.', v)
+        self.assertNotIn('|', c0)                    # '|' would be an OR in a condition
 
 
 class SortTest(unittest.TestCase):
@@ -275,17 +289,26 @@ class XmlTest(unittest.TestCase):
                 lay = K.lane_layout(layout)
                 for k in range(lay.pool_cols * lay.pool_rows):
                     self.assertIn(str(10000 + k), ids)
-                for k in range(lay.pool_rows):
-                    self.assertIn(str(lanexml.HEAD_BASE + k), ids)
-                for cid in ('900', '998', '1000', '1001', '1006', '1990', '1099'):
+                for j in range(lay.pool_rows):
+                    for first in (lanexml.HEAD_BASE, lanexml.CAM_BASE, lanexml.FRAME_BASE, lanexml.ROW_BASE):
+                        self.assertIn(str(first + j), ids)
+                for cid in ('900', '998', '1000', '1006', '1990'):
                     self.assertIn(cid, ids)
+                # slot k of the pool reads item k of the data list, in whichever lane row it sits
+                for k in (0, lay.pool_cols, lay.pool_cols * lay.pool_rows - 1):
+                    self.assertIn(f'ListItemAbsolute({k})', text)
 
-    def test_it_is_the_walls_slot_and_frame(self):
+    def test_slots_are_the_walls(self):
         layout, _, text = self.build(G.POSTER, '16:9')
-        self.assertIs(layout, G.POSTER)
         lay = K.lane_layout(layout)
-        self.assertIn(wallxml.slot(10000, lay), text)
-        self.assertIn(wallxml.focus_frame(lay), text)
+        one = wallxml.slot(10000, lay._replace(pool_rows=1))
+        self.assertIn(one.split('\n', 2)[2][:400].split('\n', 1)[1], text)     # the first lane row's slots, as the wall draws them
+
+    def test_every_lane_row_has_a_frame_shown_by_one_property(self):
+        layout, _, text = self.build(G.POSTER, '16:9')
+        lay = K.lane_layout(layout)
+        for j in range(lay.pool_rows):
+            self.assertIn(f'String.IsEqual(Window.Property(kscape.frame),{j})', text)
 
     def test_no_kodi_lists_to_scroll(self):
         _, _, text = self.build(G.POSTER, '16:9')

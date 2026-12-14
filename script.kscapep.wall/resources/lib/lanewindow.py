@@ -88,17 +88,12 @@ def lanes_xml(kind):
 
 
 class LaneGlide(Glide):
-    """The wall's Glide with a third part: the camera, the frame and the lane names (which follow
-    the camera's y only) share one property, '<frame>.<camera>.<names>', so one write starts all
-    three glides together."""
+    """The wall's Glide for a lane window: the stack's camera, every lane row's camera and every
+    frame share one property, '.v-3.c0-1.f0-2....', so one write starts the glides together. A glide
+    is told apart by its name (`part`): v, c<j> (lane row j's x camera), f<j> (its frame)."""
 
     def cond(self, token):
-        prop = f'Window(Home).Property({self.prop})'
-        if self.part == 0:
-            return f'String.StartsWith({prop},{token}.)'
-        if self.part == 1:
-            return f'String.Contains({prop},.{token}.)'
-        return f'String.EndsWith({prop},.{token})'
+        return f'String.Contains(Window(Home).Property({self.prop}),.{self.part}-{token}.)'
 
 
 class LanesWindow(xbmcgui.WindowXML):
@@ -123,19 +118,26 @@ class LanesWindow(xbmcgui.WindowXML):
         self.window_id = xbmcgui.getCurrentWindowId()
         self.sx = self.stage.sx
         self.lay = K.lane_layout(self.layout)         # a lane is a row of the wall's grid
-        self.pool_size = self.lay.pool_cols * self.lay.pool_rows
-        self.camera = self.getControl(1000)
-        self.frame = self.getControl(1001)
-        self.heads = self.getControl(1099)
+        self.nrows = self.lay.pool_rows               # lane rows: reused for whichever lanes are in view
+        self.cols = self.lay.pool_cols
+        self.pool_size = self.nrows * self.cols
+        self.stack = self.getControl(1000)
+        self.rows_ctl = [self.getControl(1400 + j) for j in range(self.nrows)]
+        self.cam_ctl = [self.getControl(1200 + j) for j in range(self.nrows)]
+        self.frame_ctl = [self.getControl(1300 + j) for j in range(self.nrows)]
         self.pool = Pool(self, 10000, self.pool_size, self.lay, self.sx)
         n = next(_windows)
         self.prop_motion = PROP_MOTION.format(n)
-        HOME.setProperty(self.prop_motion, '0.0.0')
-        self.frame_glide = LaneGlide(self.frame, self.prop_motion, 0)
-        self.cam_glide = LaneGlide(self.camera, self.prop_motion, 1)
-        self.head_glide = LaneGlide(self.heads, self.prop_motion, 2)
+        HOME.setProperty(self.prop_motion, '.')
+        self.v_glide = LaneGlide(self.stack, self.prop_motion, 'v')
+        self.cam_glide = [LaneGlide(c, self.prop_motion, f'c{j}') for j, c in enumerate(self.cam_ctl)]
+        self.frame_glide = [LaneGlide(c, self.prop_motion, f'f{j}') for j, c in enumerate(self.frame_ctl)]
+        self.row_lane = [None] * self.nrows           # the lane each lane row holds
+        self.row_col = [None] * self.nrows            # its lane's camera x as placed
+        self.head_text = [None] * self.nrows
         self.setProperty(WM.PROP_FRAME, '')
-        self.frame_on = False
+        self.frame_timer = None
+        self.frame_ready = False                      # the frame is shown once covers have had a moment to load
         self.reduced = menu.reduced_motion()
         self.show_badges = not xbmc.getCondVisibility('Skin.HasSetting(KScapeHideFormatBadges)')
         self.store = collectionui.store(self.kind)
@@ -149,19 +151,21 @@ class LanesWindow(xbmcgui.WindowXML):
         self.clicked_at = 0.0
         self.last_input = time.time()
         self.place_event = threading.Event()
-        self.head_row = [None] * self.lay.pool_rows   # the lane each name slot is placed at
-        self.head_text = [None] * self.lay.pool_rows
+        self.heal_at = time.time() + WM.HEAL_EVERY_S
+        self.retries = {}                             # poster url -> (attempts, next attempt time)
         self.all_movies, _, cached, _ = load_library(self.kind)
         if cached:
             threading.Thread(target=self._refresh_status, daemon=True).start()
         self.monitor = LibraryMonitor(self.kind, self._start_reload, self._item_changed)
         self.state_key = STATE_KEY if self.kind.name == 'movies' else f'{STATE_KEY}_{self.kind.name}'
         self.cid = self.start_cid or state.load().get(self.state_key) or 'new'
-        self.cam = (0, 0)
+        self.memory = {}                              # lane id -> the cover it was left on
+        self.cam_y = 0                                # the stack's camera
         self.focus = (0, 0)
         self._load()
         self.focus = self._start_cell(self.cid, self.start_key)
         self._place()
+        threading.Timer(0.5, self._replace_lanes).start()    # lanes partly in view as it opens
         self.ready = True
         perf.ready(self, f'collections:{self.kind.name}', source='cache' if cached else 'library')
         threading.Thread(target=self._placer_loop, daemon=True).start()
@@ -200,8 +204,11 @@ class LanesWindow(xbmcgui.WindowXML):
                     self.last_input = now
                     continue
                 if now - self.last_input >= WM.SETTLE_S:
-                    for glide in (self.frame_glide, self.cam_glide, self.head_glide):
+                    for glide in [self.v_glide] + self.cam_glide + self.frame_glide:
                         glide.settle(now)
+                if now - self.last_input >= 2.0 and now >= self.heal_at:
+                    self.heal_at = now + WM.HEAL_EVERY_S
+                    threading.Thread(target=self._heal_posters, daemon=True).start()
                 if now - polled < POLL_S:
                     continue
                 polled = now
@@ -257,50 +264,132 @@ class LanesWindow(xbmcgui.WindowXML):
             return self.rows[lane][col]
         return None
 
-    # ---- placing: slots, names, camera, frame (the wall's: window.py) -----------------------
+    def _col_of(self, lane):
+        """The cover lane `lane` is on: the focus's for the lane in focus, else where it was left."""
+        if lane == self.focus[1]:
+            return self.focus[0]
+        return min(self.memory.get(self.lanes[lane][0], 0), self.counts[lane] - 1)
 
-    def _origin(self):
-        """Top-left grid cell of the pool window around the camera centre."""
+    def _cam_x(self, lane):
+        """Lane `lane`'s camera: on its cover (centred, clamped to the lane)."""
+        return K.camera_x(self.lay, self.sx, self.counts[lane], self._col_of(lane))
+
+    def _heal_posters(self):
+        """Reload covers whose poster never arrived (the wall's: window.WallWindow._heal_posters). Kodi
+        loads a cover's artwork once; if the download failed the slot stays an empty card for the rest of
+        the session. While the view is idle the posters on show for a while are checked against Kodi's
+        texture cache (one query) and any still missing is asked for again, a few times, further apart
+        each time."""
+        now = time.time()
+        with self.lock:
+            pool = self.pool
+            slots = []
+            for k in range(self.pool_size):
+                if not pool.visible[k] or pool.shown[k] is None or not pool.cell[k]:
+                    continue
+                if now - pool.bound_at[k] < WM.HEAL_AFTER_S:
+                    continue
+                lane = self.row_lane[k // self.cols]
+                item = self._at(pool.cell[k][0], lane) if lane is not None else None
+                if item is not None and getattr(item, 'poster', '').startswith('image://'):
+                    slots.append((k, item.poster))
+        urls = list(dict.fromkeys(url for _, url in slots))
+        due = [u for u in urls if self.retries.get(u, (0, 0.0))[1] <= now
+               and self.retries.get(u, (0, 0.0))[0] < WM.HEAL_RETRIES]
+        if not due:
+            return
+        cached = {t.get('url') for t in rpc('Textures.GetTextures', {
+            'properties': ['url'],
+            'filter': {'or': [{'field': 'url', 'operator': 'is', 'value': u} for u in due]}}).get('textures', [])}
+        missing = [u for u in due if u not in cached]
+        for u in urls:
+            if u in cached:
+                self.retries.pop(u, None)
+        if not missing:
+            return
+        again = [(k, url) for k, url in slots if url in missing]
+        with self.lock:
+            if self.closing:
+                return
+            for k, url in again:
+                pool.reload_poster(k, url, 0)
+        time.sleep(0.2)                              # a few frames: Kodi drops the old texture
+        with self.lock:
+            if self.closing:
+                return
+            for k, url in again:
+                pool.reload_poster(k, url, 1)
+            for u in missing:
+                n = self.retries.get(u, (0, 0.0))[0]
+                self.retries[u] = (n + 1, now + WM.HEAL_EVERY_S * 2 ** n)
+
+    # ---- placing: slots, names, cameras, frame (the wall's: window.py) -----------------------
+
+    def _top_lane(self):
+        """The first lane of the lane rows around the stack's camera."""
         lay = self.lay
-        cx = self.cam[0] + lay.view[2] / 2.0
-        cy = self.cam[1] + lay.view[3] / 2.0
-        return int(cx // lay.pitch_x) - lay.pool_cols // 2, int(cy // lay.pitch_y) - lay.pool_rows // 2
+        return int((self.cam_y + lay.view[3] / 2.0) // lay.pitch_y) - self.nrows // 2
 
-    def _slot_cells(self):
-        cols, rows = self.lay.pool_cols, self.lay.pool_rows
-        c0, r0 = self._origin()
-        for k in range(self.pool_size):
-            i, j = k % cols, k // cols
-            yield k, (c0 + (i - c0) % cols, r0 + (j - r0) % rows)
+    def _lane_of_row(self):
+        """{lane row j: lane r} for the lanes around the camera: lane r is held by row r % nrows."""
+        r0 = self._top_lane()
+        return {r % self.nrows: r for r in range(r0, r0 + self.nrows)}
 
-    def _bind(self, k, cell, item, defer=False):
+    def _bind(self, k, cell, item, lane, defer=False):
         if item is None:
             self.pool.bind(k, cell, None)
         elif any(item is e for e in self.empty):      # (not ==: a Movie compares its own fields)
-            self.pool.bind(k, cell, item, collection_empty(self.lanes[cell[1]][0], self.days), False, '', defer=defer)
+            self.pool.bind(k, cell, item, collection_empty(self.lanes[lane][0], self.days), False, '', defer=defer)
         else:
             self.pool.bind(k, cell, item, self.kind.fallback(item), self.favs.contains(item),
                            self.kind.cover_badge(item, self.show_badges), defer=defer)
 
     def _rebind(self, defer=False):
-        for k, cell in self._slot_cells():
-            self._bind(k, cell, self._at(*cell), defer=defer)
-        self._bind_heads()
+        """Hand each lane row to its lane (placing it, naming it, its camera) and bind its slots: slot i
+        serves the columns congruent to i around the lane's camera."""
+        lay, cols = self.lay, self.cols
+        for j, r in self._lane_of_row().items():
+            live = 0 <= r < len(self.lanes)
+            if self.row_lane[j] != r:
+                self.rows_ctl[j].setPosition(0, r * lay.pitch_y)
+                self.row_lane[j] = r
+                self.row_col[j] = None
+            text = self.lanes[r][1] if live else ''
+            if self.head_text[j] != text:
+                self.setProperty(f'lane{j}', text)
+                self.head_text[j] = text
+            if live and self.row_col[j] != self._cam_x(r):
+                self._set_lane_camera(j, r)
+            c0 = int((self._cam_x(r) + lay.view[2] / 2.0) // lay.pitch_x) - cols // 2 if live else 0
+            for i in range(cols):
+                col = c0 + (i - c0) % cols
+                self._bind(j * cols + i, (col, 0), self._at(col, r) if live else None, r, defer=defer)
 
-    def _bind_heads(self):
-        """Each lane's name sits in the slot its row is congruent to; slots that leave the view are
-        moved to the lane that comes into it (as the cover slots are)."""
-        rows = self.lay.pool_rows
-        r0 = self._origin()[1]
-        for r in range(r0, r0 + rows):
-            k = r % rows
-            if self.head_row[k] != r:
-                self.getControl(1100 + k).setPosition(K.side(self.lay, self.sx), r * self.lay.pitch_y)
-                self.head_row[k] = r
-            text = self.lanes[r][1] if 0 <= r < len(self.lanes) else ''
-            if self.head_text[k] != text:
-                self.setProperty(f'lane{k}', text)
-                self.head_text[k] = text
+    def _set_lane_camera(self, j, r):
+        """Row j's camera and frame onto lane r's cover at once (a row handed to a new lane, or a refresh)."""
+        now = time.time()
+        x = self._cam_x(r)
+        self.camera_commit(j, self.cam_glide[j].plan((-x, 0), now, ms=0),
+                           self.frame_glide[j].plan(self._frame_pos(self._col_of(r)), now, ms=0))
+        self.row_col[j] = x
+
+    def _frame_pos(self, col):
+        """The frame's position in its lane row's camera: round the cover at `col`."""
+        return (col * self.lay.pitch_x - G.fx(self.lay), K.cover_top(self.lay) - self.lay.frame)
+
+    def camera_commit(self, j, cam=None, frame=None, stack=None):
+        """Install planned glides (Glide.plan) and start them with one property write."""
+        if stack is not None:
+            self.stack.setAnimations(stack)
+        if cam is not None:
+            self.cam_ctl[j].setAnimations(cam)
+        if frame is not None:
+            self.frame_ctl[j].setAnimations(frame)
+        self._write_motion()
+
+    def _write_motion(self):
+        glides = [self.v_glide] + self.cam_glide + self.frame_glide
+        HOME.setProperty(self.prop_motion, '.' + ''.join(f'{g.part}-{g.token}.' for g in glides))
 
     def _motion(self, tween, ms):
         """(ms, tween, ease) of a glide: Reduce motion keeps a short plain ease."""
@@ -308,91 +397,127 @@ class LanesWindow(xbmcgui.WindowXML):
             return WM.REDUCED_MS, 'sine', WM.ease_out_sine
         return ms, tween, ease_out_back if tween == 'back' else ease_out_cubic
 
-    def _frame_plan(self, animate=False):
-        """The focus frame's glide to the focused cover, from wherever it is drawn now."""
-        x, y = K.cell_xy(self.lay, *self.focus)
-        ms, tween, ease = self._motion(G.FRAME_TWEEN, G.FRAME_MS)
-        return self.frame_glide.plan((x - G.fx(self.lay), y - self.lay.frame), time.time(),
-                                     ms=ms if animate else 0, tween=tween, ease=ease)
-
-    def _cam_plans(self, target, animate=True):
-        """The camera's glide to `target`, and the names' (which follow its y)."""
-        lay = self.lay
-        now = time.time()
-        g = self.cam_glide
-        v = g.visual(now) if g.pos is not None else (-self.cam[0], -self.cam[1])
-        vis = (-v[0], -v[1])                          # camera drawn now (wall pixels)
-        # Never lag further than the pool's slack, or the screen edge would show empty cells.
-        dx = max(-lay.pitch_x * 1.3, min(lay.pitch_x * 1.3, target[0] - vis[0]))
-        dy = max(-lay.pitch_y * 1.1, min(lay.pitch_y * 1.1, target[1] - vis[1]))
-        animate = animate and (abs(dx) > 0.5 or abs(dy) > 0.5)
-        self.cam = target
-        ms, tween, ease = self._motion('cubic', G.PAN_MS)
-        ms = ms if animate else 0
-        cam = g.plan((-target[0], -target[1]), now, start=(dx - target[0], dy - target[1]),
-                     ms=ms, tween=tween, ease=ease)
-        names = self.head_glide.plan((0, -target[1]), now, start=(0, dy - target[1]),
-                                     ms=ms, tween=tween, ease=ease)
-        return cam, names
-
-    def _commit(self, frame=None, cam=None, names=None):
-        """Install planned glides (Glide.plan) and start them with one property write."""
-        if frame is not None:
-            self.frame.setAnimations(frame)
-        if cam is not None:
-            self.camera.setAnimations(cam)
-        if names is not None:
-            self.heads.setAnimations(names)
-        HOME.setProperty(self.prop_motion,
-                         f'{self.frame_glide.token}.{self.cam_glide.token}.{self.head_glide.token}')
-        if frame is not None and not self.frame_on:
-            self.frame_on = True         # placed now, shown a moment later (fades in)
-            threading.Timer(WM.FRAME_REVEAL_S, self._reveal_frame).start()
+    def _show_frame(self):
+        """The focus frame is the one of the lane row holding the focused lane. The first time it is
+        shown a moment late, once the covers have had one to load."""
+        j = self.focus[1] % self.nrows
+        if self.frame_ready:
+            self.setProperty(WM.PROP_FRAME, str(j))
+        elif self.frame_timer is None:
+            self.frame_timer = threading.Timer(WM.FRAME_REVEAL_S, self._reveal_frame)
+            self.frame_timer.start()
 
     def _reveal_frame(self):
-        if self.frame_on and not self.closing:
+        if not self.closing:
+            self.frame_ready = True
             try:
-                self.setProperty(WM.PROP_FRAME, '1')
+                with self.lock:
+                    self._show_frame()
             except RuntimeError:         # the window has closed
                 pass
 
     def _place(self):
         """Everything where it belongs, at once (opening, or the lanes changed under the frame)."""
+        for g in [self.v_glide] + self.cam_glide + self.frame_glide:
+            g.pos = None                 # drop whatever was drawn: it is placed afresh
+        self.row_lane = [None] * self.nrows
+        self.row_col = [None] * self.nrows
         if not self.lanes:
-            self.frame_on = False
             self.setProperty(WM.PROP_FRAME, '')
             self._rebind()
             return
-        cam, names = self._cam_plans(K.camera(self.lay, self.sx, self.counts, self.focus), animate=False)
-        self._commit(frame=self._frame_plan(False), cam=cam, names=names)
+        self.cam_y = K.camera_y(self.lay, len(self.lanes), self.focus[1])
+        self.stack.setAnimations(self.v_glide.plan((0, -self.cam_y), time.time(), ms=0))
+        self._write_motion()
         self._rebind()
+        self._show_frame()
 
     def _go(self, cell, reveal=False, snap=False):
-        """Focus `cell`: the frame and the camera glide there (keys centre the cover and bring the
-        lane to the top; the mouse, with `reveal`, moves the view only as far as the cover needs
-        to be whole, so the frame stays under the pointer). `snap`: no glide at all - the frame and the
-        camera are placed at once, and every slot with them (a wrap from one end of a lane to the other)."""
+        """Focus `cell`. Along its lane the frame and the lane's camera glide there (a key centres the
+        cover; the mouse, with `reveal`, moves the lane only as far as the cover needs to be whole, so the
+        frame stays under the pointer); `snap` (a wrap from one end of the lane to the other) places both at
+        once. Into another lane the stack glides to bring it to the top, the frame appears on the cover that
+        lane was left on, and the other lanes stay exactly as they are."""
+        old = self.focus
+        self.memory[self.lanes[old[1]][0]] = old[0]       # the lane being left stays on this cover
         self.focus = cell
-        self.last_input = time.time()
-        frame = self._frame_plan(animate=not snap)
+        self.memory[self.lanes[cell[1]][0]] = cell[0]
+        self.last_input = now = time.time()
+        lane = cell[1]
+        j = lane % self.nrows
+        animate = not snap
         if reveal:
-            target = K.reveal(self.lay, self.sx, self.counts, cell, self.cam)
+            x, cam_y = K.reveal(self.lay, self.sx, self.counts, cell, self._lane_x_now(lane), self.cam_y)
         else:
-            target = K.camera(self.lay, self.sx, self.counts, cell)
-        cam, names = self._cam_plans(target, animate=not snap) if target != tuple(self.cam) else (None, None)
-        self._commit(frame=frame, cam=cam, names=names)
-        self._rebind(defer=not snap)             # moves placed by the placer thread (at once for a snap)
+            x, cam_y = self._cam_x(lane), K.camera_y(self.lay, len(self.lanes), lane)
+        stack = cam = frame = None
+        was_y = self.cam_y
+        if cam_y != self.cam_y:
+            self.cam_y = cam_y
+            ms, tween, ease = self._motion('cubic', G.PAN_MS)
+            stack = self.v_glide.plan((0, -cam_y), now, ms=ms if animate else 0, tween=tween, ease=ease)
+        fms, ftween, fease = self._motion(G.FRAME_TWEEN, G.FRAME_MS)
+        cms, ctween, cease = self._motion('cubic', G.PAN_MS)
+        g = self.cam_glide[j]
+        here = g.visual(now)[0] if g.pos is not None else -self.row_col[j]
+        if abs(-x - here) > 0.5 or lane == old[1]:     # the lane's camera follows (not a lane merely taken up)
+            dx = max(-self.lay.pitch_x * 1.3, min(self.lay.pitch_x * 1.3, -x - here))
+            cam = g.plan((-x, 0), now, start=(-x - dx, 0), ms=cms if (animate and abs(dx) > 0.5) else 0,
+                         tween=ctween, ease=cease)
+            self.row_col[j] = x
+        along = lane == old[1]                         # the frame glides along a lane, is placed on a new one
+        frame = self.frame_glide[j].plan(self._frame_pos(cell[0]), now, ms=fms if (animate and along) else 0,
+                                         tween=ftween, ease=fease)
+        self.camera_commit(j, cam, frame, stack)       # installed before any other lane row is handed over
+        self._show_frame()
+        self._rebind(defer=animate)                    # the slots the move brought into range
         self.place_event.set()
+        entering = self._lanes_in_view(self.cam_y) - self._lanes_in_view(was_y)
+        if entering:                                   # lanes sliding in: set their slots as they arrive
+            threading.Timer(0.12, self._replace_lanes, args=(entering,)).start()
+
+    def _lanes_in_view(self, cam_y):
+        """The lanes (even in part) in view with the stack's camera at `cam_y`."""
+        lay = self.lay
+        return {r for r in range(len(self.lanes))
+                if r * lay.pitch_y - cam_y + lay.pitch_y > 0 and r * lay.pitch_y - cam_y < lay.view[3]}
+
+    def _replace_lanes(self, lanes=None):
+        """Place and bind again the slots of `lanes` (every lane in view by default). Slots placed while
+        their lane was still below the screen's edge were not drawn until something moved them (only the
+        cover left at its default place showed), so as a lane scrolls in its slots are set as if new."""
+        with self.lock:
+            if self.closing or not self.lanes:
+                return
+            lanes = self._lanes_in_view(self.cam_y) if lanes is None else lanes
+            for j, r in enumerate(self.row_lane):
+                if r not in lanes:
+                    continue
+                for i in range(self.cols):
+                    k = j * self.cols + i
+                    self.pool.cell[k] = None
+                    self.pool.shown[k] = None
+            self._rebind()
+
+    def _lane_x_now(self, lane):
+        """Lane `lane`'s camera x as drawn this instant (mid-glide included)."""
+        j = lane % self.nrows
+        g = self.cam_glide[j]
+        if self.row_lane[j] == lane and g.pos is not None:
+            return -g.visual(time.time())[0]
+        return self._cam_x(lane)
 
     def _refresh(self, focus_cid=None, focus_key=None):
         """Recompute everything (library or collections changed). The focus stays on its lane and cover
         (`focus_cid` / `focus_key` move it), the view is set again without a glide."""
         keep = focus_cid is None
+        if self.lanes:
+            self.memory[self.lanes[self.focus[1]][0]] = self.focus[0]
         if self.lanes and keep:
             focus_cid = self.lanes[self.focus[1]][0]
             row = self._current()
             focus_key = row[0].key if row else None
-        col = self.focus[0] if keep else 0
+        col = self.focus[0] if keep else self.memory.get(focus_cid, 0)
         self._load()
         self.focus = self._start_cell(focus_cid or self.cid, focus_key, col)
         self._place()
@@ -433,7 +558,8 @@ class LanesWindow(xbmcgui.WindowXML):
         self._follow(follow)
 
     def _move(self, key):
-        cell = K.step(self.focus, key, self.counts)
+        memory = {i: self.memory.get(cid, 0) for i, (cid, _, _) in enumerate(self.lanes)}
+        cell = K.step(self.focus, key, self.counts, memory)
         if cell != self.focus:
             self._go(cell, snap=K.wraps(self.focus, cell))
 
@@ -447,19 +573,17 @@ class LanesWindow(xbmcgui.WindowXML):
         vw, vh = G.view_size(self.lay)
         return (x, y) if 0 <= x < vw and 0 <= y < vh else None
 
-    def _camera_now(self):
-        """The camera as drawn this instant (wall pixels), mid-glide included."""
-        g = self.cam_glide
-        if g.pos is None:
-            return self.cam
-        v = g.visual(time.time())
-        return (-v[0], -v[1])
+    def _cam_y_now(self):
+        """The stack's camera as drawn this instant (wall pixels), mid-glide included."""
+        g = self.v_glide
+        return self.cam_y if g.pos is None else -g.visual(time.time())[1]
 
     def _pointed(self, action):
         at = self._pointer(action)
         if at is None:
             return None
-        return K.cell_at(self.lay, self._camera_now(), at[0], at[1], self.counts)
+        xs = [self._lane_x_now(i) for i in range(len(self.lanes))]
+        return K.cell_at(self.lay, xs, self._cam_y_now(), at[0], at[1], self.counts)
 
     def _mouse_over(self, action):
         """Hovering a cover selects it: the frame glides under the pointer, and the view moves only when

@@ -34,11 +34,24 @@
 			<width>1920</width>
 			<height>1080</height>
 			<control type="group" id="1000">
-				<description>Camera</description>
-				<control type="group">
-					<description>Covers sit this far below their lane's top, under its name</description>
-					<top>88</top>
-			<control type="group" id="1006">
+				<description>The stack: slides up and down</description>
+				<control type="group" id="1006"/>
+				<control type="group" id="1400">
+					<description>Lane row 0: placed at its lane's y by the window</description>
+					<control type="label" id="1100">
+						<left>84</left>
+						<width>1796</width>
+						<height>62</height>
+						<aligny>bottom</aligny>
+						<font>kscape_title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane0)]</label>
+					</control>
+					<control type="group" id="1200">
+						<description>Lane row 0's camera: slid sideways by the window</description>
+						<control type="group">
+							<top>88</top>
+			<control type="group">
 				<description>Pool A</description>
 			<control type="group" id="10000">
 				<width>186</width>
@@ -950,6 +963,65 @@
 					</control>
 				</control>
 			</control>
+			</control>
+						</control>
+					<control type="group">
+						<description>Focus frame of lane row 0: shown while Window.Property(kscape.frame) is 0</description>
+						<visible>String.IsEqual(Window.Property(kscape.frame),0)</visible>
+						<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="1300">
+							<width>230</width>
+							<height>323</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>301</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>208</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+						</control>
+					</control>
+					</control>
+				</control>
+				<control type="group" id="1401">
+					<description>Lane row 1: placed at its lane's y by the window</description>
+					<control type="label" id="1101">
+						<left>84</left>
+						<width>1796</width>
+						<height>62</height>
+						<aligny>bottom</aligny>
+						<font>kscape_title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane1)]</label>
+					</control>
+					<control type="group" id="1201">
+						<description>Lane row 1's camera: slid sideways by the window</description>
+						<control type="group">
+							<top>88</top>
+			<control type="group">
+				<description>Pool A</description>
 			<control type="group" id="10013">
 				<width>186</width>
 				<height>279</height>
@@ -1860,6 +1932,65 @@
 					</control>
 				</control>
 			</control>
+			</control>
+						</control>
+					<control type="group">
+						<description>Focus frame of lane row 1: shown while Window.Property(kscape.frame) is 1</description>
+						<visible>String.IsEqual(Window.Property(kscape.frame),1)</visible>
+						<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="1301">
+							<width>230</width>
+							<height>323</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>301</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>208</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+						</control>
+					</control>
+					</control>
+				</control>
+				<control type="group" id="1402">
+					<description>Lane row 2: placed at its lane's y by the window</description>
+					<control type="label" id="1102">
+						<left>84</left>
+						<width>1796</width>
+						<height>62</height>
+						<aligny>bottom</aligny>
+						<font>kscape_title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane2)]</label>
+					</control>
+					<control type="group" id="1202">
+						<description>Lane row 2's camera: slid sideways by the window</description>
+						<control type="group">
+							<top>88</top>
+			<control type="group">
+				<description>Pool A</description>
 			<control type="group" id="10026">
 				<width>186</width>
 				<height>279</height>
@@ -2770,6 +2901,65 @@
 					</control>
 				</control>
 			</control>
+			</control>
+						</control>
+					<control type="group">
+						<description>Focus frame of lane row 2: shown while Window.Property(kscape.frame) is 2</description>
+						<visible>String.IsEqual(Window.Property(kscape.frame),2)</visible>
+						<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="1302">
+							<width>230</width>
+							<height>323</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>301</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>208</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+						</control>
+					</control>
+					</control>
+				</control>
+				<control type="group" id="1403">
+					<description>Lane row 3: placed at its lane's y by the window</description>
+					<control type="label" id="1103">
+						<left>84</left>
+						<width>1796</width>
+						<height>62</height>
+						<aligny>bottom</aligny>
+						<font>kscape_title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane3)]</label>
+					</control>
+					<control type="group" id="1203">
+						<description>Lane row 3's camera: slid sideways by the window</description>
+						<control type="group">
+							<top>88</top>
+			<control type="group">
+				<description>Pool A</description>
 			<control type="group" id="10039">
 				<width>186</width>
 				<height>279</height>
@@ -3680,6 +3870,65 @@
 					</control>
 				</control>
 			</control>
+			</control>
+						</control>
+					<control type="group">
+						<description>Focus frame of lane row 3: shown while Window.Property(kscape.frame) is 3</description>
+						<visible>String.IsEqual(Window.Property(kscape.frame),3)</visible>
+						<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="1303">
+							<width>230</width>
+							<height>323</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>301</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>208</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+						</control>
+					</control>
+					</control>
+				</control>
+				<control type="group" id="1404">
+					<description>Lane row 4: placed at its lane's y by the window</description>
+					<control type="label" id="1104">
+						<left>84</left>
+						<width>1796</width>
+						<height>62</height>
+						<aligny>bottom</aligny>
+						<font>kscape_title</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane4)]</label>
+					</control>
+					<control type="group" id="1204">
+						<description>Lane row 4's camera: slid sideways by the window</description>
+						<control type="group">
+							<top>88</top>
+			<control type="group">
+				<description>Pool A</description>
 			<control type="group" id="10052">
 				<width>186</width>
 				<height>279</height>
@@ -4591,92 +4840,46 @@
 				</control>
 			</control>
 			</control>
-				</control>
-			<control type="group">
-				<description>Focus frame reveal: hidden until window.py sets Window.Property(kscape.frame) (the wall is placed and its covers have had a moment to load), then fades in. A wrapper, because Python replaces the animations of the frame itself.</description>
-				<visible>!String.IsEmpty(Window.Property(kscape.frame))</visible>
-				<animation effect="fade" start="0" end="100" time="200">Visible</animation>
-			<control type="group" id="1001">
-				<description>Focus frame</description>
-				<width>230</width>
-				<height>323</height>
-				<control type="image" id="1002">
-					<left>0</left>
-					<top>0</top>
-					<width>230</width>
-					<height>22</height>
-					<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-				</control>
-				<control type="image" id="1003">
-					<left>0</left>
-					<top>301</top>
-					<width>230</width>
-					<height>22</height>
-					<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-				</control>
-				<control type="image" id="1004">
-					<left>0</left>
-					<top>22</top>
-					<width>22</width>
-					<height>279</height>
-					<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-				</control>
-				<control type="image" id="1005">
-					<left>208</left>
-					<top>22</top>
-					<width>22</width>
-					<height>279</height>
-					<texture colordiffuse="kscape_amber">kscape-white.png</texture>
-				</control>
-			</control>
-			</control>
-			</control>
-			<control type="group" id="1099">
-				<description>Lane names: slide up and down with the camera, never across</description>
-				<control type="label" id="1100">
-					<description>Lane name 0: placed beside its lane by the window</description>
-					<width>1796</width>
-					<height>62</height>
-					<aligny>bottom</aligny>
-					<font>kscape_title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane0)]</label>
-				</control>
-				<control type="label" id="1101">
-					<description>Lane name 1: placed beside its lane by the window</description>
-					<width>1796</width>
-					<height>62</height>
-					<aligny>bottom</aligny>
-					<font>kscape_title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane1)]</label>
-				</control>
-				<control type="label" id="1102">
-					<description>Lane name 2: placed beside its lane by the window</description>
-					<width>1796</width>
-					<height>62</height>
-					<aligny>bottom</aligny>
-					<font>kscape_title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane2)]</label>
-				</control>
-				<control type="label" id="1103">
-					<description>Lane name 3: placed beside its lane by the window</description>
-					<width>1796</width>
-					<height>62</height>
-					<aligny>bottom</aligny>
-					<font>kscape_title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane3)]</label>
-				</control>
-				<control type="label" id="1104">
-					<description>Lane name 4: placed beside its lane by the window</description>
-					<width>1796</width>
-					<height>62</height>
-					<aligny>bottom</aligny>
-					<font>kscape_title</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane4)]</label>
+						</control>
+					<control type="group">
+						<description>Focus frame of lane row 4: shown while Window.Property(kscape.frame) is 4</description>
+						<visible>String.IsEqual(Window.Property(kscape.frame),4)</visible>
+						<animation effect="fade" start="0" end="100" time="200">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="1304">
+							<width>230</width>
+							<height>323</height>
+							<control type="image">
+								<left>0</left>
+								<top>0</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>301</top>
+								<width>230</width>
+								<height>22</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>0</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+							<control type="image">
+								<left>208</left>
+								<top>22</top>
+								<width>22</width>
+								<height>279</height>
+								<texture colordiffuse="kscape_amber">kscape-white.png</texture>
+							</control>
+						</control>
+					</control>
+					</control>
 				</control>
 			</control>
 		</control>

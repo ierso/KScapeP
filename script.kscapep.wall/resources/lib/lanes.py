@@ -1,17 +1,18 @@
 """Collections as swimlanes (pure Python): one horizontal strip of covers per collection, stacked
 vertically. The window is lanewindow.py, its XML lanexml.py.
 
-It is the Covers wall with its rows made lanes: a grid of cells (col, lane) on the wall's cover size
-and pitch, one camera over it (the wall's own: lanewindow.py glides it and the focus frame with the
-wall's Glide), and each lane's name above its covers. Moving is deterministic:
+It is the Covers wall with its rows made lanes: cells (col, lane) on the wall's cover size and pitch,
+moved by the wall's own Glide. Every lane has a camera of its own (a lane scrolls by itself and stays
+where it was left), and a vertical camera brings a lane to the top. Moving is deterministic:
 
   Left / Right   along the lane and wrapping: Right on the last cover goes to the first, Left on the
-                 first goes to the last (the camera runs back to the start)
-  Up / Down      the lane above / below (no wrap past the first or last lane), always on its first
-                 cover, never the same column; the lane comes to the top of the view
+                 first goes to the last (shown as a snap, not a glide)
+  Up / Down      the lane above / below (no wrap past the first or last lane), on the cover that
+                 lane was left on (its first one until it has been browsed); the lane being left
+                 stays exactly where it is
 
-Cells are in wall pixels: cover (col, lane) has its top-left at cell_xy(). The camera is the wall
-pixel at the view's top-left; the wall draws everything at minus the camera.
+Cells are in wall pixels: cover (col, lane) has its top-left at cell_xy(). A lane's camera x is the
+lane pixel at the view's left edge; the vertical camera y is the stack's pixel at the view's top.
 """
 import math
 
@@ -90,46 +91,38 @@ def camera_y(L, lanes, lane):
     return int(round(max(lo, min(hi, lane * lane_h(L) - TOP_PAD))))
 
 
-def camera(L, sx, counts, cell):
-    """The camera that frames `cell` = (col, lane): across, the cover centred (the wall's rule); down,
-    the lane at the top. `counts` is how many covers each lane has."""
-    col, lane = cell
-    return camera_x(L, sx, counts[lane], col), camera_y(L, len(counts), lane)
-
-
-def reveal(L, sx, counts, cell, current):
-    """The camera showing `cell` whole (with its frame) moving the wall as little as possible: `current`
-    itself when it is on screen already (the mouse: centring would carry the cover from under the
-    pointer; the wall's camera_reveal)."""
+def reveal(L, sx, counts, cell, cam_x, cam_y):
+    """The cameras showing `cell` whole (with its frame) moving as little as possible: (x of its lane's
+    camera, y of the stack), unchanged when the cover is on screen already (the mouse: centring would
+    carry the cover from under the pointer; the wall's camera_reveal)."""
     col, lane = cell
     vw, vh = L.view[2], L.view[3]
     x, y = cell_xy(L, col, lane)
     fx, fy = L.frame_x if L.frame_x is not None else L.frame, L.frame
-    cx, cy = current
     lo, hi = _x_range(L, sx, counts[lane])
     gap = L.pitch_x - L.cover_w
-    if cx > x - fx:
-        cx = x - fx - gap
-    elif cx < x + L.cover_w + fx - vw:
-        cx = x + L.cover_w + fx - vw + gap
-    cx = max(lo, min(hi, cx))
-    if y - fy - HEAD_H < cy or y + L.cover_h + fy > cy + vh:
-        cy = camera_y(L, len(counts), lane)
-    return int(round(cx)), int(round(cy))
+    if cam_x > x - fx:
+        cam_x = x - fx - gap
+    elif cam_x < x + L.cover_w + fx - vw:
+        cam_x = x + L.cover_w + fx - vw + gap
+    cam_x = max(lo, min(hi, cam_x))
+    if y - fy - HEAD_H < cam_y or y + L.cover_h + fy > cam_y + vh:
+        cam_y = camera_y(L, len(counts), lane)
+    return int(round(cam_x)), int(round(cam_y))
 
 
-def cell_at(L, camera, x, y, counts):
-    """The cover under view point (x, y) with the camera at `camera`: (col, lane), or None over a
-    gutter, a name, or past the end of a lane."""
-    wx, wy = x + camera[0], y + camera[1]
-    if wx < 0 or wy < 0:
+def cell_at(L, cam_xs, cam_y, x, y, counts):
+    """The cover under view point (x, y), with the stack's camera at `cam_y` and lane i's at
+    `cam_xs[i]`: (col, lane), or None over a gutter, a name, or past the end of a lane."""
+    wy = y + cam_y
+    if wy < 0:
         return None
-    lane, col = int(wy // lane_h(L)), int(wx // L.pitch_x)
-    if lane >= len(counts) or col >= max(1, counts[lane]):
+    lane = int(wy // lane_h(L))
+    if lane >= len(counts) or not 0 <= wy - lane * lane_h(L) - cover_top(L) <= L.cover_h:
         return None
-    if not 0 <= wx - col * L.pitch_x <= L.cover_w:
-        return None
-    if not 0 <= wy - lane * lane_h(L) - cover_top(L) <= L.cover_h:
+    wx = x + cam_xs[lane]
+    col = int(wx // L.pitch_x)
+    if wx < 0 or col >= max(1, counts[lane]) or not 0 <= wx - col * L.pitch_x <= L.cover_w:
         return None
     return col, lane
 
@@ -147,14 +140,17 @@ def item_at(rows, empty, col, lane):
 
 # ---- moves ----------------------------------------------------------------------------------
 
-def step(cell, key, counts):
-    """The cell Left / Right / Up / Down ('left', 'right', 'up', 'down') leads to from `cell`."""
+def step(cell, key, counts, memory=None):
+    """The cell Left / Right / Up / Down ('left', 'right', 'up', 'down') leads to from `cell`. Up and
+    Down land on the cover the other lane was left on (`memory[lane]`; its first cover by default)."""
     col, lane = cell
     if key in ('left', 'right'):
         n = counts[lane]
         return (((col + (1 if key == 'right' else -1)) % n if n else 0), lane)
     target = max(0, min(len(counts) - 1, lane + (1 if key == 'down' else -1)))
-    return (0, target) if target != lane else cell
+    if target == lane:
+        return cell
+    return (min((memory or {}).get(target, 0), counts[target] - 1), target)
 
 
 def wraps(before, after):

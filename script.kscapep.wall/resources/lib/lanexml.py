@@ -1,46 +1,98 @@
-"""The Collections view's window XML: the Covers wall's, with its rows made lanes (lanes.py).
+"""The Collections view's window XML: the Covers wall's pieces, one lane per row (lanes.py).
 
 Built from the wall's layout (geometry.py) with the wall's own pieces (wallxml.py): the recycled
-cover slots with their poster, fallback title, format badge and heart, the amber focus frame, the
-camera and the black masks. Nothing here is a Kodi list to scroll: like the wall, the window
-(lanewindow.py) binds the slots and moves the camera and the frame with runtime slide animations, so
-the frame glides and the lanes pan exactly as they do on Covers.
+cover slots with their poster, fallback title, format badge and heart, the amber focus frame bars, and
+the black masks. Nothing here is a Kodi list to scroll: like the wall, the window (lanewindow.py) binds
+the slots and moves cameras and the frame with runtime slide animations, so the frame glides and the
+lanes pan exactly as they do on Covers.
+
+Unlike the wall, every lane has a camera of its own: a lane scrolls by itself and keeps its place while
+another is browsed. So the window holds a few lane rows (lanes.pool_rows), each reused for whichever lane
+comes into view, and each with its own slots, x camera and focus frame.
 
 tools/gen_collections_xml.py writes the shipped files for a 16:9 screen: script-kscape-lanes.xml
 (2:3 posters: movies, TV shows) and script-kscape-lanes-square.xml (album covers). On an ultrawide
 screen or in a CinemaScope band (display.py) the window builds the XML for its adapted layout
 (G.adapt) here and opens it from the add-on's profile folder (wallxml.prepare).
 
-Control ids (k = 0..POOL-1, the pool's slots, POOL = pool_cols x lanes.pool_rows):
+Control ids (j = 0..R-1 the lane rows, R = lanes.pool_rows; k = j * pool_cols + i the slots):
   900          focus sink (keeps Kodi delivering actions to the window)
   998          viewport group, at the view (the screen, or a CinemaScope band)
-  1000         camera group: placed at minus the camera by runtime slide animations (window.Glide)
-  1001         amber focus frame (1002-1005 its bars), in the camera group
-  1006         the slots' group, 10000+k each: card, fallback title, poster, badge, heart, all drawn
-               from Container(1990)'s item k
-  1099         the names' group: moved with the camera's y only, so a name stays at the left edge
-  1100+k       the name slot k (a lane's name): its text is Window.Property(lane<k>), placed by Python
+  1000         the stack: placed at minus the camera's y by a runtime slide animation (window.Glide)
+  1400+j       lane row j, placed at its lane's y by Python: its name (1100+j, Window.Property(lane<j>))
+               and 1200+j, the lane's x camera (a runtime slide animation), which holds 10000+k, the
+               slots (drawn from Container(1990)'s item k), and 1300+j, the amber focus frame, shown
+               while Window.Property(kscape.frame) is j
+  1006         empty group the window's Pool expects
   1950         message when there are no collections
   1971-1974    black masks outside a band
 """
+import re
+
 from . import geometry as G
 from . import lanes as K
 from . import wallxml as W
 
 HEAD_FONT = 'kscape_title'
-HEADS, HEAD_BASE = 1099, 1100
+HEAD_BASE, CAM_BASE, FRAME_BASE, ROW_BASE = 1100, 1200, 1300, 1400
+PROP_FRAME = 'kscape.frame'
 BG = 'FF060607'                # the cover wall's black
 
 
-def head(k, L, sx):
-    return f'''				<control type="label" id="{HEAD_BASE + k}">
-					<description>Lane name {k}: placed beside its lane by the window</description>
-					<width>{L.view[2] - K.side(L, sx) - 40}</width>
-					<height>{K.HEAD_H}</height>
-					<aligny>bottom</aligny>
-					<font>{HEAD_FONT}</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$INFO[Window.Property(lane{k})]</label>
+def slots(j, L):
+    """The wall's slot XML for lane row j: ids and data-list indexes moved to its own block."""
+    text = W.slot(10000, L._replace(pool_rows=1))
+    off = j * L.pool_cols
+    text = text.replace('<control type="group" id="1006">', '<control type="group">')
+    text = re.sub(r'ListItemAbsolute\((\d+)\)', lambda m: f'ListItemAbsolute({int(m.group(1)) + off})', text)
+    return re.sub(r'id="(1\d{4})"', lambda m: f'id="{int(m.group(1)) + off}"', text)
+
+
+def frame(j, L):
+    """The wall's focus frame (wallxml.focus_frame), one per lane row so it moves with its lane's camera."""
+    t, tx = L.frame, G.fx(L)
+    w, h = L.cover_w + 2 * tx, L.cover_h + 2 * t
+    bars = [(0, 0, w, t), (0, h - t, w, t), (0, t, tx, h - 2 * t), (w - tx, t, tx, h - 2 * t)]
+    out = [f'''					<control type="group">
+						<description>Focus frame of lane row {j}: shown while Window.Property(kscape.frame) is {j}</description>
+						<visible>String.IsEqual(Window.Property({PROP_FRAME}),{j})</visible>
+						<animation effect="fade" start="0" end="100" time="{W.FRAME_FADE_MS}">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+						<control type="group" id="{FRAME_BASE + j}">
+							<width>{w}</width>
+							<height>{h}</height>''']
+    for x0, y0, bw, bh in bars:
+        out.append(f'''							<control type="image">
+								<left>{x0}</left>
+								<top>{y0}</top>
+								<width>{bw}</width>
+								<height>{bh}</height>
+								<texture colordiffuse="{W.AMBER}">kscape-white.png</texture>
+							</control>''')
+    out.append('						</control>\n					</control>')
+    return '\n'.join(out)
+
+
+def row(j, L, sx):
+    return f'''				<control type="group" id="{ROW_BASE + j}">
+					<description>Lane row {j}: placed at its lane's y by the window</description>
+					<control type="label" id="{HEAD_BASE + j}">
+						<left>{K.side(L, sx)}</left>
+						<width>{L.view[2] - K.side(L, sx) - 40}</width>
+						<height>{K.HEAD_H}</height>
+						<aligny>bottom</aligny>
+						<font>{HEAD_FONT}</font>
+						<textcolor>FFFFFFFF</textcolor>
+						<label>$INFO[Window.Property(lane{j})]</label>
+					</control>
+					<control type="group" id="{CAM_BASE + j}">
+						<description>Lane row {j}'s camera: slid sideways by the window</description>
+						<control type="group">
+							<top>{K.cover_top(L)}</top>
+{slots(j, L)}
+						</control>
+{frame(j, L)}
+					</control>
 				</control>'''
 
 
@@ -75,7 +127,7 @@ def build(L, sx=1.0):
 
 def _build(L, sx):
     vx, vy, vw, vh = L.view
-    heads = '\n'.join(head(k, L, sx) for k in range(L.pool_rows))
+    rows = '\n'.join(row(j, L, sx) for j in range(L.pool_rows))
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <!-- GENERATED by tools/gen_collections_xml.py from resources/lib/lanexml.py ({L.name} covers). Do not edit by hand. -->
 <window>
@@ -112,17 +164,9 @@ def _build(L, sx):
 			<width>{vw}</width>
 			<height>{vh}</height>
 			<control type="group" id="1000">
-				<description>Camera</description>
-				<control type="group">
-					<description>Covers sit this far below their lane's top, under its name</description>
-					<top>{K.cover_top(L)}</top>
-{W.slot(10000, L)}
-				</control>
-{W.focus_frame(L)}
-			</control>
-			<control type="group" id="{HEADS}">
-				<description>Lane names: slide up and down with the camera, never across</description>
-{heads}
+				<description>The stack: slides up and down</description>
+				<control type="group" id="1006"/>
+{rows}
 			</control>
 		</control>
 		<control type="label" id="1950">
