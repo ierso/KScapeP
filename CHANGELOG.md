@@ -2,6 +2,18 @@
 
 All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
 
+## [Unreleased]
+
+### Changed
+- Movies, TV Shows and Music > Collections is now a vertical stack of swimlanes: one lane per collection,
+  its name above a single strip of covers drawn as the Covers wall draws them (size, gutter, amber focus
+  frame gliding to the next cover, pan easing, mouse hover), and laid out for 16:9, ultrawide and CinemaScope screens. Left / Right wrap round the
+  lane; Up / Down go to the lane above or below, always on its first cover. The bottom tab bar and the
+  four-poster preview are gone. The Scenes and Demo Scripts lists keep their earlier screen.
+- C on a cover opens the collection's menu in three sections: Collection Options (Open as cover wall,
+  Sort by Collection Order / Alphabetical / Date Added / Year, Hide from Main), Manage Collections (New,
+  Move up / down, Rename, Change smart playlist, Delete) and System Actions (Search, Exit to Home Page).
+
 ## [0.26.0] - 2026-12-16
 
 ### Added

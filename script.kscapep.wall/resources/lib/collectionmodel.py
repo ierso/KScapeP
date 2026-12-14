@@ -253,11 +253,15 @@ class Store:
 
     'exclude_from_main' (only ever written when true) keeps a collection's titles off the Main Movies
     wall and list (window._base); they still show in the collection itself, Search and Explore.
+
+    'sorts' ({collection id: key}, built-in ids too) is how each swimlane is ordered (lanes.SORTS);
+    absent when every lane is in its own order.
     """
 
     def __init__(self, path):
         self.path = path
         self.items = []
+        self.sorts = {}
         self.next = 1
         self.stamp = None
         self.load()
@@ -284,6 +288,8 @@ class Store:
                 item['smart'] = str(c['smart'])
             if c.get('exclude_from_main') is True:
                 item['exclude_from_main'] = True
+        sorts = data.get('sorts')
+        self.sorts = {str(k): str(v) for k, v in sorts.items()} if isinstance(sorts, dict) else {}
         self.next = max([int(data.get('next') or 1)] + [int(c['id'][1:]) + 1 for c in self.items
                                                          if c['id'][1:].isdigit()])
 
@@ -296,6 +302,8 @@ class Store:
 
     def save(self):
         data = {'version': 1, 'next': self.next, 'collections': self.items}
+        if self.sorts:
+            data['sorts'] = self.sorts
         try:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             tmp = self.path + '.tmp'
@@ -382,7 +390,23 @@ class Store:
 
     def delete(self, cid):
         self.items = [c for c in self.items if c['id'] != cid]
+        self.sorts.pop(cid, None)
         self.save()
+
+    def sort_of(self, cid):
+        """How collection `cid` (built in or the user's) is ordered along its swimlane: a key of
+        lanes.SORTS, 'collection' (its own order) unless chosen otherwise."""
+        return self.sorts.get(cid, 'collection')
+
+    def set_sort(self, cid, key):
+        """Order a swimlane by `key`; stored only while it differs from the collection's own order."""
+        if key == 'collection':
+            changed = self.sorts.pop(cid, None) is not None
+        else:
+            changed = self.sorts.get(cid) != key
+            self.sorts[cid] = key
+        if changed:
+            self.save()
 
     def contains(self, cid, keys):
         """Whether the collection holds any of `keys` (member_key of each copy of one item)."""

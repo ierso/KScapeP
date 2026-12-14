@@ -2146,3 +2146,43 @@ msgstr "Masquer des Séries principales"
 msgctxt "#32611"
 msgid "playlist missing"
 msgstr "playlist introuvable"
+
+msgctxt "#32710"
+msgid "Collection Order"
+msgstr "Ordre de la collection"
+
+msgctxt "#32711"
+msgid "Alphabetical"
+msgstr "Alphabétique"
+
+msgctxt "#32712"
+msgid "Date Added"
+msgstr "Date d’ajout"
+
+msgctxt "#32713"
+msgid "Year"
+msgstr "Année"
+
+msgctxt "#32714"
+msgid "Collection Options"
+msgstr "Options de la collection"
+
+msgctxt "#32715"
+msgid "Manage Collections"
+msgstr "Gérer les collections"
+
+msgctxt "#32716"
+msgid "System Actions"
+msgstr "Actions système"
+
+msgctxt "#32717"
+msgid "Sort by"
+msgstr "Trier par"
+
+msgctxt "#32718"
+msgid "Move collection up"
+msgstr "Monter la collection"
+
+msgctxt "#32719"
+msgid "Move collection down"
+msgstr "Descendre la collection"

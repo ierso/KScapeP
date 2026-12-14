@@ -31,7 +31,8 @@ class Kind:
     has_extra = False               # a second, slower query fills in more (movie cast)
     merges = False                  # separate library copies of one film share a cover
     child_types = ()                # notification item types that change one of ours (a song)
-    collections_xml = 'script-kscape-collections.xml'
+    collections_xml = 'script-kscape-collections.xml'      # the Scenes and Demo Scripts screen (collectionwindow.py)
+    lanes_xml = 'script-kscape-lanes.xml'                  # Collections: swimlanes (lanewindow.py)
     s_count, s_count_one = 32154, 32155     # "{} movies", "1 movie" (collections heading)
 
     def total(self):
@@ -188,6 +189,7 @@ class Music(Kind):
     item_type = 'album'
     child_types = ('song',)
     collections_xml = 'script-kscape-collections-square.xml'
+    lanes_xml = 'script-kscape-lanes-square.xml'
     s_count, s_count_one = 32183, 32184
     record = Album
     score_fn = staticmethod(album_score)
