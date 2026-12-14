@@ -51,6 +51,22 @@ class StepTest(unittest.TestCase):
         self.assertEqual(K.step((3, 2), 'down', self.COUNTS), (3, 2))
 
 
+class WrapTest(unittest.TestCase):
+    def test_end_to_end_is_a_wrap(self):
+        counts = [5, 5]
+        self.assertTrue(K.wraps((4, 0), K.step((4, 0), 'right', counts)))
+        self.assertTrue(K.wraps((0, 1), K.step((0, 1), 'left', counts)))
+
+    def test_ordinary_moves_are_not(self):
+        counts = [5, 5]
+        self.assertFalse(K.wraps((2, 0), K.step((2, 0), 'right', counts)))
+        self.assertFalse(K.wraps((0, 0), K.step((0, 0), 'down', counts)))
+        self.assertFalse(K.wraps((1, 0), K.step((1, 0), 'left', counts)))
+
+    def test_a_two_cover_lane_just_steps(self):
+        self.assertFalse(K.wraps((1, 0), K.step((1, 0), 'right', [2])))
+
+
 class CameraTest(unittest.TestCase):
     def test_first_cover_sits_at_the_side_margin(self):
         cx, cy = K.camera(LAY, 1.0, [30, 30], (0, 0))
@@ -115,6 +131,23 @@ class CellAtTest(unittest.TestCase):
     def test_follows_the_camera(self):
         x, y = K.cell_xy(LAY, 8, 0)
         self.assertEqual(K.cell_at(LAY, (x - 100, 0), 105, y + 5, self.COUNTS), (8, 0))
+
+
+class ItemAtTest(unittest.TestCase):
+    ROWS = [[(film('A'), None), (film('B'), None)], []]
+    EMPTY = [None, SimpleNamespace(key='empty')]
+
+    def test_a_negative_column_is_nothing_not_the_last_cover(self):
+        self.assertIsNone(K.item_at(self.ROWS, self.EMPTY, -1, 0))
+        self.assertIsNone(K.item_at(self.ROWS, self.EMPTY, -1, 1))
+
+    def test_covers_and_the_end_of_the_lane(self):
+        self.assertEqual(K.item_at(self.ROWS, self.EMPTY, 1, 0).title, 'B')
+        self.assertIsNone(K.item_at(self.ROWS, self.EMPTY, 2, 0))
+
+    def test_an_empty_lane_has_its_one_card(self):
+        self.assertIs(K.item_at(self.ROWS, self.EMPTY, 0, 1), self.EMPTY[1])
+        self.assertIsNone(K.item_at(self.ROWS, self.EMPTY, 1, 1))
 
 
 class LayoutTest(unittest.TestCase):

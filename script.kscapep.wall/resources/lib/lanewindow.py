@@ -248,12 +248,7 @@ class LanesWindow(xbmcgui.WindowXML):
 
     def _at(self, col, lane):
         """The item of cell (col, lane): a cover, an empty lane's card, or None past a lane's end."""
-        if not 0 <= lane < len(self.rows):
-            return None
-        rows = self.rows[lane]
-        if col < len(rows):
-            return rows[col][0]
-        return self.empty[lane] if not rows and col == 0 else None
+        return K.item_at(self.rows, self.empty, col, lane)
 
     def _current(self):
         """The (item, stored key) under the focus frame (None on an empty lane's card)."""
@@ -372,20 +367,21 @@ class LanesWindow(xbmcgui.WindowXML):
         self._commit(frame=self._frame_plan(False), cam=cam, names=names)
         self._rebind()
 
-    def _go(self, cell, reveal=False):
+    def _go(self, cell, reveal=False, snap=False):
         """Focus `cell`: the frame and the camera glide there (keys centre the cover and bring the
         lane to the top; the mouse, with `reveal`, moves the view only as far as the cover needs
-        to be whole, so the frame stays under the pointer)."""
+        to be whole, so the frame stays under the pointer). `snap`: no glide at all - the frame and the
+        camera are placed at once, and every slot with them (a wrap from one end of a lane to the other)."""
         self.focus = cell
         self.last_input = time.time()
-        frame = self._frame_plan(animate=True)
+        frame = self._frame_plan(animate=not snap)
         if reveal:
             target = K.reveal(self.lay, self.sx, self.counts, cell, self.cam)
         else:
             target = K.camera(self.lay, self.sx, self.counts, cell)
-        cam, names = self._cam_plans(target) if target != tuple(self.cam) else (None, None)
+        cam, names = self._cam_plans(target, animate=not snap) if target != tuple(self.cam) else (None, None)
         self._commit(frame=frame, cam=cam, names=names)
-        self._rebind(defer=True)                 # moves placed by the placer thread
+        self._rebind(defer=not snap)             # moves placed by the placer thread (at once for a snap)
         self.place_event.set()
 
     def _refresh(self, focus_cid=None, focus_key=None):
@@ -439,7 +435,7 @@ class LanesWindow(xbmcgui.WindowXML):
     def _move(self, key):
         cell = K.step(self.focus, key, self.counts)
         if cell != self.focus:
-            self._go(cell)
+            self._go(cell, snap=K.wraps(self.focus, cell))
 
     # ---- mouse (the wall's) -----------------------------------------------------------------
 

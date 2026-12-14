@@ -134,6 +134,17 @@ def cell_at(L, camera, x, y, counts):
     return col, lane
 
 
+def item_at(rows, empty, col, lane):
+    """The item of cell (col, lane): a cover, an empty lane's one card (`empty[lane]`), or None past a
+    lane's ends. A negative column is None: indexing it would give the lane's last cover, drawn
+    left of the first."""
+    if not 0 <= lane < len(rows) or col < 0:
+        return None
+    if col < len(rows[lane]):
+        return rows[lane][col][0]
+    return empty[lane] if not rows[lane] and col == 0 else None
+
+
 # ---- moves ----------------------------------------------------------------------------------
 
 def step(cell, key, counts):
@@ -144,6 +155,12 @@ def step(cell, key, counts):
         return (((col + (1 if key == 'right' else -1)) % n if n else 0), lane)
     target = max(0, min(len(counts) - 1, lane + (1 if key == 'down' else -1)))
     return (0, target) if target != lane else cell
+
+
+def wraps(before, after):
+    """Whether a move from `before` to `after` ran from one end of a lane to the other (Left on the
+    first cover, Right on the last): shown as a snap, not a glide across the whole lane."""
+    return before[1] == after[1] and abs(after[0] - before[0]) > 1
 
 
 # ---- order ----------------------------------------------------------------------------------
