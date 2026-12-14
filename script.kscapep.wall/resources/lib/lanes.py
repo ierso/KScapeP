@@ -6,7 +6,9 @@ moved by the wall's own Glide. Every lane has a camera of its own (a lane scroll
 where it was left), and a vertical camera brings a lane to the top. Moving is deterministic:
 
   Left / Right   along the lane and wrapping: Right on the last cover goes to the first, Left on the
-                 first goes to the last (shown as a snap, not a glide)
+                 first goes to the last (shown as a snap, not a glide). The focus stays at the lane's
+                 first position: the lane slides left one cover and the frame slides onto the next one,
+                 which lines up under the first cover of the lanes above and below
   Up / Down      the lane above / below (no wrap past the first or last lane), on the cover that
                  lane was left on (its first one until it has been browsed); the lane being left
                  stays exactly where it is
@@ -71,10 +73,10 @@ def _x_range(L, sx, count):
 
 
 def camera_x(L, sx, count, col):
-    """Camera x for cover `col` of a lane of `count`: the cover centred, clamped to the lane."""
-    lo, hi = _x_range(L, sx, count)
-    x = col * L.pitch_x + L.cover_w / 2.0 - L.view[2] / 2.0
-    return int(round(max(lo, min(hi, x))))
+    """Camera x for cover `col`: the lane scrolls so that cover sits where the first one rests, at the side
+    margin - the frame stays put and the lane slides under it one cover per press, so the covers of every
+    lane line up in columns. (`count` is how many covers the lane has; the lane may scroll past its last.)"""
+    return col * L.pitch_x - side(L, sx)
 
 
 def _y_range(L, lanes):

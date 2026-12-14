@@ -160,6 +160,7 @@ class LanesWindow(xbmcgui.WindowXML):
         self.state_key = STATE_KEY if self.kind.name == 'movies' else f'{STATE_KEY}_{self.kind.name}'
         self.cid = self.start_cid or state.load().get(self.state_key) or 'new'
         self.memory = {}                              # lane id -> the cover it was left on
+        self.cam_of = {}                              # lane index -> its camera x as placed (else K.camera_x)
         self.cam_y = 0                                # the stack's camera
         self.focus = (0, 0)
         self._load()
@@ -271,7 +272,9 @@ class LanesWindow(xbmcgui.WindowXML):
         return min(self.memory.get(self.lanes[lane][0], 0), self.counts[lane] - 1)
 
     def _cam_x(self, lane):
-        """Lane `lane`'s camera: on its cover (centred, clamped to the lane)."""
+        """Lane `lane`'s camera as last placed (else on its cover, K.camera_x)."""
+        if lane in self.cam_of:
+            return self.cam_of[lane]
         return K.camera_x(self.lay, self.sx, self.counts[lane], self._col_of(lane))
 
     def _heal_posters(self):
@@ -449,7 +452,9 @@ class LanesWindow(xbmcgui.WindowXML):
         if reveal:
             x, cam_y = K.reveal(self.lay, self.sx, self.counts, cell, self._lane_x_now(lane), self.cam_y)
         else:
-            x, cam_y = self._cam_x(lane), K.camera_y(self.lay, len(self.lanes), lane)
+            x = K.camera_x(self.lay, self.sx, self.counts[lane], cell[0])
+            cam_y = K.camera_y(self.lay, len(self.lanes), lane)
+        self.cam_of[lane] = x
         stack = cam = frame = None
         was_y = self.cam_y
         if cam_y != self.cam_y:
@@ -519,6 +524,7 @@ class LanesWindow(xbmcgui.WindowXML):
             focus_key = row[0].key if row else None
         col = self.focus[0] if keep else self.memory.get(focus_cid, 0)
         self._load()
+        self.cam_of = {}
         self.focus = self._start_cell(focus_cid or self.cid, focus_key, col)
         self._place()
 

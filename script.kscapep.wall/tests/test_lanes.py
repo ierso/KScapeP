@@ -80,20 +80,19 @@ class CameraTest(unittest.TestCase):
         self.assertEqual(K.camera_x(LAY, 1.0, 30, 0), -K.side(LAY))
         self.assertEqual(K.camera_y(LAY, 2, 0), -K.TOP_PAD)
 
-    def test_a_cover_mid_lane_is_centred(self):
-        cx = K.camera_x(LAY, 1.0, 40, 20)
-        x = K.cell_xy(LAY, 20, 0)[0] + LAY.cover_w / 2
-        self.assertAlmostEqual(x - cx, LAY.view[2] / 2, delta=1)
+    def test_the_focused_cover_always_rests_at_the_first_position(self):
+        for col in (0, 1, 5, 20, 39):
+            x = K.cell_xy(LAY, col, 0)[0] - K.camera_x(LAY, 1.0, 40, col)
+            self.assertEqual(x, K.side(LAY))                    # where cover 0 sits at the start
 
-    def test_the_last_cover_clears_the_right_edge(self):
-        cx = K.camera_x(LAY, 1.0, 40, 39)
-        right = K.cell_xy(LAY, 39, 0)[0] + LAY.cover_w - cx
-        self.assertLessEqual(right, LAY.view[2])
-        self.assertGreater(right, LAY.view[2] - 2 * K.side(LAY))
+    def test_one_press_slides_the_lane_one_cover(self):
+        self.assertEqual(K.camera_x(LAY, 1.0, 40, 6) - K.camera_x(LAY, 1.0, 40, 5), LAY.pitch_x)
 
-    def test_a_short_lane_stays_at_the_start(self):
-        for col in range(3):
-            self.assertEqual(K.camera_x(LAY, 1.0, 3, col), -K.side(LAY))
+    def test_covers_of_every_lane_line_up(self):
+        # cover 1 of a lane, scrolled one press, lies where cover 0 of an unscrolled lane does
+        scrolled = K.cell_xy(LAY, 1, 0)[0] - K.camera_x(LAY, 1.0, 30, 1)
+        rest = K.cell_xy(LAY, 0, 1)[0] - K.camera_x(LAY, 1.0, 12, 0)
+        self.assertEqual(scrolled, rest)
 
     def test_a_lane_camera_depends_on_its_own_cover_only(self):
         self.assertNotEqual(K.camera_x(LAY, 1.0, 30, 12), K.camera_x(LAY, 1.0, 30, 0))
