@@ -2,17 +2,30 @@
 
 All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
 
-## [Unreleased]
+## [0.27.0] - 2026-12-16
+
+### Added
+- A vignette at the right edge of each Collections lane while covers remain beyond it; it goes once the
+  lane's last cover is in view.
+- Your own collections on the Home Collections card, drawn as lanes, and a Covers card wall that repeats
+  titles to fill a short library.
+- Per-collection sort order in the C menu: Collection Order, Alphabetical, Date Added or Year.
 
 ### Changed
 - Movies, TV Shows and Music > Collections is now a vertical stack of swimlanes: one lane per collection,
   its name above a single strip of covers drawn as the Covers wall draws them (size, gutter, amber focus
-  frame gliding to the next cover, pan easing, mouse hover), and laid out for 16:9, ultrawide and CinemaScope screens. Left / Right wrap round the
-  lane; Up / Down go to the lane above or below, always on its first cover. The bottom tab bar and the
-  four-poster preview are gone. The Scenes and Demo Scripts lists keep their earlier screen.
+  frame gliding to the next cover, pan easing, mouse hover), laid out for 16:9, ultrawide and CinemaScope.
+  The bottom tab bar and the four-poster preview are gone. The Scenes and Demo Scripts lists keep their
+  earlier screen.
+- Each lane scrolls on its own and remembers the cover you left it on. Left / Right slide the lane under a
+  fixed amber frame, and wrapping from one end to the other snaps. Up / Down go to the lane above or below.
 - C on a cover opens the collection's menu in three sections: Collection Options (Open as cover wall,
-  Sort by Collection Order / Alphabetical / Date Added / Year, Hide from Main), Manage Collections (New,
-  Move up / down, Rename, Change smart playlist, Delete) and System Actions (Search, Exit to Home Page).
+  Sort by, Hide from Main), Manage Collections (New, Move up / down, Rename, Change smart playlist,
+  Delete) and System Actions (Search, Exit to Home Page).
+- On Home, the Collections card is drawn as swimlanes. With a CinemaScope Aspect setting the cards are
+  drawn at 2.39:1, the active tab is 25% wider with the cards scaled to it, and the card titles line up with
+  "TV Shows". The card borders follow the Aspect setting without reloading.
+- The Home navigation bar and the dialog dim run to the screen edges in CinemaScope.
 
 ## [0.26.0] - 2026-12-16
 

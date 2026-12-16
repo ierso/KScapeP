@@ -1,3 +1,8 @@
+[B]0.27.0[/B] (16-12-2026)
+- New: Collections is a stack of swimlanes, one lane per collection, with the Covers wall's look, per-lane scrolling and a vignette at each lane's right edge. The C menu has Collection Options, Manage Collections and System Actions, with a sort order for each collection.
+- New: the Home Collections card shows your own collections as lanes, and the Home cards are drawn at 2.39:1 for CinemaScope.
+- The Home navigation bar and dialog dim reach the screen edges in CinemaScope.
+
 [B]0.26.0[/B] (16-12-2026)
 - New: Home is a carousel, with a nav bar that slides under a fixed active tile and one amber frame that slides between the cards. The System submenu is gone; Power opens the power dialog.
 - New: the list views fill the whole CinemaScope band, with a right-edge vignette while columns remain.
