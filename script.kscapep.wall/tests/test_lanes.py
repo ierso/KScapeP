@@ -334,3 +334,14 @@ class XmlTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class VignetteTest(unittest.TestCase):
+    def test_right_edge_vignette_until_last_cover_in_view(self):
+        L = K.lane_layout(G.POSTER._replace(view=(0, 0, 1920, 1080)))
+        far = (30 - 1) * L.pitch_x + L.cover_w - L.view[2]
+        self.assertTrue(K.more_right(L, 30, K.camera_x(L, 1.0, 30, 0)))
+        self.assertFalse(K.more_right(L, 30, K.camera_x(L, 1.0, 30, 29)))
+        self.assertFalse(K.more_right(L, 3, K.camera_x(L, 1.0, 3, 0)))
+        self.assertFalse(K.more_right(L, 0, 0))
+        self.assertFalse(K.more_right(L, 30, far))

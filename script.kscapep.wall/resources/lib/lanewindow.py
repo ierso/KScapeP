@@ -135,6 +135,7 @@ class LanesWindow(xbmcgui.WindowXML):
         self.row_lane = [None] * self.nrows           # the lane each lane row holds
         self.row_col = [None] * self.nrows            # its lane's camera x as placed
         self.head_text = [None] * self.nrows
+        self.more_text = [''] * self.nrows            # each lane row's right-edge vignette (lanemore<j>)
         self.setProperty(WM.PROP_FRAME, '')
         self.frame_timer = None
         self.frame_ready = False                      # the frame is shown once covers have had a moment to load
@@ -363,6 +364,10 @@ class LanesWindow(xbmcgui.WindowXML):
                 self.head_text[j] = text
             if live and self.row_col[j] != self._cam_x(r):
                 self._set_lane_camera(j, r)
+            more = '1' if live and K.more_right(lay, self.counts[r], self._cam_x(r)) else ''
+            if self.more_text[j] != more:
+                self.setProperty(f'lanemore{j}', more)
+                self.more_text[j] = more
             c0 = int((self._cam_x(r) + lay.view[2] / 2.0) // lay.pitch_x) - cols // 2 if live else 0
             for i in range(cols):
                 col = c0 + (i - c0) % cols

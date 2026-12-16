@@ -1004,6 +1004,17 @@
 						</control>
 					</control>
 					</control>
+					<control type="image">
+						<description>Lane row 0's vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore0</description>
+						<left>1660</left>
+						<top>66</top>
+						<width>260</width>
+						<height>323</height>
+						<texture colordiffuse="FF060607" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore0))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+					</control>
 				</control>
 				<control type="group" id="1401">
 					<description>Lane row 1: placed at its lane's y by the window</description>
@@ -1972,6 +1983,17 @@
 							</control>
 						</control>
 					</control>
+					</control>
+					<control type="image">
+						<description>Lane row 1's vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore1</description>
+						<left>1660</left>
+						<top>66</top>
+						<width>260</width>
+						<height>323</height>
+						<texture colordiffuse="FF060607" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore1))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
 					</control>
 				</control>
 				<control type="group" id="1402">
@@ -2942,6 +2964,17 @@
 						</control>
 					</control>
 					</control>
+					<control type="image">
+						<description>Lane row 2's vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore2</description>
+						<left>1660</left>
+						<top>66</top>
+						<width>260</width>
+						<height>323</height>
+						<texture colordiffuse="FF060607" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore2))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+					</control>
 				</control>
 				<control type="group" id="1403">
 					<description>Lane row 3: placed at its lane's y by the window</description>
@@ -3911,6 +3944,17 @@
 						</control>
 					</control>
 					</control>
+					<control type="image">
+						<description>Lane row 3's vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore3</description>
+						<left>1660</left>
+						<top>66</top>
+						<width>260</width>
+						<height>323</height>
+						<texture colordiffuse="FF060607" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore3))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+					</control>
 				</control>
 				<control type="group" id="1404">
 					<description>Lane row 4: placed at its lane's y by the window</description>
@@ -4879,6 +4923,17 @@
 							</control>
 						</control>
 					</control>
+					</control>
+					<control type="image">
+						<description>Lane row 4's vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore4</description>
+						<left>1660</left>
+						<top>66</top>
+						<width>260</width>
+						<height>323</height>
+						<texture colordiffuse="FF060607" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore4))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
 					</control>
 				</control>
 			</control>

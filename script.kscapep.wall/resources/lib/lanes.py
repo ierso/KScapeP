@@ -72,6 +72,15 @@ def _x_range(L, sx, count):
     return lo, max(lo, hi)
 
 
+VIGNETTE_W = 260               # the fade at a lane's right edge while covers remain beyond it
+
+
+def more_right(L, count, cam_x):
+    """True while a lane's last cover is still (partly) out of view right of the lane's camera `cam_x`:
+    its right-edge vignette shows until the last cover is in."""
+    return count > 0 and (count - 1) * L.pitch_x + L.cover_w - cam_x > L.view[2] + 0.5
+
+
 def camera_x(L, sx, count, col):
     """Camera x for cover `col`: the lane scrolls so that cover sits where the first one rests, at the side
     margin - the frame stays put and the lane slides under it one cover per press, so the covers of every

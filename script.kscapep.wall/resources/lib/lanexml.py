@@ -93,6 +93,17 @@ def row(j, L, sx):
 						</control>
 {frame(j, L)}
 					</control>
+					<control type="image">
+						<description>Lane row {j}'s vignette at its right edge while covers remain beyond it (the info screen's side shadow); the window sets lanemore{j}</description>
+						<left>{L.view[2] - K.VIGNETTE_W}</left>
+						<top>{K.HEAD_H + K.HEAD_GAP}</top>
+						<width>{K.VIGNETTE_W}</width>
+						<height>{L.cover_h + 2 * L.frame}</height>
+						<texture colordiffuse="{BG}" flipx="true">kscape-hfade.png</texture>
+						<visible>!String.IsEmpty(Window.Property(lanemore{j}))</visible>
+						<animation effect="fade" start="0" end="100" time="250">Visible</animation>
+						<animation effect="fade" start="100" end="0" time="250">Hidden</animation>
+					</control>
 				</control>'''
 
 
