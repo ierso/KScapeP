@@ -12,6 +12,8 @@ KScapeX removed alongside my own collection, sorting and visual tweaks.
 - **Smart Playlist collections.** A collection can follow one of Kodi's video smart playlists, so it tracks
   the library as it is scanned. **Hide from Main Movies** keeps a collection's titles off the main wall and
   list while they stay in the collection, Search and Explore.
+- **Swimlane Collections.** Collections is one horizontal lane per collection, in the Covers wall's style,
+  with a context menu (C) to sort, reorder, rename, delete or change the smart playlist of each.
 - **Collection management.** Reorder your collections in a dialog, hide the built-in New, Paused, Played,
   Scenes and Demo Scripts tabs from Skin Settings, and sort titles in one A–Z that ignores "The", "A", "An"
   and leading punctuation.

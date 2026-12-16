@@ -1,3 +1,8 @@
+[B]0.27.0[/B] (16-12-2026)
+- Version aligned with the skin (swimlane Collections and the Home cards).
+- New: Collections is a stack of swimlanes with the Covers wall's look, per-lane scrolling, a sort order for each collection and a three-section C menu.
+- New: the Home Collections card shows your own collections, and the Covers card fills a short wall.
+
 [B]0.26.0[/B] (16-12-2026)
 - Version aligned with the skin (Home carousel, movie info and browse layout, CinemaScope list views).
 - New: Movies > Covers opens when the screensaver ends, and a seam shadow falls where the focused cover meets the info panel.
