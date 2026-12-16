@@ -10,8 +10,8 @@ library:
   List        the list view's rows, blue band, poster and columns
   Covers      the cover wall: covers bleeding off every edge, the focused one in the amber frame
               with the blue synopsis panel beside it
-  Collections the collections view: the most recently added titles under the band, the poster
-              or cover, the New / Paused / Played tabs (New / Played for music)
+  Collections the collections view: its first lanes (the user's own collections and the built-in
+              ones not hidden), each a name over a strip of covers, from properties lanecard.py publishes
   Now Playing (music) the playing album, title and progress
 
 Left/Right on a card switch to the next Home category with its cards (or submenu) still open:
@@ -47,6 +47,7 @@ from resources.lib import listmodel as L  # noqa: E402
 import gen_list_xml as LX  # noqa: E402
 import gen_collections_xml as CX  # noqa: E402
 from resources.lib import lanes as LK  # noqa: E402
+from resources.lib import lanecard as LC  # noqa: E402
 
 S = 320 / 1920.0               # card scale
 CARD_W, CARD_H = 320, 192
@@ -56,7 +57,7 @@ BAR_TOP = 1003                  # top of Home's navigation bar (Home.xml)
 HAIRLINE = 3                    # unfocused card border
 AMBER_T = 16                    # focused card frame, outside the card
 AMBER_OUT = 14
-BOTTOM = BAR_TOP - AMBER_OUT     # bottom of the lowest card: its amber frame sits on the bar
+BOTTOM = BAR_TOP - 2 * (CARD_PITCH - CARD_H)   # bottom of the lowest card: twice the gap between cards above the bar
 MICRO_LINE = 7.5                # line pitch of kscape_micro (6 px)
 
 PANEL_BLUE = 'kscape_blue'
@@ -86,8 +87,7 @@ KINDS = [
          cols={'genre': 'Genre', 'cast': 'Studio', 'network': 'Studio', 'year': 'Year'},
          path='videodb://tvshows/titles/', sort='title', body='Plot', recent='videodb://tvshows/titles/'),
 ]
-IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and 905x (covers);
-# 906x: the library's most recently added titles, for the Collections card
+IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and 905x (covers)
 LIST_IDS = {'movies': 9021, 'music': 9022, 'tv': 9023}
 FOCUS_ROW = {'movies': 1, 'music': 3, 'tv': 1}  # the card a column opens on: Covers (Now Playing for music)
 CARD_KINDS = ('movies', 'tv')
@@ -178,6 +178,15 @@ def covers(k, src, panel=True):
                       f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(h)}</height>\n{art}'
                       f'\t\t\t\t\t\t<texture background="true">{item(src, i, a)}</texture>\n\t\t\t\t\t</control>\n')
         out += f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>{has(src, i)}</visible>\n{cover}\t\t\t\t</control>\n'
+        # A library with fewer titles than the wall has covers (a short TV Shows library): the rest of the
+        # wall repeats the titles, from properties the service publishes (lanecard.py).
+        wp = f'Window(Home).Property({LC.wall_prop(k["name"], i)})'
+        fill = image(x, y, w, h, 'white.png', CARD_BG, ind='\t\t\t\t\t')
+        fill += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(y)}</top>\n'
+                 f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(h)}</height>\n{art}'
+                 f'\t\t\t\t\t\t<texture background="true">$INFO[{wp}]</texture>\n\t\t\t\t\t</control>\n')
+        out += (f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>!{has(src, i)} + !String.IsEmpty({wp})</visible>\n'
+                f'{fill}\t\t\t\t</control>\n')
     if panel:
         fr = max(3.0, lay.frame * S)
         pw = lay.panel_cells * lay.pitch_x * S - fr
@@ -253,62 +262,48 @@ def list_card(k, src):
     return out
 
 
+def lane_prop(k, lane, i=None):
+    """Home property of a lane's name / cover (resources/lib/lanecard.py publishes them)."""
+    return f'Window(Home).Property({LC.prop(k["name"], lane, i)})'
+
+
 def collections_card(k):
-    """The collections view at 1/6 scale: swimlanes, each a name over one strip of covers, the first
-    cover of the top lane in the amber frame (lanewindow.py's layout). Lanes: New (most recently
-    added) and Played (most recently played)."""
+    """The collections view at 1/6 scale: its first lanes - the user's own collections and the
+    built-in ones not hidden, as the view lists them - each a name over one strip of covers, the
+    first cover of the top lane in the amber frame (lanewindow.py's layout). The lanes come from
+    Home window properties the service publishes (lanecard.py): the skin cannot read collections."""
     lay = k['layout']
     cw, ch = lay.cover_w * S, lay.cover_h * S
     px, fr = lay.pitch_x * S, lay.frame * S
     lane_h = LK.lane_h(lay) * S
     out = image(0, 0, CARD_W, CARD_H, 'white.png', WALL_BG)
     x0 = LK.SIDE * S
-    for j, (name, src) in enumerate(((32151, 9060 + IDS[k['name']]), (32153, 9070 + IDS[k['name']]))):
+    for j in range(LC.LANES):
         top = VOFF + LK.TOP_PAD * S + j * lane_h
         cy = top + LK.cover_top(lay) * S
-        strip = label(x0, top + 2, 160, 11, f'$ADDON[{WALL} {name}]', 'kscape_tiny_bold', 'FFFFFFFF')
-        i, x = 0, x0
-        while x < CARD_W - 1 and i < 14:
+        if cy + 4 > CARD_H:
+            break
+        chv = min(ch, CARD_H - cy)               # the lane cut by the card's bottom edge
+        strip = label(x0, top + 2, 200, 11, f'$INFO[{lane_prop(k, j)}]', 'kscape_tiny_bold', 'FFFFFFFF')
+        x = x0
+        for i in range(LC.COVERS):
+            if x >= CARD_W - 1:
+                break
             w = min(cw, CARD_W - x)
-            cover = image(x, cy, w, ch, 'white.png', CARD_BG, ind='\t\t\t\t\t')
-            art = '\t\t\t\t\t\t<aspectratio align="left">scale</aspectratio>\n' if w < cw else '\t\t\t\t\t\t<aspectratio>scale</aspectratio>\n'
-            for a in art_layers(k):
-                cover += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(cy)}</top>\n'
-                          f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(ch)}</height>\n{art}'
-                          f'\t\t\t\t\t\t<texture background="true">{item(src, i, a)}</texture>\n\t\t\t\t\t</control>\n')
-            strip += f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>{has(src, i)}</visible>\n{cover}\t\t\t\t</control>\n'
-            i += 1
+            al = 'left' if w < cw else 'center'
+            art = f'\t\t\t\t\t\t<aspectratio align="{al}" aligny="top">scale</aspectratio>\n'
+            cover = image(x, cy, w, chv, 'white.png', CARD_BG, ind='\t\t\t\t\t')
+            cover += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(cy)}</top>\n'
+                      f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(chv)}</height>\n{art}'
+                      f'\t\t\t\t\t\t<texture background="true">$INFO[{lane_prop(k, j, i)}]</texture>\n\t\t\t\t\t</control>\n')
+            strip += (f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>!String.IsEmpty({lane_prop(k, j, i)})</visible>\n'
+                      f'{cover}\t\t\t\t</control>\n')
             x += px
-        out += strip
+        out += group(strip, visible=f'!String.IsEmpty({lane_prop(k, j)})', ind='\t\t\t\t')
     out += group(bars(0, 0, cw + 2 * fr, ch + 2 * fr, max(2.0, fr), 'kscape_amber', ind='\t\t\t\t\t'),
-                 x0 - fr, VOFF + LK.TOP_PAD * S + LK.cover_top(lay) * S - fr, has(9060 + IDS[k['name']], 0), ind='\t\t\t\t')
+                 x0 - fr, VOFF + LK.TOP_PAD * S + LK.cover_top(lay) * S - fr,
+                 f'!String.IsEmpty({lane_prop(k, 0, 0)})', ind='\t\t\t\t')
     return out
-
-
-def recent_source(k):
-    return f'''			<control type="list" id="{9060 + IDS[k['name']]}">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="dateadded" sortorder="descending" limit="30">{k['recent']}</content>
-			</control>
-'''
-
-
-def played_source(k):
-    return f'''			<control type="list" id="{9070 + IDS[k['name']]}">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="lastplayed" sortorder="descending" limit="30">{k['path']}</content>
-			</control>
-'''
 
 
 NOW_PLAYING_CARD = '''				<control type="image">
@@ -472,7 +467,7 @@ def stack(k):
     cards = [list_card(k, 9040 + i), covers(k, 9050 + i), collections_card(k)]
     if k.get('nowplaying'):
         cards.append(NOW_PLAYING_CARD)
-    body = sources(k) + recent_source(k) + played_source(k)
+    body = sources(k)
     for j, c in enumerate(cards):
         body += group(c, x, top + j * CARD_PITCH)
     body += card_list(k, top, count)

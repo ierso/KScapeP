@@ -39,27 +39,9 @@
 				<focusedlayout width="10" height="10"/>
 				<content sortby="random" limit="80">videodb://movies/titles/</content>
 			</control>
-			<control type="list" id="9061">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="dateadded" sortorder="descending" limit="30">videodb://recentlyaddedmovies/</content>
-			</control>
-			<control type="list" id="9071">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="lastplayed" sortorder="descending" limit="30">videodb://movies/titles/</content>
-			</control>
 			<control type="group">
 				<left>800</left>
-				<top>365</top>
+				<top>331</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -1143,7 +1125,7 @@
 			</control>
 			<control type="group">
 				<left>800</left>
-				<top>581</top>
+				<top>547</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -1178,6 +1160,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,0) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.0))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.0)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,1)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -1201,6 +1201,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,1) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.1))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1230,6 +1248,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,2) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.2))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.2)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,3)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -1253,6 +1289,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,3) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.3))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1282,6 +1336,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,4) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.4))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.4)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,5)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -1305,6 +1377,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,5) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.5))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1334,6 +1424,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,6) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.6))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.6)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,7)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -1357,6 +1465,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,7) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.7))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1386,6 +1512,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,8) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.8))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.8)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,9)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -1409,6 +1553,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(9).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,9) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.9))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.9)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1438,6 +1600,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,10) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.10))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.10)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,11)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -1461,6 +1641,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(11).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,11) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.11))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.11)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1490,6 +1688,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,12) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.12))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.12)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,13)</visible>
 					<control type="image">
 						<left>109.5</left>
@@ -1513,6 +1729,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(13).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,13) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.13))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.13)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1542,6 +1776,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,14) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.14))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.14)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,15)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -1565,6 +1817,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(15).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,15) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.15))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.15)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1594,6 +1864,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,16) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.16))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.16)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,17)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -1617,6 +1905,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(17).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,17) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.17))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.17)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1646,6 +1952,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,18) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.18))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.18)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,19)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -1669,6 +1993,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(19).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,19) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.19))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.19)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1698,6 +2040,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,20) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.20))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.20)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,21)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -1721,6 +2081,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(21).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,21) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.21))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.21)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1750,6 +2128,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,22) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.22))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.22)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,23)</visible>
 					<control type="image">
 						<left>214.5</left>
@@ -1773,6 +2169,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(23).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,23) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.23))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.23)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1802,6 +2216,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,24) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.24))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.24)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,25)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -1825,6 +2257,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(25).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,25) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.25))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.25)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1854,6 +2304,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,26) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.26))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.26)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,27)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -1877,6 +2345,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(27).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,27) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.27))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.27)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1906,6 +2392,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,28) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.28))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.28)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,29)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -1929,6 +2433,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(29).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,29) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.29))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.29)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -1958,6 +2480,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,30) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.30))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.30)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,31)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -1981,6 +2521,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(31).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,31) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.31))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.31)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2010,6 +2568,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,32) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.32))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.32)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,33)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -2033,6 +2609,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(33).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,33) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.33))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.33)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2062,6 +2656,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,34) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.34))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.34)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,35)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -2085,6 +2697,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(35).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,35) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.35))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.35)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2114,6 +2744,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,36) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.36))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.36)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,37)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -2137,6 +2785,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(37).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,37) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.37))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.37)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2166,6 +2832,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,38) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.38))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.38)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,39)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -2189,6 +2873,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(39).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,39) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.39))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.39)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2218,6 +2920,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,40) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.40))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.40)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9051).NumItems,41)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -2241,6 +2961,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9051).ListItemAbsolute(41).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9051).NumItems,41) + !String.IsEmpty(Window(Home).Property(kscapep.card.movies.wall.41))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.wall.41)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -2309,7 +3047,7 @@
 			</control>
 			<control type="group">
 				<left>800</left>
-				<top>797</top>
+				<top>763</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -2317,17 +3055,21 @@
 					<height>192</height>
 					<texture colordiffuse="FF060607">white.png</texture>
 				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.name))</visible>
 				<control type="label">
 					<left>14</left>
 					<top>12</top>
-					<width>160</width>
+					<width>200</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32151]</label>
+					<label>$INFO[Window(Home).Property(kscapep.card.movies.lane0.name)]</label>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.0))</visible>
 					<control type="image">
 						<left>14</left>
 						<top>24.7</top>
@@ -2340,20 +3082,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(0).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(0).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.0)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,1)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.1))</visible>
 					<control type="image">
 						<left>49</left>
 						<top>24.7</top>
@@ -2366,20 +3100,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(1).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>49</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(1).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,2)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.2))</visible>
 					<control type="image">
 						<left>84</left>
 						<top>24.7</top>
@@ -2392,20 +3118,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(2).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>84</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(2).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.2)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,3)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.3))</visible>
 					<control type="image">
 						<left>119</left>
 						<top>24.7</top>
@@ -2418,20 +3136,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(3).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>119</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(3).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,4)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.4))</visible>
 					<control type="image">
 						<left>154</left>
 						<top>24.7</top>
@@ -2444,20 +3154,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(4).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>154</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(4).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.4)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,5)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.5))</visible>
 					<control type="image">
 						<left>189</left>
 						<top>24.7</top>
@@ -2470,20 +3172,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(5).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>189</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(5).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,6)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.6))</visible>
 					<control type="image">
 						<left>224</left>
 						<top>24.7</top>
@@ -2496,20 +3190,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(6).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>224</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(6).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.6)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,7)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.7))</visible>
 					<control type="image">
 						<left>259</left>
 						<top>24.7</top>
@@ -2522,20 +3208,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(7).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>259</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(7).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9061).NumItems,8)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.8))</visible>
 					<control type="image">
 						<left>294</left>
 						<top>24.7</top>
@@ -2548,29 +3226,26 @@
 						<top>24.7</top>
 						<width>26</width>
 						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(8).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>294</left>
-						<top>24.7</top>
-						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9061).ListItemAbsolute(8).Art(poster)]</texture>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane0.8)]</texture>
 					</control>
 				</control>
+				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.name))</visible>
 				<control type="label">
 					<left>14</left>
 					<top>81.2</top>
-					<width>160</width>
+					<width>200</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32153]</label>
+					<label>$INFO[Window(Home).Property(kscapep.card.movies.lane1.name)]</label>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.0))</visible>
 					<control type="image">
 						<left>14</left>
 						<top>93.8</top>
@@ -2583,230 +3258,335 @@
 						<top>93.8</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(0).Art(thumb)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.0)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.1))</visible>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.1)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.2))</visible>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.2)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.3))</visible>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.3)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.4))</visible>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.4)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.5))</visible>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.5)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.6))</visible>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.6)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.7))</visible>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.7)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane1.8))</visible>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane1.8)]</texture>
+					</control>
+				</control>
+				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.name))</visible>
+				<control type="label">
+					<left>14</left>
+					<top>150.3</top>
+					<width>200</width>
+					<height>11</height>
+					<font>kscape_tiny_bold</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(kscapep.card.movies.lane2.name)]</label>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.0))</visible>
+					<control type="image">
+						<left>14</left>
+						<top>163</top>
+						<width>31</width>
+						<height>29</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>14</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(0).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.0)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,1)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.1))</visible>
 					<control type="image">
 						<left>49</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>49</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(1).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>49</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(1).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,2)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.2))</visible>
 					<control type="image">
 						<left>84</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>84</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(2).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>84</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(2).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.2)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,3)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.3))</visible>
 					<control type="image">
 						<left>119</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>119</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(3).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>119</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(3).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,4)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.4))</visible>
 					<control type="image">
 						<left>154</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>154</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(4).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>154</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(4).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.4)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,5)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.5))</visible>
 					<control type="image">
 						<left>189</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>189</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(5).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>189</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(5).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,6)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.6))</visible>
 					<control type="image">
 						<left>224</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>224</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(6).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>224</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(6).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.6)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,7)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.7))</visible>
 					<control type="image">
 						<left>259</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>259</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(7).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>259</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(7).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9071).NumItems,8)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane2.8))</visible>
 					<control type="image">
 						<left>294</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>26</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>294</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(8).Art(thumb)]</texture>
+						<height>29</height>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.movies.lane2.8)]</texture>
 					</control>
-					<control type="image">
-						<left>294</left>
-						<top>93.8</top>
-						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9071).ListItemAbsolute(8).Art(poster)]</texture>
-					</control>
+				</control>
 				</control>
 				<control type="group">
 					<left>10.3</left>
 					<top>21</top>
-					<visible>Integer.IsGreater(Container(9061).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.movies.lane0.0))</visible>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -2839,7 +3619,7 @@
 			</control>
 			<control type="list" id="9021">
 				<left>786</left>
-				<top>351</top>
+				<top>317</top>
 				<width>914</width>
 				<height>676</height>
 				<orientation>vertical</orientation>
@@ -2947,7 +3727,7 @@
 			<control type="group">
 				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
 				<left>786</left>
-				<top>351</top>
+				<top>317</top>
 				<visible>Control.HasFocus(9021) | Control.HasFocus(9000)</visible>
 				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
 				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="!Control.HasFocus(9021) | Integer.IsGreater(Container(9021).CurrentItem,1)">Conditional</animation>
@@ -3006,27 +3786,9 @@
 				<focusedlayout width="10" height="10"/>
 				<content sortby="random" limit="80">videodb://tvshows/titles/</content>
 			</control>
-			<control type="list" id="9063">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="dateadded" sortorder="descending" limit="30">videodb://tvshows/titles/</content>
-			</control>
-			<control type="list" id="9073">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="lastplayed" sortorder="descending" limit="30">videodb://tvshows/titles/</content>
-			</control>
 			<control type="group">
 				<left>800</left>
-				<top>365</top>
+				<top>331</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -4335,7 +5097,7 @@
 			</control>
 			<control type="group">
 				<left>800</left>
-				<top>581</top>
+				<top>547</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -4370,6 +5132,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,0) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.0))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.0)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,1)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -4393,6 +5173,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,1) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.1))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4422,6 +5220,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,2) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.2))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.2)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,3)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -4445,6 +5261,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,3) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.3))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4474,6 +5308,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,4) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.4))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.4)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,5)</visible>
 					<control type="image">
 						<left>144.5</left>
@@ -4497,6 +5349,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,5) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.5))</visible>
+					<control type="image">
+						<left>144.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>144.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4526,6 +5396,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,6) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.6))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.6)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,7)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -4549,6 +5437,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,7) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.7))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4578,6 +5484,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,8) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.8))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.8)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,9)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -4601,6 +5525,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(9).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,9) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.9))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.9)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4630,6 +5572,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,10) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.10))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.10)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,11)</visible>
 					<control type="image">
 						<left>179.5</left>
@@ -4653,6 +5613,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(11).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,11) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.11))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.11)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4682,6 +5660,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,12) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.12))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.12)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,13)</visible>
 					<control type="image">
 						<left>109.5</left>
@@ -4705,6 +5701,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(13).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,13) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.13))</visible>
+					<control type="image">
+						<left>109.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>109.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.13)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4734,6 +5748,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,14) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.14))</visible>
+					<control type="image">
+						<left>179.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>179.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.14)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,15)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -4757,6 +5789,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(15).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,15) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.15))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.15)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4786,6 +5836,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,16) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.16))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.16)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,17)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -4809,6 +5877,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(17).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,17) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.17))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.17)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4838,6 +5924,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,18) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.18))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.18)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,19)</visible>
 					<control type="image">
 						<left>74.5</left>
@@ -4861,6 +5965,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(19).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,19) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.19))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.19)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4890,6 +6012,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,20) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.20))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.20)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,21)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -4913,6 +6053,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(21).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,21) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.21))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.21)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4942,6 +6100,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,22) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.22))</visible>
+					<control type="image">
+						<left>74.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>74.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.22)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,23)</visible>
 					<control type="image">
 						<left>214.5</left>
@@ -4965,6 +6141,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(23).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,23) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.23))</visible>
+					<control type="image">
+						<left>214.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>214.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.23)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -4994,6 +6188,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,24) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.24))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.24)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,25)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -5017,6 +6229,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(25).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,25) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.25))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.25)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5046,6 +6276,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,26) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.26))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.26)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,27)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -5069,6 +6317,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(27).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,27) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.27))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.27)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5098,6 +6364,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,28) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.28))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.28)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,29)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -5121,6 +6405,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(29).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,29) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.29))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.29)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5150,6 +6452,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,30) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.30))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.30)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,31)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -5173,6 +6493,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(31).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,31) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.31))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>72.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.31)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5202,6 +6540,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,32) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.32))</visible>
+					<control type="image">
+						<left>39.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>39.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.32)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,33)</visible>
 					<control type="image">
 						<left>249.5</left>
@@ -5225,6 +6581,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(33).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,33) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.33))</visible>
+					<control type="image">
+						<left>249.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>249.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.33)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5254,6 +6628,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,34) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.34))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.34)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,35)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -5277,6 +6669,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(35).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,35) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.35))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>22.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.35)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5306,6 +6716,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,36) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.36))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.36)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,37)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -5329,6 +6757,24 @@
 						<height>46.5</height>
 						<aspectratio align="center" aligny="center">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(37).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,37) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.37))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>123.2</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="center">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.37)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5358,6 +6804,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,38) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.38))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.38)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,39)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -5381,6 +6845,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="bottom">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(39).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,39) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.39))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>0</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="bottom">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.39)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5410,6 +6892,24 @@
 					</control>
 				</control>
 				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,40) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.40))</visible>
+					<control type="image">
+						<left>4.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>4.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.40)]</texture>
+					</control>
+				</control>
+				<control type="group">
 					<visible>Integer.IsGreater(Container(9053).NumItems,41)</visible>
 					<control type="image">
 						<left>284.5</left>
@@ -5433,6 +6933,24 @@
 						<height>18.2</height>
 						<aspectratio align="center" aligny="top">scale</aspectratio>
 						<texture background="true">$INFO[Container(9053).ListItemAbsolute(41).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!Integer.IsGreater(Container(9053).NumItems,41) + !String.IsEmpty(Window(Home).Property(kscapep.card.tv.wall.41))</visible>
+					<control type="image">
+						<left>284.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>284.5</left>
+						<top>173.8</top>
+						<width>31</width>
+						<height>18.2</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.wall.41)]</texture>
 					</control>
 				</control>
 				<control type="group">
@@ -5501,7 +7019,7 @@
 			</control>
 			<control type="group">
 				<left>800</left>
-				<top>797</top>
+				<top>763</top>
 				<control type="image">
 					<left>0</left>
 					<top>0</top>
@@ -5509,17 +7027,21 @@
 					<height>192</height>
 					<texture colordiffuse="FF060607">white.png</texture>
 				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.name))</visible>
 				<control type="label">
 					<left>14</left>
 					<top>12</top>
-					<width>160</width>
+					<width>200</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32151]</label>
+					<label>$INFO[Window(Home).Property(kscapep.card.tv.lane0.name)]</label>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.0))</visible>
 					<control type="image">
 						<left>14</left>
 						<top>24.7</top>
@@ -5532,20 +7054,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(0).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>14</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(0).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.0)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,1)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.1))</visible>
 					<control type="image">
 						<left>49</left>
 						<top>24.7</top>
@@ -5558,20 +7072,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(1).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>49</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(1).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,2)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.2))</visible>
 					<control type="image">
 						<left>84</left>
 						<top>24.7</top>
@@ -5584,20 +7090,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(2).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>84</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(2).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.2)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,3)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.3))</visible>
 					<control type="image">
 						<left>119</left>
 						<top>24.7</top>
@@ -5610,20 +7108,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(3).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>119</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(3).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,4)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.4))</visible>
 					<control type="image">
 						<left>154</left>
 						<top>24.7</top>
@@ -5636,20 +7126,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(4).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>154</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(4).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.4)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,5)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.5))</visible>
 					<control type="image">
 						<left>189</left>
 						<top>24.7</top>
@@ -5662,20 +7144,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(5).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>189</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(5).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,6)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.6))</visible>
 					<control type="image">
 						<left>224</left>
 						<top>24.7</top>
@@ -5688,20 +7162,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(6).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>224</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(6).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.6)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,7)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.7))</visible>
 					<control type="image">
 						<left>259</left>
 						<top>24.7</top>
@@ -5714,20 +7180,12 @@
 						<top>24.7</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(7).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>259</left>
-						<top>24.7</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(7).Art(poster)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9063).NumItems,8)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.8))</visible>
 					<control type="image">
 						<left>294</left>
 						<top>24.7</top>
@@ -5740,29 +7198,26 @@
 						<top>24.7</top>
 						<width>26</width>
 						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(8).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>294</left>
-						<top>24.7</top>
-						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9063).ListItemAbsolute(8).Art(poster)]</texture>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane0.8)]</texture>
 					</control>
 				</control>
+				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.name))</visible>
 				<control type="label">
 					<left>14</left>
 					<top>81.2</top>
-					<width>160</width>
+					<width>200</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32153]</label>
+					<label>$INFO[Window(Home).Property(kscapep.card.tv.lane1.name)]</label>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.0))</visible>
 					<control type="image">
 						<left>14</left>
 						<top>93.8</top>
@@ -5775,230 +7230,335 @@
 						<top>93.8</top>
 						<width>31</width>
 						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(0).Art(thumb)]</texture>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.0)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.1))</visible>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.1)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.2))</visible>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.2)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.3))</visible>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.3)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.4))</visible>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.4)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.5))</visible>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.5)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.6))</visible>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.6)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.7))</visible>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.7)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane1.8))</visible>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane1.8)]</texture>
+					</control>
+				</control>
+				</control>
+				<control type="group">
+					<left>0</left>
+					<top>0</top>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.name))</visible>
+				<control type="label">
+					<left>14</left>
+					<top>150.3</top>
+					<width>200</width>
+					<height>11</height>
+					<font>kscape_tiny_bold</font>
+					<textcolor>FFFFFFFF</textcolor>
+					<label>$INFO[Window(Home).Property(kscapep.card.tv.lane2.name)]</label>
+				</control>
+				<control type="group">
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.0))</visible>
+					<control type="image">
+						<left>14</left>
+						<top>163</top>
+						<width>31</width>
+						<height>29</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>14</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(0).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.0)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,1)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.1))</visible>
 					<control type="image">
 						<left>49</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>49</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(1).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>49</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(1).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.1)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,2)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.2))</visible>
 					<control type="image">
 						<left>84</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>84</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(2).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>84</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(2).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.2)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,3)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.3))</visible>
 					<control type="image">
 						<left>119</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>119</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(3).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>119</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(3).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.3)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,4)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.4))</visible>
 					<control type="image">
 						<left>154</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>154</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(4).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>154</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(4).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.4)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,5)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.5))</visible>
 					<control type="image">
 						<left>189</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>189</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(5).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>189</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(5).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.5)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,6)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.6))</visible>
 					<control type="image">
 						<left>224</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>224</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(6).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>224</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(6).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.6)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,7)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.7))</visible>
 					<control type="image">
 						<left>259</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>259</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(7).Art(thumb)]</texture>
-					</control>
-					<control type="image">
-						<left>259</left>
-						<top>93.8</top>
-						<width>31</width>
-						<height>46.5</height>
-						<aspectratio>scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(7).Art(poster)]</texture>
+						<height>29</height>
+						<aspectratio align="center" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.7)]</texture>
 					</control>
 				</control>
 				<control type="group">
-					<visible>Integer.IsGreater(Container(9073).NumItems,8)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane2.8))</visible>
 					<control type="image">
 						<left>294</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>26</width>
-						<height>46.5</height>
+						<height>29</height>
 						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
 					<control type="image">
 						<left>294</left>
-						<top>93.8</top>
+						<top>163</top>
 						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(8).Art(thumb)]</texture>
+						<height>29</height>
+						<aspectratio align="left" aligny="top">scale</aspectratio>
+						<texture background="true">$INFO[Window(Home).Property(kscapep.card.tv.lane2.8)]</texture>
 					</control>
-					<control type="image">
-						<left>294</left>
-						<top>93.8</top>
-						<width>26</width>
-						<height>46.5</height>
-						<aspectratio align="left">scale</aspectratio>
-						<texture background="true">$INFO[Container(9073).ListItemAbsolute(8).Art(poster)]</texture>
-					</control>
+				</control>
 				</control>
 				<control type="group">
 					<left>10.3</left>
 					<top>21</top>
-					<visible>Integer.IsGreater(Container(9063).NumItems,0)</visible>
+					<visible>!String.IsEmpty(Window(Home).Property(kscapep.card.tv.lane0.0))</visible>
 					<control type="image">
 						<left>0</left>
 						<top>0</top>
@@ -6031,7 +7591,7 @@
 			</control>
 			<control type="list" id="9023">
 				<left>786</left>
-				<top>351</top>
+				<top>317</top>
 				<width>914</width>
 				<height>676</height>
 				<orientation>vertical</orientation>
@@ -6141,7 +7701,7 @@
 			<control type="group">
 				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
 				<left>786</left>
-				<top>351</top>
+				<top>317</top>
 				<visible>Control.HasFocus(9023) | Control.HasFocus(9000)</visible>
 				<animation effect="zoom" start="96" end="100" center="174,110" time="200" tween="back" easing="out">Visible</animation>
 				<animation effect="slide" end="0,216" time="220" tween="cubic" easing="inout" condition="!Control.HasFocus(9023) | Integer.IsGreater(Container(9023).CurrentItem,1)">Conditional</animation>
