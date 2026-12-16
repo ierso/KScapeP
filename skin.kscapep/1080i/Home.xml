@@ -83,8 +83,10 @@
 
 			<!-- ===== Bottom navigation bar ===== -->
 			<control type="image">
+				<description>Wider than the screen on both sides: in a CinemaScope band the display transform shrinks everything, and the bar must still reach both edges of the screen (at the narrowest zoom, 50%, and the largest offset, 300 px)</description>
+				<left>-2400</left>
 				<top>1003</top>
-				<width>1920</width>
+				<width>6720</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_bar">white.png</texture>
 			</control>
