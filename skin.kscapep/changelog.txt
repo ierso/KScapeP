@@ -1,3 +1,9 @@
+[B]0.26.0[/B] (16-12-2026)
+- New: Home is a carousel, with a nav bar that slides under a fixed active tile and one amber frame that slides between the cards. The System submenu is gone; Power opens the power dialog.
+- New: the list views fill the whole CinemaScope band, with a right-edge vignette while columns remain.
+- New: the movie info and browse screens share one layout (0.7:1 poster, wider sidebar, studio row, faded menu top and matching shadows), masked to the CinemaScope band.
+- Movies and TV Shows open on Covers, and Movies > Covers opens when the screensaver ends.
+
 [B]0.25.1[/B] (09-12-2026)
 - New: an Interface item in the System submenu opens Kodi's Interface settings.
 - KScapeX is no longer shipped in this repository; KScapeP is built and packaged on its own.

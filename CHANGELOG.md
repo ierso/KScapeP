@@ -2,6 +2,32 @@
 
 All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
 
+## [0.26.0] - 2026-12-16
+
+### Added
+- Opening Movies > Covers after the screensaver ends, as Home's Movies and TV Shows already open on Covers.
+- A seam shadow where the focused cover meets the info panel on the wall.
+- A studio row on the movie info screen, a fade at the top of the sidebar menu when entries scroll off, and
+  sidebar arrows drawn as an image.
+- The list views fill the whole CinemaScope band: wider tables, a right-edge vignette while columns remain
+  to scroll to, and shadows against the title column.
+
+### Changed
+- Home is a carousel: the nav bar slides with a fixed active block, one amber frame slides between the
+  cards, and the tabs have a shadowed active tile and title case. The System submenu is gone, and Power
+  opens the power dialog.
+- Movie info and browse screens follow one layout: a 0.7:1 poster, a wider sidebar with a static synopsis,
+  matching header strip, panel, dim and side vignettes, and content spacing and type reworked. Their dim and
+  vignettes sit outside the display zoom group, and the C menu's dim and vignettes stretch to the full width.
+- Dialog backdrops fade, the info frame sits flush with the bottom, and content dialogs keep the larger
+  KScapeX scale. Info and browse panels are masked to the CinemaScope band.
+- Sidebar and settings focus bars fade, and the sidebar casts a shadow. The Collections tab bar matches Home's nav.
+- List column heads are larger, the list background is full-bleed, and scrolled columns are masked.
+
+### Fixed
+- A (0,0) selection frame artifact on the wall, by waiting until the window and layout are ready.
+- A transition animation bug entering Collections, and a brief loading message shown before it opened.
+
 ## [0.25.1] - 2026-12-09
 
 ### Added

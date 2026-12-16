@@ -15,6 +15,8 @@ KScapeX removed alongside my own collection, sorting and visual tweaks.
 - **Collection management.** Reorder your collections in a dialog, hide the built-in New, Paused, Played,
   Scenes and Demo Scripts tabs from Skin Settings, and sort titles in one A–Z that ignores "The", "A", "An"
   and leading punctuation.
+- **CinemaScope aware.** The list views, movie info and dialogs fill the whole CinemaScope band instead of
+  sitting in a 16:9 box.
 - **HDMI-CEC friendly Quit.** An opt-in Skin Settings > Power menu toggle makes **Quit** start the screensaver
   instead of quitting Kodi, so a CEC setup can standby and wake from the remote. Off by default; System > Power
   is unchanged.

@@ -1,3 +1,8 @@
+[B]0.26.0[/B] (16-12-2026)
+- Version aligned with the skin (Home carousel, movie info and browse layout, CinemaScope list views).
+- New: Movies > Covers opens when the screensaver ends, and a seam shadow falls where the focused cover meets the info panel.
+- Fixed: a (0,0) selection frame artifact on the wall, and a transition bug and brief loading message when opening Collections.
+
 [B]0.25.1[/B] (09-12-2026)
 - Version aligned with the skin (Interface item in the System submenu).
 - KScapeX is no longer shipped in this repository; the build tools target KScapeP only.
