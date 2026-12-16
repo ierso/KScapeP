@@ -83,32 +83,34 @@
 
 			<!-- ===== Bottom navigation bar ===== -->
 			<control type="image">
+				<description>Wider than the screen on both sides: in a CinemaScope band the display transform shrinks everything, and the bar must still reach both edges of the screen (at the narrowest zoom, 50%, and the largest offset, 300 px)</description>
+				<left>-2400</left>
 				<top>1003</top>
-				<width>1920</width>
+				<width>6720</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_bar">white.png</texture>
 			</control>
 			<control type="image">
-				<description>The active tile: fixed in the centre slot (800..1120: the width of the cards above, centred on 960). The labels slide past it; it never moves.</description>
-				<left>800</left>
+				<description>The active tile: fixed in the centre slot (760..1160: the width of the cards above, centred on 960). The labels slide past it; it never moves.</description>
+				<left>760</left>
 				<top>1003</top>
-				<width>320</width>
+				<width>400</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_focus">white.png</texture>
 				<visible>Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)</visible>
 			</control>
 			<control type="image">
 				<description>While the cards have focus a quieter tile keeps the parent visible</description>
-				<left>800</left>
+				<left>760</left>
 				<top>1003</top>
-				<width>320</width>
+				<width>400</width>
 				<height>77</height>
 				<texture colordiffuse="kscape_blue_head">white.png</texture>
 				<visible>![Control.HasFocus(9000) | Control.HasFocus(9021) | Control.HasFocus(9023)]</visible>
 			</control>
 			<control type="image">
 				<description>Drop shadow on the right side of the active tile, as on the info sidebar (SystemSideShadow: ~45% black fading to clear over 20px)</description>
-				<left>1120</left>
+				<left>1160</left>
 				<top>1003</top>
 				<width>20</width>
 				<height>77</height>
@@ -116,14 +118,14 @@
 			</control>
 			<control type="image">
 				<description>Drop shadow on the left side of the active tile, as on the info sidebar (SystemSideShadow: ~45% black fading to clear over 20px)</description>
-				<left>780</left>
+				<left>740</left>
 				<top>1003</top>
 				<width>20</width>
 				<height>77</height>
 				<texture colordiffuse="73000000" flipx="true">hfade.png</texture>
 			</control>
 			<control type="group">
-				<description>The labels: a flat row Movies / TV Shows / System / Power. Every item is 230 wide except the active one, whose slot is the 320-wide tile (800..1120), so a neighbour sits flush against it: label centres 960 (active), 1235, 1465, 1695 on the right and 685, 455, 225 on the left. Each step right slides the item becoming active and the one leaving it 275, the others 230 (conditional slides, as the amber frame on Home's cards); the ends stop.</description>
+				<description>The labels: a flat row Movies / TV Shows / System / Power. Every item is 230 wide except the active one, whose slot is the 400-wide tile (760..1160), so a neighbour sits flush against it: label centres 960 (active), 1235, 1465, 1695 on the right and 685, 455, 225 on the left. Each step right slides the item becoming active and the one leaving it 275, the others 230 (conditional slides, as the amber frame on Home's cards); the ends stop.</description>
 				<control type="label">
 					<left>845</left>
 					<top>993</top>
@@ -134,12 +136,12 @@
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
 					<label>$LOCALIZE[342]</label>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1120</left>
+					<left>1160</left>
 					<top>993</top>
 					<width>230</width>
 					<height>77</height>
@@ -148,12 +150,12 @@
 					<font>kscape_bar</font>
 					<textcolor>white</textcolor>
 					<label>TV Shows</label>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1350</left>
+					<left>1390</left>
 					<top>993</top>
 					<width>230</width>
 					<height>77</height>
@@ -163,11 +165,11 @@
 					<textcolor>white</textcolor>
 					<label>$LOCALIZE[13000]</label>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 				<control type="label">
-					<left>1580</left>
+					<left>1620</left>
 					<top>993</top>
 					<width>230</width>
 					<height>77</height>
@@ -178,14 +180,14 @@
 					<label>$LOCALIZE[33060]</label>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,1)">Conditional</animation>
 					<animation effect="slide" end="-230,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,2)">Conditional</animation>
-					<animation effect="slide" end="-275,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
+					<animation effect="slide" end="-315,0" time="240" tween="cubic" easing="out" condition="Integer.IsGreater(Container(9000).CurrentItem,3)">Conditional</animation>
 				</control>
 			</control>
 			<control type="list" id="9000">
 				<description>Main menu: holds focus and the selection and draws nothing (the group above does). Left/Right stop at the ends (onleft/onright point at itself).</description>
-				<left>800</left>
+				<left>760</left>
 				<top>1003</top>
-				<width>320</width>
+				<width>400</width>
 				<height>77</height>
 				<orientation>horizontal</orientation>
 				<onleft>9000</onleft>
@@ -193,8 +195,8 @@
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),movies) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9021,1,absolute)</onup>
 				<onup condition="String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + Skin.HasSetting(HomeViewCards)">SetFocus(9023,1,absolute)</onup>
 				<scrolltime>0</scrolltime>
-				<itemlayout width="320" height="77"/>
-				<focusedlayout width="320" height="77"/>
+				<itemlayout width="400" height="77"/>
+				<focusedlayout width="400" height="77"/>
 				<content>
 					<item>
 						<label>$LOCALIZE[342]</label>

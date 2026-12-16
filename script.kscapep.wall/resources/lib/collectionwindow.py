@@ -612,7 +612,11 @@ class CollectionsWindow(xbmcgui.WindowXML):
 
 
 def show_collections(kind, cid=None, focus=None):
-    """Run the Collections view (on collection `cid` with row `focus` under the band, if given)."""
+    """Run the Collections view: the swimlanes (lanewindow.py). The Scenes and Demo Scripts lists
+    (`cid` 'scenes' or 'demos'), which list scenes rather than covers, open this module's screen."""
+    if cid not in C.SPECIAL:
+        from .lanewindow import show_lanes
+        return show_lanes(kind, cid=cid, focus=focus)
     menu.wait_for_dialogs()
     window = CollectionsWindow(kind.collections_xml, ADDON.getAddonInfo('path'), 'Default', '1080i', kind=kind,
                                cid=cid, focus=focus)

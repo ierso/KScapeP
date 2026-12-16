@@ -19,7 +19,7 @@ ROOT = os.path.join(TOOLS, '..')
 FOLDERS = [os.path.join(ROOT, 'skin.kscapep', '1080i'),
            os.path.join(ROOT, 'script.kscapep.wall', 'resources', 'skins', 'Default', '1080i')]
 SKIP = re.compile(r'^(Includes.*|Variables|Font|Defaults|Pointer|SettingsScreenCalibration|script-kscape-preview|script-kscape-wall.*|script-kscape-list.*|'
-                  r'script-kscape-collections.*)\.xml$')
+                  r'script-kscape-collections.*|script-kscape-lanes.*)\.xml$')
 MARK = '<description>Display &amp; aspect ratio root (Includes_Display.xml)</description>'
 
 

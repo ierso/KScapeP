@@ -2,7 +2,7 @@
 
 Usage: python3 tools/gen_home_xml.py
 
-Above the Movies, Music and TV Shows tabs, Home shows a column of 320 x 192 cards, one per view.
+Above the Movies, Music and TV Shows tabs, Home shows a column of 400 x 240 cards, one per view.
 Each card is the real view drawn at 1/6 scale from the same geometry the views use
 (script.kscapep.wall's geometry.py, listmodel.py and tools/gen_list_xml.py), filled live from the
 library:
@@ -10,8 +10,8 @@ library:
   List        the list view's rows, blue band, poster and columns
   Covers      the cover wall: covers bleeding off every edge, the focused one in the amber frame
               with the blue synopsis panel beside it
-  Collections the collections view: the most recently added titles under the band, the poster
-              or cover, the New / Paused / Played tabs (New / Played for music)
+  Collections the collections view: its first lanes (the user's own collections and the built-in
+              ones not hidden), each a name over a strip of covers, from properties lanecard.py publishes
   Now Playing (music) the playing album, title and progress
 
 Left/Right on a card switch to the next Home category with its cards (or submenu) still open:
@@ -46,16 +46,25 @@ from resources.lib import geometry as G  # noqa: E402
 from resources.lib import listmodel as L  # noqa: E402
 import gen_list_xml as LX  # noqa: E402
 import gen_collections_xml as CX  # noqa: E402
+from resources.lib import lanes as LK  # noqa: E402
+from resources.lib import lanecard as LC  # noqa: E402
 
-S = 320 / 1920.0               # card scale
-CARD_W, CARD_H = 320, 192
+S = 400 / 1920.0               # card scale: the width of the navigation bar's active tab
+CARD_W, CARD_H = 400, 240
+CARD_H16 = CARD_H               # the 16:9 card's height, kept while the shape changes
 VOFF = (CARD_H - 1080 * S) / 2  # the 16:9 view sits centred in the slightly taller card
-CARD_PITCH = 216
+CARD_PITCH = CARD_H + 24
 BAR_TOP = 1003                  # top of Home's navigation bar (Home.xml)
 HAIRLINE = 3                    # unfocused card border
 AMBER_T = 16                    # focused card frame, outside the card
 AMBER_OUT = 14
-BOTTOM = BAR_TOP - AMBER_OUT     # bottom of the lowest card: its amber frame sits on the bar
+BOTTOM = BAR_TOP - 2 * (CARD_PITCH - CARD_H)   # bottom of the lowest card: twice the gap between cards above the bar
+SCOPE_H = 167                   # CinemaScope card height: a 2.39:1 view (400 / 2.39)
+SCOPE_ASPECTS = ('21:9', '2.35', '2.39', '2.40')
+# The skin cannot read the exact interface aspect ratio, only the Aspect setting (Skin Settings > Display):
+# every scope choice (2.35 to 2.40, within 3 px of each other at this size) uses the 2.39:1 card.
+SCOPE = '[' + ' | '.join(f'String.IsEqual(Skin.String(KScapeAspect),{a})' for a in SCOPE_ASPECTS) + ']'
+LABEL_X = 1210                  # card titles start where "TV Shows" does in the bar (next tab: 1160 + (230 - 129) / 2)
 MICRO_LINE = 7.5                # line pitch of kscape_micro (6 px)
 
 PANEL_BLUE = 'kscape_blue'
@@ -85,12 +94,36 @@ KINDS = [
          cols={'genre': 'Genre', 'cast': 'Studio', 'network': 'Studio', 'year': 'Year'},
          path='videodb://tvshows/titles/', sort='title', body='Plot', recent='videodb://tvshows/titles/'),
 ]
-IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and 905x (covers);
-# 906x: the library's most recently added titles, for the Collections card
+IDS = {'movies': 1, 'music': 2, 'tv': 3}     # source containers 904x (list) and 905x (covers)
 LIST_IDS = {'movies': 9021, 'music': 9022, 'tv': 9023}
 FOCUS_ROW = {'movies': 1, 'music': 3, 'tv': 1}  # the card a column opens on: Covers (Now Playing for music)
 CARD_KINDS = ('movies', 'tv')
 BAR = ('movies', 'tv', 'system', 'power')       # Home's bar, left to right (Home.xml)
+
+
+class shape:
+    """Generate with the cards of one shape: the 16:9 card or the CinemaScope one (CARD_H, CARD_PITCH and the
+    view's offset in the card are module globals the generators read)."""
+
+    def __init__(self, scope):
+        self.scope = scope
+
+    def __enter__(self):
+        global CARD_H, CARD_PITCH, VOFF
+        self.saved = (CARD_H, CARD_PITCH, VOFF)
+        if self.scope:
+            CARD_H = SCOPE_H
+            CARD_PITCH = SCOPE_H + 24
+        VOFF = (CARD_H - 1080 * S) / 2
+        return self
+
+    def __exit__(self, *a):
+        global CARD_H, CARD_PITCH, VOFF
+        CARD_H, CARD_PITCH, VOFF = self.saved
+
+    @property
+    def cond(self):
+        return SCOPE if self.scope else f'!{SCOPE}'
 
 
 def n(v):
@@ -177,6 +210,15 @@ def covers(k, src, panel=True):
                       f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(h)}</height>\n{art}'
                       f'\t\t\t\t\t\t<texture background="true">{item(src, i, a)}</texture>\n\t\t\t\t\t</control>\n')
         out += f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>{has(src, i)}</visible>\n{cover}\t\t\t\t</control>\n'
+        # A library with fewer titles than the wall has covers (a short TV Shows library): the rest of the
+        # wall repeats the titles, from properties the service publishes (lanecard.py).
+        wp = f'Window(Home).Property({LC.wall_prop(k["name"], i)})'
+        fill = image(x, y, w, h, 'white.png', CARD_BG, ind='\t\t\t\t\t')
+        fill += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(y)}</top>\n'
+                 f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(h)}</height>\n{art}'
+                 f'\t\t\t\t\t\t<texture background="true">$INFO[{wp}]</texture>\n\t\t\t\t\t</control>\n')
+        out += (f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>!{has(src, i)} + !String.IsEmpty({wp})</visible>\n'
+                f'{fill}\t\t\t\t</control>\n')
     if panel:
         fr = max(3.0, lay.frame * S)
         pw = lay.panel_cells * lay.pitch_x * S - fr
@@ -205,6 +247,8 @@ def list_rows(k, src, band):
             if c.key in k['cols'] and title_w + offsets[c.key] * S < CARD_W]
 
     def row(i, y, color='kscape_tint_row'):
+        if y < 0:                                  # a shorter (CinemaScope) card crops the rows above
+            return ''
         out = label(title_x, y, title_w - title_x - 4, row_h, item(src, i, k['title']), 'kscape_micro', color,
                     ind='\t\t\t\t\t')
         for x, w, info in cols:
@@ -252,69 +296,49 @@ def list_card(k, src):
     return out
 
 
+def lane_prop(k, lane, i=None):
+    """Home property of a lane's name / cover (resources/lib/lanecard.py publishes them)."""
+    return f'Window(Home).Property({LC.prop(k["name"], lane, i)})'
+
+
 def collections_card(k):
-    """The collections view at 1/6 scale: the most recently added titles (the New collection)
-    in the list with the band, the focused one's poster or cover, and the tab bar."""
-    src = 9060 + IDS[k['name']]
-    square = k['layout'] is G.SQUARE
-    row_h, band_h = CX.ROW_H * S, CX.BAND_H * S
-    top = VOFF + CX.LIST_TOP * S
-    tx = CX.TEXT_X * S
-    lw = CX.LIST_W * S
-    out = image(0, 0, CARD_W, CARD_H, 'white.png', 'kscape_bg')
-    out += label(tx, VOFF + CX.HEAD_Y * S, 120, 6, f'$ADDON[{WALL} 32156]', 'kscape_micro', 'kscape_amber')
-    out += label(tx, VOFF + (CX.HEAD_Y + 30) * S, 160, 11, f'$ADDON[{WALL} 32151]', 'kscape_tiny_bold', 'FFFFFFFF')
-
-    def row(i, y):
-        return group(label(tx, y, lw - tx - 8, row_h, item(src, i, 'Label'), 'kscape_micro', 'kscape_tint_row', ind='\t\t\t\t\t\t'),
-                     visible=has(src, i), ind='\t\t\t\t\t')
-
-    rows = ''
-    for j in range(CX.FOCUS_POS):
-        rows += row(j, top + j * row_h)
-    by = top + CX.FOCUS_POS * row_h
-    band = image(0, by, CX.BAND_SOLID * S, band_h, 'white.png', 'kscape_blue', ind='\t\t\t\t\t\t')
-    band += image(CX.BAND_SOLID * S, by, lw - CX.BAND_SOLID * S, band_h, 'hfade.png', 'kscape_blue', ind='\t\t\t\t\t\t')
-    band += label(tx, by + 4, lw - tx - 8, 11, item(src, CX.FOCUS_POS, 'Label'), 'kscape_tiny_bold', 'FFFFFFFF',
-                  ind='\t\t\t\t\t\t')
-    band += label(CX.SUB_X * S, by + 15, lw - tx - 8, 7, item(src, CX.FOCUS_POS, 'DateAdded'), 'kscape_micro', 'kscape_tint_sub',
-                  ind='\t\t\t\t\t\t')
-    rows += group(band, visible=has(src, CX.FOCUS_POS), ind='\t\t\t\t\t')
-    y, i = by + band_h, CX.FOCUS_POS + 1
-    while y + row_h <= VOFF + CX.TAB_TOP * S - 2:
-        rows += row(i, y)
-        y += row_h
-        i += 1
-    out += group(rows, ind='\t\t\t\t')
-    px, py, pw, ph = (v * S for v in CX.art_rect(square))
-    out += image(px, VOFF + py, pw, ph, 'white.png', CARD_BG)
-    out += (f'\t\t\t\t<control type="image">\n\t\t\t\t\t<left>{n(px)}</left>\n\t\t\t\t\t<top>{n(VOFF + py)}</top>\n'
-            f'\t\t\t\t\t<width>{n(pw)}</width>\n\t\t\t\t\t<height>{n(ph)}</height>\n\t\t\t\t\t<aspectratio>scale</aspectratio>\n'
-            f'\t\t\t\t\t<texture background="true">{item(src, CX.FOCUS_POS, k["art"])}</texture>\n\t\t\t\t</control>\n')
-    bar_y = VOFF + CX.TAB_TOP * S
-    out += image(0, bar_y, CARD_W, CARD_H - bar_y, 'white.png', 'kscape_blue_bar')
-    tw = CX.TAB_W * S
-    tabs = (32151, 32153) if k['name'] == 'music' else (32151, 32152, 32153)
-    for j, sid in enumerate(tabs):
-        x = CX.TAB_LEFT * S + j * tw
-        if j == 0:
-            out += image(x, bar_y, tw, CX.TAB_H * S, 'white.png', 'kscape_blue_focus')
-        out += label(x, bar_y, tw, CX.TAB_H * S, f'$ADDON[{WALL} {sid}]', 'kscape_micro_bold', 'FFFFFFFF',
-                     extra='\t\t\t\t\t<align>center</align>\n\t\t\t\t\t<aligny>center</aligny>\n')
+    """The collections view at 1/6 scale: its first lanes - the user's own collections and the
+    built-in ones not hidden, as the view lists them - each a name over one strip of covers, the
+    first cover of the top lane in the amber frame (lanewindow.py's layout). The lanes come from
+    Home window properties the service publishes (lanecard.py): the skin cannot read collections."""
+    lay = k['layout']
+    cw, ch = lay.cover_w * S, lay.cover_h * S
+    px, fr = lay.pitch_x * S, lay.frame * S
+    lane_h = LK.lane_h(lay) * S
+    out = image(0, 0, CARD_W, CARD_H, 'white.png', WALL_BG)
+    x0 = LK.SIDE * S
+    voff = 0 if CARD_H < CARD_H16 else VOFF      # the scope card's lanes start at its top, as in the band
+    for j in range(LC.LANES):
+        top = voff + LK.TOP_PAD * S + j * lane_h
+        cy = top + LK.cover_top(lay) * S
+        if cy + 4 > CARD_H:
+            break
+        chv = min(ch, CARD_H - cy)               # the lane cut by the card's bottom edge
+        strip = label(x0, top + 2, 200, 11, f'$INFO[{lane_prop(k, j)}]', 'kscape_tiny_bold', 'FFFFFFFF')
+        x = x0
+        for i in range(LC.COVERS):
+            if x >= CARD_W - 1:
+                break
+            w = min(cw, CARD_W - x)
+            al = 'left' if w < cw else 'center'
+            art = f'\t\t\t\t\t\t<aspectratio align="{al}" aligny="top">scale</aspectratio>\n'
+            cover = image(x, cy, w, chv, 'white.png', CARD_BG, ind='\t\t\t\t\t')
+            cover += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(cy)}</top>\n'
+                      f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(chv)}</height>\n{art}'
+                      f'\t\t\t\t\t\t<texture background="true">$INFO[{lane_prop(k, j, i)}]</texture>\n\t\t\t\t\t</control>\n')
+            strip += (f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>!String.IsEmpty({lane_prop(k, j, i)})</visible>\n'
+                      f'{cover}\t\t\t\t</control>\n')
+            x += px
+        out += group(strip, visible=f'!String.IsEmpty({lane_prop(k, j)})', ind='\t\t\t\t')
+    out += group(bars(0, 0, cw + 2 * fr, ch + 2 * fr, max(2.0, fr), 'kscape_amber', ind='\t\t\t\t\t'),
+                 x0 - fr, voff + LK.TOP_PAD * S + LK.cover_top(lay) * S - fr,
+                 f'!String.IsEmpty({lane_prop(k, 0, 0)})', ind='\t\t\t\t')
     return out
-
-
-def recent_source(k):
-    return f'''			<control type="list" id="{9060 + IDS[k['name']]}">
-				<left>-4000</left>
-				<width>10</width>
-				<height>10</height>
-				<scrolltime>0</scrolltime>
-				<itemlayout width="10" height="10"/>
-				<focusedlayout width="10" height="10"/>
-				<content sortby="dateadded" sortorder="descending" limit="30">{k['recent']}</content>
-			</control>
-'''
 
 
 NOW_PLAYING_CARD = '''				<control type="image">
@@ -399,7 +423,58 @@ def sources(k):
     return out
 
 
-def card_list(k, top, count):
+def borders(k, count):
+    """Each card's hairline border and the title beside it, for the shape being generated. They are
+    drawn here, with the cards (shown for the shape in use), not in the list's item layouts: a layout's
+    condition is only evaluated when the list is built, so it would keep the shape it was built with
+    when the Aspect setting changes."""
+    lid = LIST_IDS[k['name']]
+    out = ''
+    for j in range(count):
+        y = j * CARD_PITCH
+        focus = f'Control.HasFocus({lid}) + Integer.IsEqual(Container({lid}).CurrentItem,{j + 1})'
+        text = f'$INFO[Container({lid}).ListItemAbsolute({j}).Label]'
+        out += bars(0, y, CARD_W, CARD_H, HAIRLINE, 'kscape_blue_focus', ind='\t\t\t\t')
+        for color, vis in (('white', focus), ('kscape_text', f'![{focus}]')):
+            out += label(LABEL_X - k['x'], y, 420, CARD_H, text, 'kscape_card_title', color,
+                         extra=f'\t\t\t\t\t<aligny>center</aligny>\n\t\t\t\t\t<visible>{vis}</visible>\n')
+    return out
+
+
+def frame_group(k, count, scope):
+    """The cover wall's amber frame round the selected card for a card shape, sliding between cards:
+    one per shape, shown for the shape in use (the list itself cannot change size)."""
+    lid = LIST_IDS[k['name']]
+    o = AMBER_OUT
+    with shape(scope) as sh:
+        amber = bars(0, 0, CARD_W + 2 * o, CARD_H + 2 * o, AMBER_T, 'kscape_amber', ind='\t\t\t\t')
+        # One frame outside the list, which glides from card to card: it sits on the first card
+        # and every card below adds a conditional slide of one pitch that plays forward when the
+        # selection reaches it and back when it leaves (a list item cannot move into the next one).
+        # While the bar (not the list) has focus on this category the frame rests on Covers, so
+        # focusing Movies or TV Shows already shows it there; the list is entered on Covers too.
+        on_bar = f'!Control.HasFocus({lid})'
+        slides = ''
+        for j in range(1, count):
+            cond = f'Integer.IsGreater(Container({lid}).CurrentItem,{j})'
+            if j == 1:
+                cond = f'{on_bar} | {cond}'
+            else:
+                cond = f'Control.HasFocus({lid}) + {cond}'
+            slides += f'''
+				<animation effect="slide" end="0,{CARD_PITCH}" time="220" tween="cubic" easing="inout" condition="{cond}">Conditional</animation>'''
+        top = BOTTOM - CARD_H - (count - 1) * CARD_PITCH
+        return f'''			<control type="group">
+				<description>The cover wall's amber frame round the selected card, sliding between cards ({'CinemaScope' if scope else '16:9'} cards)</description>
+				<left>{k["x"] - o}</left>
+				<top>{top - o}</top>
+				<visible>[Control.HasFocus({lid}) | Control.HasFocus(9000)] + {sh.cond}</visible>
+				<animation effect="zoom" start="96" end="100" center="{CARD_W // 2 + o},{CARD_H // 2 + o}" time="200" tween="back" easing="out">Visible</animation>{slides}
+{amber}			</control>
+'''
+
+
+def card_list(k, count):
     lid = LIST_IDS[k['name']]
     views = [('31050', 'list'), ('31051', 'covers'), ('31057', 'collections')]
     if k.get('nowplaying'):
@@ -412,34 +487,14 @@ def card_list(k, top, count):
     # Kodi clips a container's items to the container, so the list starts AMBER_OUT further left
     # and up than the cards and everything in an item is shifted back by as much: the amber frame
     # round the selected card then lies wholly inside the list and is drawn on every side.
+    # The list is laid out for the 16:9 cards and keeps its id (the focus routing names it); for the
+    # CinemaScope cards it has shorter item layouts and is slid down, by animation, to the shorter stack.
     o = AMBER_OUT
-    thin = bars(o, o, CARD_W, CARD_H, HAIRLINE, 'kscape_blue_focus', ind='\t\t\t\t\t')
-    amber = bars(0, 0, CARD_W + 2 * o, CARD_H + 2 * o, AMBER_T, 'kscape_amber', ind='\t\t\t\t')
-    lab = lambda color, ind: label(o + 352, o, 540, CARD_H, '$INFO[ListItem.Label]', 'kscape_card_title', color,
-                                   extra=f'{ind}\t<aligny>center</aligny>\n', ind=ind)
-    # One amber frame outside the list, which glides from card to card: it sits on the first card
-    # and every card below adds a conditional slide of one pitch that plays forward when the
-    # selection reaches it and back when it leaves (a list item cannot move into the next one).
-    # While the bar (not the list) has focus on this category the frame rests on Covers, so
-    # focusing Movies or TV Shows already shows it there; the list is entered on Covers too.
-    on_bar = f'!Control.HasFocus({lid})'
-    slides = ''
-    for j in range(1, count):
-        cond = f'Integer.IsGreater(Container({lid}).CurrentItem,{j})'
-        if j == 1:
-            cond = f'{on_bar} | {cond}'
-        else:
-            cond = f'Control.HasFocus({lid}) + {cond}'
-        slides += f'''
-				<animation effect="slide" end="0,{CARD_PITCH}" time="220" tween="cubic" easing="inout" condition="{cond}">Conditional</animation>'''
-    frame = f'''			<control type="group">
-				<description>The cover wall's amber frame round the selected card, sliding between cards</description>
-				<left>{k["x"] - o}</left>
-				<top>{top - o}</top>
-				<visible>Control.HasFocus({lid}) | Control.HasFocus(9000)</visible>
-				<animation effect="zoom" start="96" end="100" center="{160 + o},{96 + o}" time="200" tween="back" easing="out">Visible</animation>{slides}
-{amber}			</control>
-'''
+    pitch16 = CARD_H16 + 24
+    top = BOTTOM - CARD_H16 - (count - 1) * pitch16
+    with shape(True):
+        drop = (CARD_H16 + (count - 1) * pitch16) - (CARD_H + (count - 1) * CARD_PITCH)
+    frame = frame_group(k, count, False) + frame_group(k, count, True)
     # Left/Right move the bar and hand focus straight to the neighbour's cards (or the bar):
     # no off-screen hop, which dropped keypresses.
     i = BAR.index(k['name'])
@@ -454,16 +509,15 @@ def card_list(k, top, count):
 				<left>{k["x"] - o}</left>
 				<top>{top - o}</top>
 				<width>{900 + o}</width>
-				<height>{count * CARD_PITCH + 2 * o}</height>
+				<height>{count * pitch16 + 2 * o}</height>
 				<orientation>vertical</orientation>
+				<animation effect="slide" start="0,{drop}" end="0,{drop}" time="0" condition="{SCOPE}">Conditional</animation>
 				<onup>9029</onup>
 				<ondown>9029</ondown>
 {sides}				<onback>9000</onback>
 				<scrolltime>0</scrolltime>
-				<itemlayout width="{900 + o}" height="{CARD_PITCH}">
-{thin}{lab('kscape_text', chr(9) * 5)}				</itemlayout>
-				<focusedlayout width="{900 + o}" height="{CARD_PITCH}">
-{thin}{lab('white', chr(9) * 5)}				</focusedlayout>
+				<itemlayout width="{900 + o}" height="{pitch16}"/>
+				<focusedlayout width="{900 + o}" height="{pitch16}"/>
 				<content>{content}
 				</content>
 			</control>
@@ -473,15 +527,17 @@ def card_list(k, top, count):
 def stack(k):
     i = IDS[k['name']]
     count = 4 if k.get('nowplaying') else 3
-    top = BOTTOM - CARD_H - (count - 1) * CARD_PITCH
     x = k['x']
-    cards = [list_card(k, 9040 + i), covers(k, 9050 + i), collections_card(k)]
-    if k.get('nowplaying'):
-        cards.append(NOW_PLAYING_CARD)
-    body = sources(k) + recent_source(k)
-    for j, c in enumerate(cards):
-        body += group(c, x, top + j * CARD_PITCH)
-    body += card_list(k, top, count)
+    body = sources(k)
+    for scope in (False, True):
+        with shape(scope) as sh:
+            cards = [list_card(k, 9040 + i), covers(k, 9050 + i), collections_card(k)]
+            if k.get('nowplaying'):
+                cards.append(NOW_PLAYING_CARD)
+            top = BOTTOM - CARD_H - (count - 1) * CARD_PITCH
+            inner = ''.join(group(c, x, top + j * CARD_PITCH) for j, c in enumerate(cards)) + group(borders(k, count), x, top)
+            body += group(inner, ind='\t\t\t', visible=sh.cond)
+    body += card_list(k, count)
     title = {'movies': 'Movies', 'music': 'Music', 'tv': 'TV Shows'}[k['name']]
     return f'''		<control type="group">
 			<description>{title}: view cards above the tab</description>

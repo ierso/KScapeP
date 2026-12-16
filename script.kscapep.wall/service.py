@@ -1,7 +1,8 @@
 """Service: plays scenes and Demo Scripts (resources/lib/demoservice.py), keeps the display &
 aspect ratio properties the skin reads current (resources/lib/displayui.py), and opens Movies >
-Covers when the screensaver ends (resources/lib/wakeup.py), and puts focus on Covers when Home's
-bar lands on Movies or TV Shows (resources/lib/barfocus.py). Starts with Kodi."""
+Covers when the screensaver ends (resources/lib/wakeup.py), puts focus on Covers when Home's
+bar lands on Movies or TV Shows (resources/lib/barfocus.py), and keeps Home's Collections card
+current (resources/lib/lanecard.py). Starts with Kodi."""
 import os
 import shutil
 import threading
@@ -9,7 +10,7 @@ import threading
 import xbmc
 import xbmcvfs
 
-from resources.lib import barfocus, wakeup
+from resources.lib import barfocus, lanecard, wakeup
 from resources.lib.demoservice import run
 
 DISPLAY_CHECK_S = 3.0
@@ -105,4 +106,5 @@ if __name__ == '__main__':
     threading.Thread(target=sample_performance, daemon=True).start()
     threading.Thread(target=wakeup.follow, daemon=True).start()
     threading.Thread(target=barfocus.follow, daemon=True).start()
+    threading.Thread(target=lanecard.follow, daemon=True).start()
     run()

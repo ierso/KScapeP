@@ -1,7 +1,13 @@
-"""Generate script.kscapep.wall's Collections view XML: script-kscape-collections.xml (2:3
-posters: movies, TV shows) and script-kscape-collections-square.xml (album covers).
+"""Generate script.kscapep.wall's Collections XML.
 
 Usage: python3 tools/gen_collections_xml.py
+
+Collections view (swimlanes, one lane per collection): script-kscape-lanes.xml (2:3 posters: movies,
+TV shows) and script-kscape-lanes-square.xml (album covers), built by resources/lib/lanexml.py from
+the cover wall's layout (geometry.py). On other screen shapes the window builds the same XML at run time.
+
+The rest of this file is the earlier list-and-tab-bar screen, now only the Scenes and Demo Scripts
+screen (collectionwindow.py): script-kscape-collections.xml and script-kscape-collections-square.xml.
 Layout after the Kaleidescape collections screen (prompts/assets/collections.png): a tab bar of
 collections along the bottom, the selected collection's movies on the left with the focused one
 in a tall blue band fading out to the right, its poster on the right.
@@ -25,6 +31,7 @@ import sys
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(TOOLS, '..', 'script.kscapep.wall')
 sys.path.insert(0, TOOLS)
+sys.path.insert(0, ROOT)
 import np_chip
 import wrap_display  # noqa: E402
 
@@ -218,6 +225,12 @@ def build(square=False):
 
 
 def main():
+    from resources.lib import geometry as G, lanexml
+    for layout, name in ((G.POSTER, 'script-kscape-lanes.xml'), (G.SQUARE, 'script-kscape-lanes-square.xml')):
+        out = os.path.join(ROOT, 'resources', 'skins', 'Default', '1080i', name)
+        with open(out, 'w') as f:
+            f.write(lanexml.build(layout))
+        print(f'wrote {out}')
     for square, name in ((False, 'script-kscape-collections.xml'), (True, 'script-kscape-collections-square.xml')):
         out = os.path.join(ROOT, 'resources', 'skins', 'Default', '1080i', name)
         with open(out, 'w') as f:
