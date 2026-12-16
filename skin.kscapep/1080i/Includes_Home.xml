@@ -48,6 +48,15 @@
 				<focusedlayout width="10" height="10"/>
 				<content sortby="dateadded" sortorder="descending" limit="30">videodb://recentlyaddedmovies/</content>
 			</control>
+			<control type="list" id="9071">
+				<left>-4000</left>
+				<width>10</width>
+				<height>10</height>
+				<scrolltime>0</scrolltime>
+				<itemlayout width="10" height="10"/>
+				<focusedlayout width="10" height="10"/>
+				<content sortby="lastplayed" sortorder="descending" limit="30">videodb://movies/titles/</content>
+			</control>
 			<control type="group">
 				<left>800</left>
 				<top>365</top>
@@ -2306,20 +2315,11 @@
 					<top>0</top>
 					<width>320</width>
 					<height>192</height>
-					<texture colordiffuse="kscape_bg">white.png</texture>
+					<texture colordiffuse="FF060607">white.png</texture>
 				</control>
 				<control type="label">
-					<left>25</left>
-					<top>12.7</top>
-					<width>120</width>
-					<height>6</height>
-					<font>kscape_micro</font>
-					<textcolor>kscape_amber</textcolor>
-					<label>$ADDON[script.kscapep.wall 32156]</label>
-				</control>
-				<control type="label">
-					<left>25</left>
-					<top>17.7</top>
+					<left>14</left>
+					<top>12</top>
 					<width>160</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
@@ -2327,261 +2327,514 @@
 					<label>$ADDON[script.kscapep.wall 32151]</label>
 				</control>
 				<control type="group">
-					<left>0</left>
-					<top>0</top>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,0)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>35.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(0).Label]</label>
-						</control>
+					<visible>Integer.IsGreater(Container(9061).NumItems,0)</visible>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,1)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>44.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(1).Label]</label>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(0).Art(thumb)]</texture>
 					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,2)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>53.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(2).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,3)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>62.3</top>
-							<width>103.3</width>
-							<height>28</height>
-							<texture colordiffuse="kscape_blue">white.png</texture>
-						</control>
-						<control type="image">
-							<left>103.3</left>
-							<top>62.3</top>
-							<width>103.3</width>
-							<height>28</height>
-							<texture colordiffuse="kscape_blue">hfade.png</texture>
-						</control>
-						<control type="label">
-							<left>25</left>
-							<top>66.3</top>
-							<width>173.7</width>
-							<height>11</height>
-							<font>kscape_tiny_bold</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(3).Label]</label>
-						</control>
-						<control type="label">
-							<left>31.7</left>
-							<top>77.3</top>
-							<width>173.7</width>
-							<height>7</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_sub</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(3).DateAdded]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,4)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>90.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(4).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,5)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>99.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(5).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,6)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>108.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(6).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,7)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>117.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(7).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,8)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>126.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(8).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,9)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>135.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(9).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,10)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>144.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(10).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9061).NumItems,11)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>153.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9061).ListItemAbsolute(11).Label]</label>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(0).Art(poster)]</texture>
 					</control>
 				</control>
-				<control type="image">
-					<left>218.3</left>
-					<top>31</top>
-					<width>90</width>
-					<height>135</height>
-					<texture colordiffuse="FF1A1A1F">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,1)</visible>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(1).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>218.3</left>
-					<top>31</top>
-					<width>90</width>
-					<height>135</height>
-					<aspectratio>scale</aspectratio>
-					<texture background="true">$INFO[Container(9061).ListItemAbsolute(3).Art(poster)]</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,2)</visible>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(2).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(2).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>0</left>
-					<top>173.2</top>
-					<width>320</width>
-					<height>18.8</height>
-					<texture colordiffuse="kscape_blue_bar">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,3)</visible>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(3).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>10</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<texture colordiffuse="kscape_blue_focus">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,4)</visible>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(4).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(4).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="label">
-					<left>10</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32151]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,5)</visible>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(5).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="label">
-					<left>60</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32152]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,6)</visible>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(6).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(6).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,7)</visible>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(7).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9061).NumItems,8)</visible>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(8).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9061).ListItemAbsolute(8).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="label">
-					<left>110</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
+					<left>14</left>
+					<top>81.2</top>
+					<width>160</width>
+					<height>11</height>
+					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32153]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,0)</visible>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(0).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(0).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,1)</visible>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(1).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,2)</visible>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(2).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(2).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,3)</visible>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(3).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,4)</visible>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(4).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(4).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,5)</visible>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(5).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,6)</visible>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(6).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(6).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,7)</visible>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(7).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9071).NumItems,8)</visible>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(8).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9071).ListItemAbsolute(8).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>10.3</left>
+					<top>21</top>
+					<visible>Integer.IsGreater(Container(9061).NumItems,0)</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>38.3</width>
+						<height>3.7</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>50.2</top>
+						<width>38.3</width>
+						<height>3.7</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>3.7</top>
+						<width>3.7</width>
+						<height>46.5</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>34.7</left>
+						<top>3.7</top>
+						<width>3.7</width>
+						<height>46.5</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
 				</control>
 			</control>
 			<control type="list" id="9021">
@@ -2761,6 +3014,15 @@
 				<itemlayout width="10" height="10"/>
 				<focusedlayout width="10" height="10"/>
 				<content sortby="dateadded" sortorder="descending" limit="30">videodb://tvshows/titles/</content>
+			</control>
+			<control type="list" id="9073">
+				<left>-4000</left>
+				<width>10</width>
+				<height>10</height>
+				<scrolltime>0</scrolltime>
+				<itemlayout width="10" height="10"/>
+				<focusedlayout width="10" height="10"/>
+				<content sortby="lastplayed" sortorder="descending" limit="30">videodb://tvshows/titles/</content>
 			</control>
 			<control type="group">
 				<left>800</left>
@@ -5245,20 +5507,11 @@
 					<top>0</top>
 					<width>320</width>
 					<height>192</height>
-					<texture colordiffuse="kscape_bg">white.png</texture>
+					<texture colordiffuse="FF060607">white.png</texture>
 				</control>
 				<control type="label">
-					<left>25</left>
-					<top>12.7</top>
-					<width>120</width>
-					<height>6</height>
-					<font>kscape_micro</font>
-					<textcolor>kscape_amber</textcolor>
-					<label>$ADDON[script.kscapep.wall 32156]</label>
-				</control>
-				<control type="label">
-					<left>25</left>
-					<top>17.7</top>
+					<left>14</left>
+					<top>12</top>
 					<width>160</width>
 					<height>11</height>
 					<font>kscape_tiny_bold</font>
@@ -5266,261 +5519,514 @@
 					<label>$ADDON[script.kscapep.wall 32151]</label>
 				</control>
 				<control type="group">
-					<left>0</left>
-					<top>0</top>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,0)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>35.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(0).Label]</label>
-						</control>
+					<visible>Integer.IsGreater(Container(9063).NumItems,0)</visible>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
 					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,1)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>44.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(1).Label]</label>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(0).Art(thumb)]</texture>
 					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,2)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>53.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(2).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,3)</visible>
-						<control type="image">
-							<left>0</left>
-							<top>62.3</top>
-							<width>103.3</width>
-							<height>28</height>
-							<texture colordiffuse="kscape_blue">white.png</texture>
-						</control>
-						<control type="image">
-							<left>103.3</left>
-							<top>62.3</top>
-							<width>103.3</width>
-							<height>28</height>
-							<texture colordiffuse="kscape_blue">hfade.png</texture>
-						</control>
-						<control type="label">
-							<left>25</left>
-							<top>66.3</top>
-							<width>173.7</width>
-							<height>11</height>
-							<font>kscape_tiny_bold</font>
-							<textcolor>FFFFFFFF</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(3).Label]</label>
-						</control>
-						<control type="label">
-							<left>31.7</left>
-							<top>77.3</top>
-							<width>173.7</width>
-							<height>7</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_sub</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(3).DateAdded]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,4)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>90.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(4).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,5)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>99.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(5).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,6)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>108.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(6).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,7)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>117.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(7).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,8)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>126.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(8).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,9)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>135.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(9).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,10)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>144.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(10).Label]</label>
-						</control>
-					</control>
-					<control type="group">
-						<left>0</left>
-						<top>0</top>
-						<visible>Integer.IsGreater(Container(9063).NumItems,11)</visible>
-						<control type="label">
-							<left>25</left>
-							<top>153.3</top>
-							<width>173.7</width>
-							<height>9</height>
-							<font>kscape_micro</font>
-							<textcolor>kscape_tint_row</textcolor>
-							<label>$INFO[Container(9063).ListItemAbsolute(11).Label]</label>
-						</control>
+					<control type="image">
+						<left>14</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(0).Art(poster)]</texture>
 					</control>
 				</control>
-				<control type="image">
-					<left>218.3</left>
-					<top>31</top>
-					<width>90</width>
-					<height>135</height>
-					<texture colordiffuse="FF1A1A1F">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,1)</visible>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(1).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>218.3</left>
-					<top>31</top>
-					<width>90</width>
-					<height>135</height>
-					<aspectratio>scale</aspectratio>
-					<texture background="true">$INFO[Container(9063).ListItemAbsolute(3).Art(poster)]</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,2)</visible>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(2).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(2).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>0</left>
-					<top>173.2</top>
-					<width>320</width>
-					<height>18.8</height>
-					<texture colordiffuse="kscape_blue_bar">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,3)</visible>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(3).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="image">
-					<left>10</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<texture colordiffuse="kscape_blue_focus">white.png</texture>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,4)</visible>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(4).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(4).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="label">
-					<left>10</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32151]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,5)</visible>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(5).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
 				</control>
-				<control type="label">
-					<left>60</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
-					<textcolor>FFFFFFFF</textcolor>
-					<label>$ADDON[script.kscapep.wall 32152]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,6)</visible>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(6).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(6).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,7)</visible>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(7).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>24.7</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9063).NumItems,8)</visible>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(8).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>24.7</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9063).ListItemAbsolute(8).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="label">
-					<left>110</left>
-					<top>173.2</top>
-					<width>50</width>
-					<height>12.8</height>
-					<font>kscape_micro_bold</font>
+					<left>14</left>
+					<top>81.2</top>
+					<width>160</width>
+					<height>11</height>
+					<font>kscape_tiny_bold</font>
 					<textcolor>FFFFFFFF</textcolor>
 					<label>$ADDON[script.kscapep.wall 32153]</label>
-					<align>center</align>
-					<aligny>center</aligny>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,0)</visible>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(0).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>14</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(0).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,1)</visible>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(1).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>49</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,2)</visible>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(2).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>84</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(2).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,3)</visible>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(3).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>119</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,4)</visible>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(4).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>154</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(4).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,5)</visible>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(5).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>189</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,6)</visible>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(6).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>224</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(6).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,7)</visible>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(7).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>259</left>
+						<top>93.8</top>
+						<width>31</width>
+						<height>46.5</height>
+						<aspectratio>scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<visible>Integer.IsGreater(Container(9073).NumItems,8)</visible>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<texture colordiffuse="FF1A1A1F">white.png</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(8).Art(thumb)]</texture>
+					</control>
+					<control type="image">
+						<left>294</left>
+						<top>93.8</top>
+						<width>26</width>
+						<height>46.5</height>
+						<aspectratio align="left">scale</aspectratio>
+						<texture background="true">$INFO[Container(9073).ListItemAbsolute(8).Art(poster)]</texture>
+					</control>
+				</control>
+				<control type="group">
+					<left>10.3</left>
+					<top>21</top>
+					<visible>Integer.IsGreater(Container(9063).NumItems,0)</visible>
+					<control type="image">
+						<left>0</left>
+						<top>0</top>
+						<width>38.3</width>
+						<height>3.7</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>50.2</top>
+						<width>38.3</width>
+						<height>3.7</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>0</left>
+						<top>3.7</top>
+						<width>3.7</width>
+						<height>46.5</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
+					<control type="image">
+						<left>34.7</left>
+						<top>3.7</top>
+						<width>3.7</width>
+						<height>46.5</height>
+						<texture colordiffuse="kscape_amber">white.png</texture>
+					</control>
 				</control>
 			</control>
 			<control type="list" id="9023">

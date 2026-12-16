@@ -46,6 +46,7 @@ from resources.lib import geometry as G  # noqa: E402
 from resources.lib import listmodel as L  # noqa: E402
 import gen_list_xml as LX  # noqa: E402
 import gen_collections_xml as CX  # noqa: E402
+from resources.lib import lanes as LK  # noqa: E402
 
 S = 320 / 1920.0               # card scale
 CARD_W, CARD_H = 320, 192
@@ -253,54 +254,34 @@ def list_card(k, src):
 
 
 def collections_card(k):
-    """The collections view at 1/6 scale: the most recently added titles (the New collection)
-    in the list with the band, the focused one's poster or cover, and the tab bar."""
-    src = 9060 + IDS[k['name']]
-    square = k['layout'] is G.SQUARE
-    row_h, band_h = CX.ROW_H * S, CX.BAND_H * S
-    top = VOFF + CX.LIST_TOP * S
-    tx = CX.TEXT_X * S
-    lw = CX.LIST_W * S
-    out = image(0, 0, CARD_W, CARD_H, 'white.png', 'kscape_bg')
-    out += label(tx, VOFF + CX.HEAD_Y * S, 120, 6, f'$ADDON[{WALL} 32156]', 'kscape_micro', 'kscape_amber')
-    out += label(tx, VOFF + (CX.HEAD_Y + 30) * S, 160, 11, f'$ADDON[{WALL} 32151]', 'kscape_tiny_bold', 'FFFFFFFF')
-
-    def row(i, y):
-        return group(label(tx, y, lw - tx - 8, row_h, item(src, i, 'Label'), 'kscape_micro', 'kscape_tint_row', ind='\t\t\t\t\t\t'),
-                     visible=has(src, i), ind='\t\t\t\t\t')
-
-    rows = ''
-    for j in range(CX.FOCUS_POS):
-        rows += row(j, top + j * row_h)
-    by = top + CX.FOCUS_POS * row_h
-    band = image(0, by, CX.BAND_SOLID * S, band_h, 'white.png', 'kscape_blue', ind='\t\t\t\t\t\t')
-    band += image(CX.BAND_SOLID * S, by, lw - CX.BAND_SOLID * S, band_h, 'hfade.png', 'kscape_blue', ind='\t\t\t\t\t\t')
-    band += label(tx, by + 4, lw - tx - 8, 11, item(src, CX.FOCUS_POS, 'Label'), 'kscape_tiny_bold', 'FFFFFFFF',
-                  ind='\t\t\t\t\t\t')
-    band += label(CX.SUB_X * S, by + 15, lw - tx - 8, 7, item(src, CX.FOCUS_POS, 'DateAdded'), 'kscape_micro', 'kscape_tint_sub',
-                  ind='\t\t\t\t\t\t')
-    rows += group(band, visible=has(src, CX.FOCUS_POS), ind='\t\t\t\t\t')
-    y, i = by + band_h, CX.FOCUS_POS + 1
-    while y + row_h <= VOFF + CX.TAB_TOP * S - 2:
-        rows += row(i, y)
-        y += row_h
-        i += 1
-    out += group(rows, ind='\t\t\t\t')
-    px, py, pw, ph = (v * S for v in CX.art_rect(square))
-    out += image(px, VOFF + py, pw, ph, 'white.png', CARD_BG)
-    out += (f'\t\t\t\t<control type="image">\n\t\t\t\t\t<left>{n(px)}</left>\n\t\t\t\t\t<top>{n(VOFF + py)}</top>\n'
-            f'\t\t\t\t\t<width>{n(pw)}</width>\n\t\t\t\t\t<height>{n(ph)}</height>\n\t\t\t\t\t<aspectratio>scale</aspectratio>\n'
-            f'\t\t\t\t\t<texture background="true">{item(src, CX.FOCUS_POS, k["art"])}</texture>\n\t\t\t\t</control>\n')
-    bar_y = VOFF + CX.TAB_TOP * S
-    out += image(0, bar_y, CARD_W, CARD_H - bar_y, 'white.png', 'kscape_blue_bar')
-    tw = CX.TAB_W * S
-    tabs = (32151, 32153) if k['name'] == 'music' else (32151, 32152, 32153)
-    for j, sid in enumerate(tabs):
-        x = CX.TAB_LEFT * S + j * tw
-        if j == 0:
-            out += image(x, bar_y, tw, CX.TAB_H * S, 'white.png', 'kscape_blue_focus')
-        out += label(x, bar_y, tw, CX.TAB_H * S, f'$ADDON[{WALL} {sid}]', 'kscape_micro_bold', 'FFFFFFFF',
-                     extra='\t\t\t\t\t<align>center</align>\n\t\t\t\t\t<aligny>center</aligny>\n')
+    """The collections view at 1/6 scale: swimlanes, each a name over one strip of covers, the first
+    cover of the top lane in the amber frame (lanewindow.py's layout). Lanes: New (most recently
+    added) and Played (most recently played)."""
+    lay = k['layout']
+    cw, ch = lay.cover_w * S, lay.cover_h * S
+    px, fr = lay.pitch_x * S, lay.frame * S
+    lane_h = LK.lane_h(lay) * S
+    out = image(0, 0, CARD_W, CARD_H, 'white.png', WALL_BG)
+    x0 = LK.SIDE * S
+    for j, (name, src) in enumerate(((32151, 9060 + IDS[k['name']]), (32153, 9070 + IDS[k['name']]))):
+        top = VOFF + LK.TOP_PAD * S + j * lane_h
+        cy = top + LK.cover_top(lay) * S
+        strip = label(x0, top + 2, 160, 11, f'$ADDON[{WALL} {name}]', 'kscape_tiny_bold', 'FFFFFFFF')
+        i, x = 0, x0
+        while x < CARD_W - 1 and i < 14:
+            w = min(cw, CARD_W - x)
+            cover = image(x, cy, w, ch, 'white.png', CARD_BG, ind='\t\t\t\t\t')
+            art = '\t\t\t\t\t\t<aspectratio align="left">scale</aspectratio>\n' if w < cw else '\t\t\t\t\t\t<aspectratio>scale</aspectratio>\n'
+            for a in art_layers(k):
+                cover += (f'\t\t\t\t\t<control type="image">\n\t\t\t\t\t\t<left>{n(x)}</left>\n\t\t\t\t\t\t<top>{n(cy)}</top>\n'
+                          f'\t\t\t\t\t\t<width>{n(w)}</width>\n\t\t\t\t\t\t<height>{n(ch)}</height>\n{art}'
+                          f'\t\t\t\t\t\t<texture background="true">{item(src, i, a)}</texture>\n\t\t\t\t\t</control>\n')
+            strip += f'\t\t\t\t<control type="group">\n\t\t\t\t\t<visible>{has(src, i)}</visible>\n{cover}\t\t\t\t</control>\n'
+            i += 1
+            x += px
+        out += strip
+    out += group(bars(0, 0, cw + 2 * fr, ch + 2 * fr, max(2.0, fr), 'kscape_amber', ind='\t\t\t\t\t'),
+                 x0 - fr, VOFF + LK.TOP_PAD * S + LK.cover_top(lay) * S - fr, has(9060 + IDS[k['name']], 0), ind='\t\t\t\t')
     return out
 
 
@@ -313,6 +294,19 @@ def recent_source(k):
 				<itemlayout width="10" height="10"/>
 				<focusedlayout width="10" height="10"/>
 				<content sortby="dateadded" sortorder="descending" limit="30">{k['recent']}</content>
+			</control>
+'''
+
+
+def played_source(k):
+    return f'''			<control type="list" id="{9070 + IDS[k['name']]}">
+				<left>-4000</left>
+				<width>10</width>
+				<height>10</height>
+				<scrolltime>0</scrolltime>
+				<itemlayout width="10" height="10"/>
+				<focusedlayout width="10" height="10"/>
+				<content sortby="lastplayed" sortorder="descending" limit="30">{k['path']}</content>
 			</control>
 '''
 
@@ -478,7 +472,7 @@ def stack(k):
     cards = [list_card(k, 9040 + i), covers(k, 9050 + i), collections_card(k)]
     if k.get('nowplaying'):
         cards.append(NOW_PLAYING_CARD)
-    body = sources(k) + recent_source(k)
+    body = sources(k) + recent_source(k) + played_source(k)
     for j, c in enumerate(cards):
         body += group(c, x, top + j * CARD_PITCH)
     body += card_list(k, top, count)
