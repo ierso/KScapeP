@@ -8,7 +8,7 @@
 			<include>KScapeDisplay</include>
 			<control type="group">
 				<left>1300</left>
-				<top>940</top>
+				<top>40</top>
 				<control type="image">
 					<width>560</width>
 					<height>100</height>
