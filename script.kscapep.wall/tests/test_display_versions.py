@@ -111,3 +111,19 @@ class DisplayTest(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class PosterShapeTest(unittest.TestCase):
+    def test_poster_layouts_differ_only_in_width(self):
+        tmdb, ks = G.poster_layout(False), G.poster_layout(True)
+        self.assertAlmostEqual(tmdb.cover_w / tmdb.cover_h, 2 / 3, 2)
+        self.assertAlmostEqual(ks.cover_w / ks.cover_h, 0.7, 2)
+        self.assertEqual((tmdb.cover_h, tmdb.pitch_y, tmdb.pool_rows), (ks.cover_h, ks.pitch_y, ks.pool_rows))
+        self.assertEqual(ks.pitch_x - ks.cover_w, tmdb.pitch_x - tmdb.cover_w)       # same gutter
+        self.assertIs(tmdb, G.POSTER)
+        self.assertEqual(G.poster_layout(True, tight=True).pitch_x, ks.cover_w)
+
+    def test_only_the_tmdb_layouts_have_shipped_xml(self):
+        self.assertTrue(G.shipped(G.POSTER) and G.shipped(G.POSTER_TIGHT) and G.shipped(G.SQUARE))
+        self.assertFalse(G.shipped(G.POSTER_KS) or G.shipped(G.POSTER_KS_TIGHT))
+        self.assertEqual(G.adapt(G.POSTER_KS, D.stage(1920, 1080)).name, 'poster')   # MAX_POOL keys on the name

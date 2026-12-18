@@ -350,3 +350,8 @@ msgstr ""
 msgctxt "#31103"
 msgid "Exit starts the screensaver"
 msgstr ""
+
+#. KScapeP: Skin settings > Movie versions: skin setting KScapeWidePosters
+msgctxt "#31104"
+msgid "Wider posters (0.7:1 instead of 2:3)"
+msgstr ""

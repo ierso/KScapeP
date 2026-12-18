@@ -73,12 +73,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(0).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(0).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(0).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -143,12 +151,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(1).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(1).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(1).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -213,12 +229,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(2).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(2).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(2).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -283,12 +307,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(3).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(3).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(3).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -353,12 +385,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(4).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(4).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(4).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -423,12 +463,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(5).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(5).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(5).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -493,12 +541,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(6).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(6).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(6).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -563,12 +619,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(7).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(7).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(7).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -633,12 +697,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(8).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(8).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(8).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -703,12 +775,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(9).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(9).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(9).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -773,12 +853,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(10).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(10).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(10).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -843,12 +931,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(11).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(11).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(11).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -913,12 +1009,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(12).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(12).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(12).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1053,12 +1157,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(13).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(13).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(13).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1123,12 +1235,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(14).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(14).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(14).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1193,12 +1313,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(15).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(15).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(15).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1263,12 +1391,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(16).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(16).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(16).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1333,12 +1469,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(17).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(17).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(17).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1403,12 +1547,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(18).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(18).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(18).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1473,12 +1625,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(19).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(19).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(19).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1543,12 +1703,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(20).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(20).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(20).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1613,12 +1781,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(21).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(21).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(21).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1683,12 +1859,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(22).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(22).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(22).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1753,12 +1937,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(23).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(23).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(23).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1823,12 +2015,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(24).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(24).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(24).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -1893,12 +2093,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(25).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(25).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(25).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2033,12 +2241,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(26).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(26).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(26).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2103,12 +2319,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(27).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(27).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(27).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2173,12 +2397,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(28).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(28).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(28).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2243,12 +2475,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(29).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(29).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(29).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2313,12 +2553,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(30).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(30).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(30).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2383,12 +2631,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(31).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(31).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(31).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2453,12 +2709,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(32).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(32).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(32).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2523,12 +2787,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(33).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(33).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(33).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2593,12 +2865,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(34).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(34).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(34).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2663,12 +2943,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(35).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(35).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(35).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2733,12 +3021,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(36).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(36).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(36).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2803,12 +3099,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(37).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(37).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(37).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -2873,12 +3177,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(38).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(38).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(38).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3013,12 +3325,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(39).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(39).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(39).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3083,12 +3403,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(40).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(40).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(40).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3153,12 +3481,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(41).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(41).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(41).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3223,12 +3559,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(42).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(42).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(42).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3293,12 +3637,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(43).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(43).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(43).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3363,12 +3715,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(44).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(44).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(44).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3433,12 +3793,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(45).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(45).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(45).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3503,12 +3871,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(46).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(46).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(46).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3573,12 +3949,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(47).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(47).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(47).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3643,12 +4027,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(48).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(48).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(48).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3713,12 +4105,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(49).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(49).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(49).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3783,12 +4183,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(50).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(50).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(50).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3853,12 +4261,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(51).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(51).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(51).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -3993,12 +4409,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(52).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(52).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(52).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4063,12 +4487,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(53).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(53).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(53).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4133,12 +4565,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(54).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(54).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(54).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4203,12 +4643,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(55).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(55).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(55).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4273,12 +4721,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(56).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(56).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(56).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4343,12 +4799,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(57).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(57).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(57).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4413,12 +4877,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(58).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(58).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(58).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4483,12 +4955,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(59).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(59).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(59).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4553,12 +5033,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(60).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(60).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(60).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4623,12 +5111,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(61).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(61).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(61).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4693,12 +5189,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(62).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(62).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(62).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4763,12 +5267,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(63).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(63).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(63).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>
@@ -4833,12 +5345,20 @@
 					<textcolor>FFC8C8D0</textcolor>
 					<label>$INFO[Container(1990).ListItemAbsolute(64).Property(text)]</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>186</width>
 					<height>279</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">$INFO[Container(1990).ListItemAbsolute(64).Art(poster)]</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>188</width>
+						<height>279</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">$INFO[Container(1990).ListItemAbsolute(64).Art(poster)]</texture>
+					</control>
 				</control>
 				<control type="grouplist">
 					<left>8</left>

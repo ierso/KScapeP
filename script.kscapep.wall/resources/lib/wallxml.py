@@ -158,12 +158,20 @@ def slot(base, L, badge=True, opening=False):
 					<textcolor>FFC8C8D0</textcolor>
 					<label>{item('Property(text)')}</label>
 				</control>
-				<control type="image">
+				<control type="grouplist">
+					<description>Poster, clipped: the image is 2 px wider than the cell and a grouplist cuts it back to the cell. Kodi's scaled image can show a 1 px speckled strip (texture padding) along its right edge; clipped, it falls outside the box</description>
 					<width>{W}</width>
 					<height>{H}</height>
-					<aspectratio>scale</aspectratio>
-					<fadetime>120</fadetime>
-					<texture background="true">{item('Art(poster)')}</texture>
+					<orientation>vertical</orientation>
+					<usecontrolcoords>true</usecontrolcoords>
+					<itemgap>0</itemgap>
+					<control type="image">
+						<width>{W + 2}</width>
+						<height>{H}</height>
+						<aspectratio>scale</aspectratio>
+						<fadetime>120</fadetime>
+						<texture background="true">{item('Art(poster)')}</texture>
+					</control>
 				</control>
 {badge_xml}				<control type="group">
 					<left>{W - x(HEART_BOX) - x(8)}</left>

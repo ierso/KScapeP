@@ -350,3 +350,8 @@ msgstr "Garde le réveil HDMI-CEC fonctionnel en lançant l'économiseur d'écra
 msgctxt "#31103"
 msgid "Quit starts the screensaver"
 msgstr "Sortir lance l'économiseur d'écran"
+
+#. KScapeP: Skin settings > Movie versions: skin setting KScapeWidePosters
+msgctxt "#31104"
+msgid "Wider posters (0.7:1 instead of 2:3)"
+msgstr "Jaquettes plus larges (0,7:1 au lieu de 2:3)"

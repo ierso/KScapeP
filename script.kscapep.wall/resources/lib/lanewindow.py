@@ -71,11 +71,11 @@ def lanes_xml(kind):
     """(script path, XML file, layout, stage) of the view for the screen Kodi draws on now: the shipped
     XML on a 16:9 screen, else XML built for the adapted layout (the wall's, G.adapt), opened from
     the add-on's profile folder (wallxml.prepare)."""
-    base = kind.layout
+    base = displayui.base_layout(kind)
     stage = displayui.current(base.pitch_y)
     layout = G.adapt(base, stage)
     path = ADDON.getAddonInfo('path')
-    if layout is base:
+    if layout is base and G.shipped(layout):
         return path, kind.lanes_xml, layout, stage
     from . import lanexml, wallxml
     try:
@@ -83,7 +83,7 @@ def lanes_xml(kind):
                                      builder=lanexml.build, prefix='script-kscape-lanes')
     except OSError as e:
         xbmc.log(f'kscape: could not write the adapted collections view ({e}); using the 16:9 one', xbmc.LOGWARNING)
-        return path, kind.lanes_xml, base, stage._replace(sx=1.0, view=(0, 0, G.SCREEN_W, G.SCREEN_H))
+        return path, kind.lanes_xml, kind.layout, stage._replace(sx=1.0, view=(0, 0, G.SCREEN_W, G.SCREEN_H))
     return root, name, layout, stage
 
 

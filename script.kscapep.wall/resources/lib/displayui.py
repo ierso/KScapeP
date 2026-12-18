@@ -48,6 +48,24 @@ def settings():
             'safe': _int(get('safe'))}
 
 
+def ks_posters():
+    """Skin setting KScapeWidePosters: cover cells and the info poster in Kaleidescape's 0.7:1
+    shape instead of TMDB's 2:3."""
+    return xbmc.getCondVisibility('Skin.HasSetting(KScapeWidePosters)')
+
+
+def poster_aspect():
+    """Width / height of a poster frame under that setting."""
+    return G.POSTER_KS.cover_w / G.POSTER_KS.cover_h if ks_posters() else 2 / 3.0
+
+
+def base_layout(kind, tight=False):
+    """The wall's layout for `kind` before the screen adapts it: the poster kinds follow the poster shape setting."""
+    if kind.layout.name != 'poster':
+        return kind.layout
+    return G.poster_layout(ks_posters(), tight)
+
+
 def screen():
     return xbmcgui.getScreenWidth(), xbmcgui.getScreenHeight()
 

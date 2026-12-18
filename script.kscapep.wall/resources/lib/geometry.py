@@ -31,10 +31,14 @@ def panel_h(layout):
     return layout.cover_h + 2 * layout.frame
 
 
-# Movie and TV posters (2:3): ~9 x 3.6 visible, 24 px gutters (even all round, so the frame is
-# too). The recycled pool covers the screen plus slack for a camera glide.
+# Movie and TV posters (2:3, TMDB's shape): ~9 x 3.6 visible, 24 px gutters (even all round, so
+# the frame is too). Kaleidescape's covers are 0.7:1: POSTER_KS (below) has cells of that shape,
+# chosen by the skin setting KScapeWidePosters (displayui.ks_posters), so its covers - set
+# covers with their blue border especially - show whole. The recycled pool covers the screen plus slack for a camera glide.
 POSTER = Layout('poster', cover_w=186, cover_h=279, pitch_x=210, pitch_y=303, frame=22,
                 pool_cols=13, pool_rows=6, panel_cells=3, min_rows=3)
+# Kaleidescape's shape: 279 x 0.7 = 195 wide, the same height, gutters and rows; ~8.8 columns visible.
+POSTER_KS = POSTER._replace(cover_w=195, pitch_x=219)
 # KScapeP "New wall test" (newwallxml.py): the same posters, the same size, with no gutter at
 # all - a mosaic. 10.3 x 3.9 visible instead of 9.1 x 3.6, so the pool needs a column more to
 # keep the same slack for a camera glide. The focus frame still sits around its cover, which
@@ -47,6 +51,13 @@ POSTER = Layout('poster', cover_w=186, cover_h=279, pitch_x=210, pitch_y=303, fr
 # the bottom row. Seven rows leave a spare on both sides.
 POSTER_TIGHT = POSTER._replace(pitch_x=POSTER.cover_w, pitch_y=POSTER.cover_h,
                                pool_cols=14, pool_rows=7)
+POSTER_KS_TIGHT = POSTER_KS._replace(pitch_x=POSTER_KS.cover_w, pitch_y=POSTER_KS.cover_h,
+                                     pool_cols=14, pool_rows=7)
+
+
+def poster_layout(ks=False, tight=False):
+    """The poster wall's layout: TMDB's 2:3 cells, or Kaleidescape's 0.7:1 ones; `tight` for New wall test."""
+    return (POSTER_KS_TIGHT if tight else POSTER_KS) if ks else (POSTER_TIGHT if tight else POSTER)
 
 # Album covers (1:1): ~7.6 x 4.3 visible, as in the music reference (prompts/assets).
 SQUARE = Layout('square', cover_w=228, cover_h=228, pitch_x=254, pitch_y=254, frame=24,
@@ -55,6 +66,12 @@ SQUARE = Layout('square', cover_w=228, cover_h=228, pitch_x=254, pitch_y=254, fr
 # The most cover slots the generated wall XML has per pool (tools/gen_wall_xml.py): enough for a
 # 21:9 screen, or three rows in a CinemaScope band.
 MAX_POOL = {'poster': (20, 7), 'square': (17, 8)}
+
+
+def shipped(layout):
+    """True for a layout the add-on ships XML for (tools/gen_wall_xml.py); the others (Kaleidescape's
+    cells, an adapted screen) are built into the profile folder when a window opens (wallxml.prepare)."""
+    return any(layout is s for s in (POSTER, POSTER_TIGHT, SQUARE))
 
 
 def adapt(base, stage):

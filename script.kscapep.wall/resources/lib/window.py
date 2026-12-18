@@ -2003,12 +2003,12 @@ def wall_xml(kind, style='classic'):
     """(script path, XML file, layout, stage) of the wall for the screen Kodi draws on now: the
     shipped XML on a 16:9 screen, else XML built for the adapted layout (wallxml.prepare).
     KScapeP: `style` 'new' is New wall test's XML (newwallxml.py), on its gutterless grid."""
-    base = G.POSTER_TIGHT if style == 'new' else kind.layout
+    base = displayui.base_layout(kind, tight=style == 'new')
     stage = displayui.current(base.pitch_y)
     layout = G.adapt(base, stage)
     path = ADDON.getAddonInfo('path')
     shipped = NEW_WALL_XML if style == 'new' else kind.wall_xml
-    if layout is base:
+    if layout is base and G.shipped(layout):
         return path, shipped, layout, stage
     from . import wallxml
     try:
@@ -2020,7 +2020,8 @@ def wall_xml(kind, style='classic'):
             root, name = wallxml.prepare(layout, stage.sx, path, xbmcvfs.translatePath(ADDON.getAddonInfo('profile')))
     except OSError as e:
         xbmc.log(f'kscape: could not write the adapted wall ({e}); using the 16:9 one', xbmc.LOGWARNING)
-        return path, shipped, base, stage._replace(sx=1.0, view=(0, 0, G.SCREEN_W, G.SCREEN_H))
+        plain = G.POSTER_TIGHT if style == 'new' else kind.layout        # the shipped XML's own layout
+        return path, shipped, plain, stage._replace(sx=1.0, view=(0, 0, G.SCREEN_W, G.SCREEN_H))
     xbmc.log(f'kscape.wall: {layout.name} layout for this screen: covers {layout.cover_w}x{layout.cover_h}, '
              f'{layout.pool_cols}x{layout.pool_rows} slots, view {layout.view}, stretch {stage.sx:.3f}', xbmc.LOGINFO)
     return root, name, layout, stage

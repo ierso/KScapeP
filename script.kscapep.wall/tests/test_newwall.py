@@ -98,7 +98,8 @@ class NewWallXmlTest(unittest.TestCase):
         spot = f'Container({NX.SPOT_SRC}).ListItemAbsolute(0).Property(badge)'
         self.assertEqual(self.xml.count('Property(badge)'), self.xml.count(spot))   # the spotlight's own
         count = lambda xml: len(list(ET.fromstring(xml).iter('control')))
-        self.assertLess(count(self.xml), count(wallxml.build(G.POSTER)))     # lighter every frame
+        with_badge = wallxml.slot(10000, G.POSTER_TIGHT, badge=True)
+        self.assertLess(count(f'<w>{slot}</w>'), count(f'<w>{with_badge}</w>'))     # lighter every frame
 
     def test_title_hides_while_there_is_a_logo(self):
         title = next(c for c in ET.fromstring(self.xml).iter('control') if c.get('id') == '1901')

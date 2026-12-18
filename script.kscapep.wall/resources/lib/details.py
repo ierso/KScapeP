@@ -85,7 +85,6 @@ FACT_H = 44                    # the facts / badges line and the ratings line
 SECTION_GAP = 40
 ROW_GAP = 40
 MENU_ROW = 52
-POSTER_ASPECT = 0.7            # width / height of the poster frame (Kaleidescape's 0.7:1)
 POSTER_X, POSTER_Y, POSTER_W, POSTER_H = 21, 81, 427, 610   # 21px insets: left, top (under the header), right, and above the menu
 
 
@@ -191,7 +190,7 @@ class DetailsDialog(xbmcgui.WindowXMLDialog):
 
     def _size_poster(self, room):
         h = min(POSTER_H, room)
-        w = min(POSTER_W, int(round(h * POSTER_ASPECT / self.sx)))
+        w = min(POSTER_W, int(round(h * displayui.poster_aspect() / self.sx)))
         x = POSTER_X + (POSTER_W - w) // 2
         for cid in (POSTER_CARD, POSTER_ART):
             c = self.getControl(cid)

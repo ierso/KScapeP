@@ -42,7 +42,6 @@ SUMMARY, PLOT, HEADING = 210, 221, 230
 ART_TOP = 81                         # 21px under the header strip (60), like the left and right insets
 ART_W = 427                          # the sidebar is 469 wide: 21px each side of the artwork
 ART_H = {'square': 427, 'poster': 610}
-ART_ASPECT = 0.7                     # posters are 0.7:1, as on the movie info screen
 SHADOW_BLUR, SHADOW_OFFSET = 12, 3   # the cover shadow texture's soft edge, and its shift down and right
 MENU_GAP = 21
 MENU_ROW_H = 52                      # the menu's rows (script-kscape-browse.xml), five visible under a poster
@@ -125,7 +124,7 @@ class BrowseDialog(xbmcgui.WindowXMLDialog):
 
     def _size_art(self, shape, h):
         """The artwork as tall as the menu below it leaves room for, centred in the column."""
-        w = h if shape == 'square' else int(round(h * ART_ASPECT))
+        w = h if shape == 'square' else int(round(h * displayui.poster_aspect()))
         x = (ART_W - w) // 2
         shadow, card, text, image = (self.getControl(i) for i in ART_IDS[shape])
         for c in (card, image):

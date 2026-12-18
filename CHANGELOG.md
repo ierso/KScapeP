@@ -2,6 +2,16 @@
 
 All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which share a version number).
 
+## [Unreleased]
+
+### Added
+- Skin settings > Movie versions > Wider posters (0.7:1 instead of 2:3): cover cells on the Covers wall and
+  Collections lanes, and the info poster, take a 0.7:1 shape instead of 2:3. Off by
+  default; applies the next time a wall opens.
+
+### Fixed
+- A 1 px speckled strip along the right edge of covers on the Covers wall and Collections lanes.
+
 ## [0.27.0] - 2026-12-16
 
 ### Added
