@@ -1,3 +1,8 @@
+[B]0.28.0[/B] (19-12-2026)
+- Version aligned with the skin (Wider posters, Home background and Collections fixes).
+- New: Movie versions > Wider posters, a 0.7:1 cover shape on the Covers wall and Collections lanes.
+- Fixed: a speckled strip on the right edge of covers, and Collections no longer re-places its lanes when you return from a movie's info screen.
+
 [B]0.27.0[/B] (16-12-2026)
 - Version aligned with the skin (swimlane Collections and the Home cards).
 - New: Collections is a stack of swimlanes with the Covers wall's look, per-lane scrolling, a sort order for each collection and a three-section C menu.

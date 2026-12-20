@@ -4,13 +4,25 @@ All notable changes to KScapeP (`skin.kscapep` and `script.kscapep.wall`, which 
 
 ## [Unreleased]
 
+## [0.28.0] - 2026-12-19
+
 ### Added
 - Skin settings > Movie versions > Wider posters (0.7:1 instead of 2:3): cover cells on the Covers wall and
   Collections lanes, and the info poster, take a 0.7:1 shape instead of 2:3. Off by
   default; applies the next time a wall opens.
 
+### Changed
+- Home's background is layered: a black base, the 16:9 fanart under a 60% black veil, and in CinemaScope an
+  elliptical vignette that fades in from the edges, so the corners are darkest.
+- The Home background no longer shows the movie's clear logo. The CinemaScope fanart is brighter, with a
+  vignette at each side of the band.
+- The Home view-card dim now matches the navigation bar's state.
+- The scan progress bar sits at the top right.
+
 ### Fixed
 - A 1 px speckled strip along the right edge of covers on the Covers wall and Collections lanes.
+- Returning to Collections from a movie's info screen no longer re-places the lanes, so the view no longer
+  jumps up and the lanes overlap for a frame.
 
 ## [0.27.0] - 2026-12-16
 

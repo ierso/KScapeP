@@ -1,3 +1,8 @@
+[B]0.28.0[/B] (19-12-2026)
+- New: Movie versions > Wider posters, a 0.7:1 cover shape on the Covers wall, Collections lanes and the info poster. Off by default.
+- Changed: the Home background is layered, with a vignette at the CinemaScope edges, and the scan progress bar sits at the top right.
+- Fixed: a speckled strip on the right edge of covers, and Collections no longer re-places its lanes when you return from a movie's info screen.
+
 [B]0.27.0[/B] (16-12-2026)
 - New: Collections is a stack of swimlanes, one lane per collection, with the Covers wall's look, per-lane scrolling and a vignette at each lane's right edge. The C menu has Collection Options, Manage Collections and System Actions, with a sort order for each collection.
 - New: the Home Collections card shows your own collections as lanes, and the Home cards are drawn at 2.39:1 for CinemaScope.

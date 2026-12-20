@@ -133,9 +133,10 @@ class HomeAndSettingsTest(unittest.TestCase):
             self.assertTrue(m, lang)
             self.assertEqual(bool(m.group(2)), fr, lang)
 
-    def test_caption_makes_room_for_the_tv_cards(self):
+    def test_home_has_no_clear_logo(self):
+        # The movie's clear logo was dropped from the Home background (KScapeP 0.28.0).
         text = read(SKIN, '1080i', 'Home.xml')
-        self.assertIn(f'![String.IsEqual(Container(9000).ListItem.Property(id),tv) + System.AddonIsEnabled(script.kscapep.wall) + {GATE}]', text)
+        self.assertNotIn('clearlogo', text)
 
 
 if __name__ == '__main__':

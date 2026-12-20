@@ -24,6 +24,8 @@ KScapeX removed alongside my own collection, sorting and visual tweaks.
   is unchanged.
 - **Look and polish.** A blue and amber default palette, dialog and panel scaling restored to
   match the original KScape, and no cover wall flash when entering or leaving the list view.
+- **Wider posters.** An opt-in Skin Settings > Movie versions toggle draws covers at 0.7:1 instead of 2:3 on the
+  Covers wall, Collections lanes and the info poster. Off by default.
 
 ## Installation
 
