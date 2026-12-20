@@ -528,10 +528,23 @@ class LanesWindow(xbmcgui.WindowXML):
             row = self._current()
             focus_key = row[0].key if row else None
         col = self.focus[0] if keep else self.memory.get(focus_cid, 0)
+        before = self._layout()
         self._load()
+        focus = self._start_cell(focus_cid or self.cid, focus_key, col)
+        if self._layout() == before and focus == self.focus:
+            # Nothing moved (the usual return from a movie's info screen): leave the placed glides alone.
+            # Placing them again writes their animations in two steps, and a frame drawn between the steps
+            # shows the stack and cameras at their XML place (0,0): the view jumps up and the lanes overlap.
+            self._rebind()                               # favourites and badges may have changed
+            return
         self.cam_of = {}
-        self.focus = self._start_cell(focus_cid or self.cid, focus_key, col)
+        self.focus = focus
         self._place()
+
+    def _layout(self):
+        """What the lanes show, as far as their placement goes: names, sizes and covers."""
+        return (tuple((cid, name) for cid, name, *_ in self.lanes), tuple(self.counts),
+                tuple(tuple(m.key for m, _ in rows) for rows in self.rows))
 
     def _refresh_to(self, cid, key=None):
         self.cid = cid
