@@ -673,7 +673,7 @@ def build():
 			<description>Darken the artwork while cards show, so the miniatures read</description>
 			<width>1920</width>
 			<height>1080</height>
-			<texture colordiffuse="D8000000">white.png</texture>
+			<texture colordiffuse="4D000000">white.png</texture>
 			<visible>String.IsEqual(Container(9000).ListItem.Property(hasstack),true) + {addon}</visible>
 			<animation effect="fade" start="0" end="100" time="220">Visible</animation>
 			<animation effect="fade" start="100" end="0" time="150">Hidden</animation>
